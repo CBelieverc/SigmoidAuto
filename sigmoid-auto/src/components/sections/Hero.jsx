@@ -60,11 +60,6 @@ export default function Hero() {
 
         {/* Right Engineering Specification Panel */}
         <aside className="hero__panel glass-card" aria-label="Engineering overview">
-          <div className="hero__panel-header">
-            <span className="hero__panel-code">SYSTEMS OVERVIEW // SA-01</span>
-            <span className="hero__panel-status">AVAILABLE FOR NEW PROJECTS</span>
-          </div>
-
           <div className="hero__panel-kpis">
             {[
               { value: '50+', label: 'Systems Shipped' },
