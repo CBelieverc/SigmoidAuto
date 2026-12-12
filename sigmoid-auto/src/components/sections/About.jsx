@@ -1,12 +1,10 @@
 import { useStaggerAnimation } from '../../hooks/useScrollAnimation';
 import { useAbout } from '../../api/hooks';
-import { useSiteData } from '../../context/useSiteData';
 import Icon from '../ui/Icon';
 import './About.css';
 
 export default function About() {
   const { data: about, loading, error } = useAbout();
-  const { hasPortfolio } = useSiteData();
   const containerRef = useStaggerAnimation(0.1);
 
   if (!loading && (error || !about)) return null;
@@ -36,14 +34,12 @@ export default function About() {
               </>
             )}
             <div className="about__cta-row fade-up stagger-4">
-              <a href="#contact" className="btn btn-primary" onClick={(e) => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}>
-                Let&apos;s Talk
+              <a href="#team" className="btn btn-primary" onClick={(e) => { e.preventDefault(); document.getElementById('team')?.scrollIntoView({ behavior: 'smooth' }); }}>
+                Meet the Founders
               </a>
-              {hasPortfolio && (
-                <a href="#portfolio" className="btn btn-outline" onClick={(e) => { e.preventDefault(); document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' }); }}>
-                  See Our Work
-                </a>
-              )}
+              <a href="#contact" className="btn btn-outline" onClick={(e) => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}>
+                Work With Us
+              </a>
             </div>
           </div>
 

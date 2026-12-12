@@ -12,14 +12,15 @@ export default function Navbar() {
   const navigate   = useNavigate();
   const location   = useLocation();
   const isHome     = location.pathname === '/';
-  const { hasTeam, hasProcess, hasAbout, hasServices, hasBlog } = useSiteData();
+  const { hasTeam, hasProcess, hasAbout, hasServices, hasBlog, hasPortfolio } = useSiteData();
 
   const visibleLinks = NAV_LINKS.filter((l) => {
-    if (l.href === '#team'     && !hasTeam)     return false;
-    if (l.href === '#process'  && !hasProcess)  return false;
-    if (l.href === '#about'    && !hasAbout)    return false;
-    if (l.href === '#services' && !hasServices) return false;
-    if (l.href === '#blog'     && !hasBlog)     return false;
+    if (l.href === '#team'      && !hasTeam)      return false;
+    if (l.href === '#process'   && !hasProcess)   return false;
+    if (l.href === '#about'     && !hasAbout)     return false;
+    if (l.href === '#services'  && !hasServices)  return false;
+    if (l.href === '#portfolio' && !hasPortfolio) return false;
+    if (l.href === '#blog'      && !hasBlog)      return false;
     return true;
   });
 

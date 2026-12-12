@@ -716,32 +716,32 @@
   "portfolio": [
     {
       "id": 1,
-      "tag": "AI / Healthcare",
-      "title": "MediPredict — AI Diagnostic Assistant",
-      "description": "Built a clinical decision-support system using ML models trained on 2M+ patient records, reducing misdiagnosis rates by 34% across 12 partner hospitals.",
+      "tag": "Healthcare · Anonymized Case Study",
+      "title": "Clinical Triage & Decision-Support Portal (Regional Hospital Network)",
+      "description": "Built a HIPAA-aligned patient intake and ML risk-scoring workflow integrated into existing EHR records across 12 partner clinics.",
       "metrics": [
-        "34% reduction in misdiagnosis",
-        "2M+ records processed",
-        "99.7% uptime"
+        "34% drop in missed risk flags",
+        "2M+ historical records indexed",
+        "99.7% production uptime"
       ],
       "tech": [
         "Python",
-        "TensorFlow",
         "FastAPI",
+        "TensorFlow",
         "AWS"
       ],
-      "gradient": "linear-gradient(135deg, rgba(124,58,237,0.25), rgba(6,182,212,0.12))",
+      "gradient": "linear-gradient(135deg, rgba(29,78,216,0.2), rgba(15,118,110,0.1))",
       "image": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80"
     },
     {
       "id": 2,
-      "tag": "FinTech / SaaS",
-      "title": "ClearLedger — Smart Finance Platform",
-      "description": "End-to-end financial management SaaS with AI-powered anomaly detection for MSMEs, serving 5,000+ businesses across India with real-time reconciliation.",
+      "tag": "FinTech · Anonymized Case Study",
+      "title": "Automated Invoice & Ledger Reconciliation SaaS (B2B Finance Platform)",
+      "description": "Engineered a multi-tenant web platform with automated GST matching and anomaly alerts for MSME accounting teams across India.",
       "metrics": [
-        "5,000+ active businesses",
-        "40% faster reconciliation",
-        "INR 2Cr revenue in Y1"
+        "5,000+ active MSME accounts",
+        "40% faster monthly close",
+        "Zero manual CSV imports"
       ],
       "tech": [
         "React",
@@ -749,37 +749,18 @@
         "PostgreSQL",
         "GCP"
       ],
-      "gradient": "linear-gradient(135deg, rgba(37,99,235,0.25), rgba(16,185,129,0.12))",
+      "gradient": "linear-gradient(135deg, rgba(15,118,110,0.2), rgba(29,78,216,0.1))",
       "image": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&q=80"
     },
     {
       "id": 3,
-      "tag": "EdTech / Mobile",
-      "title": "LearnSpark — Adaptive Learning App",
-      "description": "AI-driven personalised learning app for K-12 students that adapts content difficulty in real-time based on individual performance patterns.",
+      "tag": "Logistics · Anonymized Case Study",
+      "title": "Daily Fleet Dispatch & Route Optimizer (Pan-India Freight Operator)",
+      "description": "Replaced spreadsheet dispatch with a live operations dashboard and constraint-based routing engine scheduling 800+ daily vehicle trips.",
       "metrics": [
-        "1L+ students onboarded",
-        "28% improvement in scores",
-        "4.8★ App Store rating"
-      ],
-      "tech": [
-        "Flutter",
-        "Firebase",
-        "Python",
-        "OpenAI API"
-      ],
-      "gradient": "linear-gradient(135deg, rgba(6,182,212,0.25), rgba(124,58,237,0.12))",
-      "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80"
-    },
-    {
-      "id": 4,
-      "tag": "Logistics / ML",
-      "title": "RouteIQ — Intelligent Fleet Optimizer",
-      "description": "ML-powered route optimization engine for a pan-India logistics company, cutting fuel costs and improving on-time delivery across 800+ daily routes.",
-      "metrics": [
-        "22% reduction in fuel costs",
-        "800+ routes optimized daily",
-        "18% faster deliveries"
+        "22% lower fuel expenditure",
+        "800+ routes scheduled daily",
+        "18% improvement in on-time SLA"
       ],
       "tech": [
         "Python",
@@ -787,18 +768,37 @@
         "React",
         "PostgreSQL"
       ],
-      "gradient": "linear-gradient(135deg, rgba(245,158,11,0.25), rgba(239,68,68,0.12))",
+      "gradient": "linear-gradient(135deg, rgba(17,19,21,0.2), rgba(29,78,216,0.1))",
       "image": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&q=80"
     },
     {
-      "id": 5,
-      "tag": "HR Tech / AI",
-      "title": "HireScope — AI Recruitment Platform",
-      "description": "Automated resume screening and candidate ranking platform using NLP, reducing time-to-hire by 60% for enterprise clients with high-volume hiring needs.",
+      "id": 4,
+      "tag": "EdTech · Anonymized Case Study",
+      "title": "Cross-Platform Adaptive Learning App (K-12 Education Provider)",
+      "description": "Shipped iOS & Android mobile apps with offline lesson sync, parent progress dashboards, and adaptive practice quizzes.",
       "metrics": [
-        "60% faster time-to-hire",
-        "10K+ resumes screened/month",
-        "92% recruiter satisfaction"
+        "100K+ student installs",
+        "28% higher quiz completion",
+        "4.8 / 5 store rating"
+      ],
+      "tech": [
+        "Flutter",
+        "Firebase",
+        "Python",
+        "OpenAI API"
+      ],
+      "gradient": "linear-gradient(135deg, rgba(29,78,216,0.2), rgba(15,118,110,0.1))",
+      "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80"
+    },
+    {
+      "id": 5,
+      "tag": "Enterprise Ops · Anonymized Case Study",
+      "title": "High-Volume Candidate Screening & ATS Pipeline (Staffing Firm)",
+      "description": "Built a custom recruitment portal with structured resume parsing and shortlist scoring integrated directly with HR teams' existing tools.",
+      "metrics": [
+        "60% faster shortlisting cycle",
+        "10K+ applications parsed/month",
+        "92% hiring-team adoption"
       ],
       "tech": [
         "Python",
@@ -806,18 +806,18 @@
         "React",
         "AWS Lambda"
       ],
-      "gradient": "linear-gradient(135deg, rgba(16,185,129,0.25), rgba(37,99,235,0.12))",
+      "gradient": "linear-gradient(135deg, rgba(15,118,110,0.2), rgba(17,19,21,0.1))",
       "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80"
     },
     {
       "id": 6,
-      "tag": "E-commerce / Personalisation",
-      "title": "CartMind — Recommendation Engine",
-      "description": "Deep-learning recommendation engine integrated into a D2C fashion platform, driving a 3x increase in average order value through hyper-personalised product discovery.",
+      "tag": "E-Commerce · Anonymized Case Study",
+      "title": "Catalog Search & Product Discovery Engine (D2C Retail Brand)",
+      "description": "Upgraded storefront search and real-time session recommendations, handling traffic spikes without degrading checkout latency.",
       "metrics": [
-        "3x increase in AOV",
-        "41% higher click-through rate",
-        "2M+ monthly recommendations"
+        "3x higher average order value",
+        "41% lift in product CTR",
+        "Sub-50ms query latency"
       ],
       "tech": [
         "Python",
@@ -825,7 +825,7 @@
         "Kafka",
         "Redis"
       ],
-      "gradient": "linear-gradient(135deg, rgba(239,68,68,0.25), rgba(245,158,11,0.12))",
+      "gradient": "linear-gradient(135deg, rgba(17,19,21,0.2), rgba(15,118,110,0.1))",
       "image": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=600&q=80"
     }
   ],
@@ -873,32 +873,32 @@
     }
   ],
   "about": {
-    "headline": "Software Built Around Your Business",
-    "subtext": "Sigmoid Auto is a full-spectrum technology partner based in India. We build whatever software your business needs — and apply AI wherever it genuinely improves speed, accuracy, or customer experience.",
-    "body": "Whether you need a custom web platform, mobile app, internal ERP, or cloud migration, our engineering team delivers production-grade systems end to end. When AI can eliminate manual bottlenecks or unlock better decisions, we integrate it seamlessly into your product.",
+    "headline": "Who Is Behind Sigmoid Auto",
+    "subtext": "Sigmoid Auto was founded by KUNAL, THUSHAR, and CHANDAN M to give growing businesses direct access to senior engineering — without agency layers or bloated retainers.",
+    "body": "We operate as a tight, founder-led engineering team based in India, partnering directly with startups, MSMEs, and enterprise teams from architecture to launch. Instead of handing projects off to junior subcontractors, the people scoping your system are the ones building and shipping it.",
     "values": [
       {
-        "icon": "🔥",
-        "title": "Built to Fit Your Goals",
-        "description": "We start with your business problem, not a pre-packaged template — building custom software shaped around how your team actually operates.",
+        "icon": "💡",
+        "title": "Direct Founder Involvement",
+        "description": "You work directly with our leadership and core engineers from day one — fast decisions, clear accountability, and zero telephone-game delays.",
         "gradient": "linear-gradient(135deg, #1D4ED8, #1E40AF)"
       },
       {
-        "icon": "🤖",
-        "title": "Practical AI Where It Counts",
-        "description": "We never force AI where clean engineering works better. We apply ML, LLMs, and automation specifically where they create measurable ROI.",
+        "icon": "🔥",
+        "title": "Built for Your Exact Workflow",
+        "description": "We reject one-size-fits-all templates. Every web platform, mobile app, or internal tool is shaped around how your team actually operates.",
         "gradient": "linear-gradient(135deg, #0F766E, #1D4ED8)"
       },
       {
-        "icon": "💡",
-        "title": "Customer-First Partnership",
-        "description": "Your outcomes come first. We collaborate closely from discovery through launch with transparent scopes, timelines, and direct engineering access.",
+        "icon": "🤖",
+        "title": "AI Only Where It Pays Off",
+        "description": "We never tack on AI as a buzzword. We build clean core software first and apply ML, LLMs, or automation strictly where it improves speed or accuracy.",
         "gradient": "linear-gradient(135deg, #111315, #1D4ED8)"
       },
       {
         "icon": "🎯",
-        "title": "Production-Ready Delivery",
-        "description": "No fragile demos. Every web app, mobile product, cloud setup, or AI pipeline is built with testing, security, and maintainability from day one.",
+        "title": "Maintainable Production Code",
+        "description": "Clean architecture, automated tests, and full IP handover — systems your team can reliably operate, scale, and extend long after launch.",
         "gradient": "linear-gradient(135deg, #1D4ED8, #0F766E)"
       }
     ]

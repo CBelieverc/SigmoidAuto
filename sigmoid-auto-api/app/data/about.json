@@ -1,30 +1,30 @@
 {
-  "headline": "Software Built Around Your Business",
-  "subtext": "Sigmoid Auto is a full-spectrum technology partner based in India. We build whatever software your business needs — and apply AI wherever it genuinely improves speed, accuracy, or customer experience.",
-  "body": "Whether you need a custom web platform, mobile app, internal ERP, or cloud migration, our engineering team delivers production-grade systems end to end. When AI can eliminate manual bottlenecks or unlock better decisions, we integrate it seamlessly into your product.",
+  "headline": "Who Is Behind Sigmoid Auto",
+  "subtext": "Sigmoid Auto was founded by KUNAL, THUSHAR, and CHANDAN M to give growing businesses direct access to senior engineering — without agency layers or bloated retainers.",
+  "body": "We operate as a tight, founder-led engineering team based in India, partnering directly with startups, MSMEs, and enterprise teams from architecture to launch. Instead of handing projects off to junior subcontractors, the people scoping your system are the ones building and shipping it.",
   "values": [
     {
-      "icon": "🔥",
-      "title": "Built to Fit Your Goals",
-      "description": "We start with your business problem, not a pre-packaged template — building custom software shaped around how your team actually operates.",
+      "icon": "💡",
+      "title": "Direct Founder Involvement",
+      "description": "You work directly with our leadership and core engineers from day one — fast decisions, clear accountability, and zero telephone-game delays.",
       "gradient": "linear-gradient(135deg, #1D4ED8, #1E40AF)"
     },
     {
-      "icon": "🤖",
-      "title": "Practical AI Where It Counts",
-      "description": "We never force AI where clean engineering works better. We apply ML, LLMs, and automation specifically where they create measurable ROI.",
+      "icon": "🔥",
+      "title": "Built for Your Exact Workflow",
+      "description": "We reject one-size-fits-all templates. Every web platform, mobile app, or internal tool is shaped around how your team actually operates.",
       "gradient": "linear-gradient(135deg, #0F766E, #1D4ED8)"
     },
     {
-      "icon": "💡",
-      "title": "Customer-First Partnership",
-      "description": "Your outcomes come first. We collaborate closely from discovery through launch with transparent scopes, timelines, and direct engineering access.",
+      "icon": "🤖",
+      "title": "AI Only Where It Pays Off",
+      "description": "We never tack on AI as a buzzword. We build clean core software first and apply ML, LLMs, or automation strictly where it improves speed or accuracy.",
       "gradient": "linear-gradient(135deg, #111315, #1D4ED8)"
     },
     {
       "icon": "🎯",
-      "title": "Production-Ready Delivery",
-      "description": "No fragile demos. Every web app, mobile product, cloud setup, or AI pipeline is built with testing, security, and maintainability from day one.",
+      "title": "Maintainable Production Code",
+      "description": "Clean architecture, automated tests, and full IP handover — systems your team can reliably operate, scale, and extend long after launch.",
       "gradient": "linear-gradient(135deg, #1D4ED8, #0F766E)"
     }
   ]

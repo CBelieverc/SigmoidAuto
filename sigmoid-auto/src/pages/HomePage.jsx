@@ -65,12 +65,12 @@ export default function HomePage() {
       <main id="main-content">
         <Hero />
         <Stats />
-        <About />
         <Services />
+        <Portfolio />
+        <About />
         <Process />
         <Testimonials />
         <Team />
-        <Portfolio />
         <Blog />
         <CTA />
         <Contact />

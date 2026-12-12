@@ -52,12 +52,12 @@ export default function Portfolio() {
       <div className="glow-orb glow-orb-purple portfolio__orb" aria-hidden="true" />
       <div className="container">
         <div className="portfolio__header">
-          <div className="section-label">Case Studies</div>
+          <div className="section-label">Selected Work</div>
           <h2 className="section-title">
-            Our <span className="gradient-text">Work</span>
+            What We&apos;ve <span className="gradient-text">Built</span>
           </h2>
           <p className="section-subtitle">
-            Real products, real impact. Here are a few projects we&apos;re proud of.
+            Anonymized client case studies showing the production systems, architecture, and measured outcomes we&apos;ve delivered.
           </p>
         </div>
         <div ref={containerRef} className="portfolio__grid">
