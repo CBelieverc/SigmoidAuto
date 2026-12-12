@@ -1,8 +1,9 @@
-import { useEffect, useState, useRef, useCallback } from 'react';
+import { useEffect, useState, useRef, useCallback, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import Icon from '../components/ui/Icon';
+import SEO from '../components/seo/SEO';
 import { useJobs } from '../api/hooks';
 import { api } from '../api/client';
 import './StaticPage.css';
@@ -286,12 +287,41 @@ export default function CareersPage() {
   const handleToggle = useCallback((role) => setExpandedRole((prev) => prev === role ? null : role), []);
 
   const { data: jobs, loading: jobsLoading } = useJobs();
-  const openings = jobs ?? [];
+  const openings = useMemo(() => jobs ?? [], [jobs]);
+
+  const careersJsonLd = useMemo(() => ({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Careers at Sigmoid Auto',
+    url: 'https://sigmoidauto.com/careers',
+    mainEntity: openings.map((job) => ({
+      '@type': 'JobPosting',
+      title: job.role,
+      description: job.desc,
+      employmentType: 'FULL_TIME',
+      hiringOrganization: {
+        '@type': 'Organization',
+        name: 'Sigmoid Auto',
+        sameAs: 'https://sigmoidauto.com',
+      },
+      jobLocationType: 'TELECOMMUTE',
+      applicantLocationRequirements: {
+        '@type': 'Country',
+        name: 'India',
+      },
+    })),
+  }), [openings]);
 
   useEffect(() => { window.scrollTo(0, 0); }, []);
 
   return (
     <>
+      <SEO
+        title="Careers | Sigmoid Auto — Join Our Engineering Team"
+        description="Remote-first engineering and applied AI roles at Sigmoid Auto. Ship production software, mobile apps, cloud infrastructure, and AI systems."
+        path="/careers"
+        jsonLd={careersJsonLd}
+      />
       <Navbar />
       <main className="static-page">
         {/* Hero */}

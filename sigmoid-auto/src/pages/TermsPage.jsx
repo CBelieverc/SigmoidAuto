@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
+import SEO from '../components/seo/SEO';
 import './StaticPage.css';
 
 export default function TermsPage() {
@@ -9,6 +10,11 @@ export default function TermsPage() {
 
   return (
     <>
+      <SEO
+        title="Terms of Service | Sigmoid Auto"
+        description="Terms of Service governing website access and software/AI engineering engagements with Sigmoid Auto Private Limited."
+        path="/terms"
+      />
       <Navbar />
       <main className="static-page">
         <div className="static-page__hero static-page__hero--sm">

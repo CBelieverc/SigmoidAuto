@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { api } from '../src/api/client.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const frontendRoot = path.resolve(__dirname, '..');
 
 test('api.submitContact sends JSON including service and budget', async () => {
   let captured;
@@ -70,4 +76,25 @@ test('api.subscribeNewsletter posts to /newsletter/subscribe', async () => {
   } finally {
     globalThis.fetch = originalFetch;
   }
+});
+
+test('SEO assets (robots.txt, sitemap.xml, index.html) cover all public routes and blog slugs', () => {
+  const robots = fs.readFileSync(path.join(frontendRoot, 'public', 'robots.txt'), 'utf-8');
+  assert.match(robots, /Sitemap:\s*https:\/\/sigmoidauto\.com\/sitemap\.xml/);
+
+  const sitemap = fs.readFileSync(path.join(frontendRoot, 'public', 'sitemap.xml'), 'utf-8');
+  const blogPosts = JSON.parse(
+    fs.readFileSync(path.resolve(frontendRoot, '..', 'sigmoid-auto-api', 'app', 'data', 'blog.json'), 'utf-8')
+  );
+  for (const route of ['/', '/blog', '/careers', '/privacy', '/terms']) {
+    assert.ok(sitemap.includes(`https://sigmoidauto.com${route}</loc>`), `Missing ${route} in sitemap`);
+  }
+  for (const post of blogPosts) {
+    assert.ok(sitemap.includes(`https://sigmoidauto.com/blog/${post.slug}</loc>`), `Missing slug ${post.slug}`);
+  }
+
+  const indexHtml = fs.readFileSync(path.join(frontendRoot, 'index.html'), 'utf-8');
+  assert.match(indexHtml, /rel="canonical"\s+href="https:\/\/sigmoidauto\.com\/"/);
+  assert.match(indexHtml, /property="og:image"\s+content="https:\/\/sigmoidauto\.com\/og-image\.png"/);
+  assert.match(indexHtml, /application\/ld\+json/);
 });

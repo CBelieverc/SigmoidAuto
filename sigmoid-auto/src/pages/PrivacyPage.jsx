@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
+import SEO from '../components/seo/SEO';
 import './StaticPage.css';
 
 export default function PrivacyPage() {
@@ -9,6 +10,11 @@ export default function PrivacyPage() {
 
   return (
     <>
+      <SEO
+        title="Privacy Policy | Sigmoid Auto"
+        description="Read how Sigmoid Auto Private Limited collects, uses, and protects your personal and project information."
+        path="/privacy"
+      />
       <Navbar />
       <main className="static-page">
         <div className="static-page__hero static-page__hero--sm">

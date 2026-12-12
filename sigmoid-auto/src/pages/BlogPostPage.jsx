@@ -1,8 +1,9 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useBlog, useBlogs } from '../api/hooks';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
+import SEO from '../components/seo/SEO';
 import './BlogPostPage.css';
 
 function renderFormattedText(text) {
@@ -71,6 +72,35 @@ export default function BlogPostPage() {
 
   useEffect(() => { window.scrollTo(0, 0); }, [slug]);
 
+  const articleJsonLd = useMemo(() => {
+    if (!post) return null;
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: post.title,
+      description: post.excerpt,
+      image: post.coverImage,
+      datePublished: post.date,
+      author: {
+        '@type': 'Person',
+        name: post.author.name,
+        jobTitle: post.author.role,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Sigmoid Auto',
+        logo: {
+          '@type': 'ImageObject',
+          url: 'https://sigmoidauto.com/apple-touch-icon.png',
+        },
+      },
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': `https://sigmoidauto.com/blog/${post.slug}`,
+      },
+    };
+  }, [post]);
+
   if (loading) return <><Navbar /><PostSkeleton /><Footer /></>;
   if (error || !post) return <Navigate to="/blog" replace />;
 
@@ -78,6 +108,14 @@ export default function BlogPostPage() {
 
   return (
     <>
+      <SEO
+        title={`${post.title} | Sigmoid Auto`}
+        description={post.excerpt}
+        path={`/blog/${post.slug}`}
+        type="article"
+        image={post.coverImage}
+        jsonLd={articleJsonLd}
+      />
       <Navbar />
       <main className="blog-post">
         <div className="blog-post__cover">

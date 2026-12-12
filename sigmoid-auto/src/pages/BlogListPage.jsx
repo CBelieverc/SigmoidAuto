@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { useBlogs } from '../api/hooks';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
+import SEO from '../components/seo/SEO';
 import './BlogListPage.css';
 
 function SkeletonFeatured() {
@@ -40,6 +41,11 @@ export default function BlogListPage() {
 
   return (
     <>
+      <SEO
+        title="Blog | Sigmoid Auto — Software Engineering & Practical AI Insights"
+        description="Practical guides, engineering deep dives, and case studies on custom software, cloud architecture, and applied AI from Sigmoid Auto."
+        path="/blog"
+      />
       <Navbar />
       <main className="blog-list">
         <div className="blog-list__hero">
