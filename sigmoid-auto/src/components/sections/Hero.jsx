@@ -58,21 +58,8 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right Engineering Specification Panel */}
-        <aside className="hero__panel glass-card" aria-label="Engineering overview">
-          <div className="hero__panel-kpis">
-            {[
-              { value: '50+', label: 'Systems Shipped' },
-              { value: '15+', label: 'Senior Engineers' },
-              { value: '3+ yrs', label: 'Production Track' },
-            ].map(({ value, label }) => (
-              <div key={label} className="hero__panel-kpi">
-                <span className="hero__panel-kpi-val">{value}</span>
-                <span className="hero__panel-kpi-lbl">{label}</span>
-              </div>
-            ))}
-          </div>
-
+        {/* Right Capabilities Card */}
+        <aside className="hero__panel glass-card" aria-label="Core capabilities">
           <div className="hero__panel-list">
             {CAPABILITIES.map((cap) => (
               <div key={cap.title} className="hero__panel-row">

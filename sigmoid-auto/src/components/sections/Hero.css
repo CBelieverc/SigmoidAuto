@@ -93,42 +93,13 @@
   color: var(--color-primary);
 }
 
-/* Right Engineering Ledger Card */
+/* Right Capabilities Card */
 .hero__panel {
-  padding: 1.5rem;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
   background: #FFFFFF;
   box-shadow: var(--shadow-card);
-}
-
-.hero__panel-kpis {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.75rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.hero__panel-kpi {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.hero__panel-kpi-val {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--color-text);
-  line-height: 1.1;
-}
-
-.hero__panel-kpi-lbl {
-  font-size: 0.75rem;
-  color: var(--color-text-subtle);
 }
 
 .hero__panel-list {
@@ -178,7 +149,6 @@
 }
 
 @media (max-width: 640px) {
-  .hero__panel-kpis { grid-template-columns: 1fr 1fr 1fr; }
   .hero__cta { width: 100%; }
   .hero__btn-main, .hero__btn-secondary { flex: 1; justify-content: center; }
 }
