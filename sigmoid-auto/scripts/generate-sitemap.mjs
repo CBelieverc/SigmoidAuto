@@ -4,8 +4,10 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const frontendRoot = path.resolve(__dirname, '..');
-const blogJsonPath = path.resolve(frontendRoot, '..', 'sigmoid-auto-api', 'app', 'data', 'blog.json');
+const apiDataDir = path.resolve(frontendRoot, '..', 'sigmoid-auto-api', 'app', 'data');
+const blogJsonPath = path.join(apiDataDir, 'blog.json');
 const sitemapPath = path.join(frontendRoot, 'public', 'sitemap.xml');
+const fallbackDataPath = path.join(frontendRoot, 'src', 'data', 'fallbackData.json');
 
 const SITE_URL = 'https://sigmoidauto.com';
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -27,8 +29,26 @@ if (fs.existsSync(blogJsonPath)) {
     priority: '0.7',
     lastmod: /^\d{4}-\d{2}-\d{2}$/.test(post.date) ? post.date : TODAY,
   }));
+
+  const readJson = (file) => JSON.parse(fs.readFileSync(path.join(apiDataDir, file), 'utf-8'));
+  const blogPosts = posts;
+  const fallback = {
+    services: readJson('services.json'),
+    testimonials: readJson('testimonials.json'),
+    team: readJson('team.json'),
+    blogs: blogPosts.map(({ content: _content, ...summary }) => summary),
+    blogBySlug: Object.fromEntries(blogPosts.map((p) => [p.slug, p])),
+    contact: readJson('contact.json'),
+    jobs: readJson('careers.json').filter((job) => job.is_active),
+    portfolio: readJson('portfolio.json'),
+    stats: readJson('stats.json'),
+    process: readJson('process.json'),
+    about: readJson('about.json'),
+  };
+  fs.writeFileSync(fallbackDataPath, JSON.stringify(fallback, null, 2) + '\n', 'utf-8');
+  console.log('Generated src/data/fallbackData.json');
 } else if (fs.existsSync(sitemapPath)) {
-  console.log('blog.json not found; keeping existing sitemap.xml');
+  console.log('blog.json not found; keeping existing sitemap.xml and fallbackData.json');
   process.exit(0);
 }
 

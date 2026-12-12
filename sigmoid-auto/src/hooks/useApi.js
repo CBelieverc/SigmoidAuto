@@ -30,10 +30,11 @@ function fetchWithDedupe(fetcher, cacheKey) {
   return promise;
 }
 
-export function useApi(fetcher, deps = [], cacheKey = null) {
+export function useApi(fetcher, deps = [], cacheKey = null, initialData = null) {
   const hasCached = Boolean(cacheKey && responseCache.has(cacheKey));
-  const [data, setData]       = useState(() => (hasCached ? responseCache.get(cacheKey) : null));
-  const [loading, setLoading] = useState(!hasCached);
+  const hasInitial = initialData !== null && initialData !== undefined;
+  const [data, setData]       = useState(() => (hasCached ? responseCache.get(cacheKey) : (hasInitial ? initialData : null)));
+  const [loading, setLoading] = useState(!hasCached && !hasInitial);
   const [error, setError]     = useState(null);
 
   useEffect(() => {
@@ -46,12 +47,19 @@ export function useApi(fetcher, deps = [], cacheKey = null) {
       return () => { cancelled = true; };
     }
 
-    setLoading(true);
+    if (!hasInitial) {
+      setLoading(true);
+    }
     setError(null);
 
     fetchWithDedupe(fetcher, cacheKey)
       .then((result) => { if (!cancelled) { setData(result); setLoading(false); } })
-      .catch((err)   => { if (!cancelled) { setError(err);   setLoading(false); } });
+      .catch((err)   => {
+        if (!cancelled) {
+          if (!hasInitial) setError(err);
+          setLoading(false);
+        }
+      });
 
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
