@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "Priya Sharma",
+    "role": "CTO, HealthFirst Technologies",
+    "quote": "Sigmoid Auto did not just deliver software — they understood our clinical vision and translated it into a product that our doctors actually love using. True partners.",
+    "avatar": "PS",
+    "rating": 5
+  },
+  {
+    "id": 2,
+    "name": "Rahul Mehta",
+    "role": "Founder, ClearLedger",
+    "quote": "The team's technical depth is unmatched. They flagged architecture risks we hadn't even considered, and the solution they built has scaled far beyond our initial expectations.",
+    "avatar": "RM",
+    "rating": 5
+  },
+  {
+    "id": 3,
+    "name": "Anjali Verma",
+    "role": "Product Head, EduNova",
+    "quote": "In six months, Sigmoid Auto turned our rough idea into a polished product with 1 lakh users. Their AI expertise made all the difference. Will absolutely work with them again.",
+    "avatar": "AV",
+    "rating": 5
+  }
+]

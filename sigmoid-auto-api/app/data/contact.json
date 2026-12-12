@@ -1,0 +1,13 @@
+{
+  "email": "hello@sigmoidauto.com",
+  "phone": "+91 98765 43210",
+  "address": "Bangalore, Karnataka, India",
+  "social": {
+    "linkedin": "https://linkedin.com/company/sigmoidauto",
+    "twitter": "https://twitter.com/sigmoidauto",
+    "github": "https://github.com/sigmoidauto",
+    "instagram": "https://instagram.com/sigmoidauto"
+  },
+  "support_email": "support@sigmoidauto.com",
+  "careers_email": "careers@sigmoidauto.com"
+}

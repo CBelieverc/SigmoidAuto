@@ -1,0 +1,9 @@
+/* App-level layout */
+#root {
+  min-height: 100vh;
+}
+
+#main-content {
+  position: relative;
+  z-index: 1;
+}

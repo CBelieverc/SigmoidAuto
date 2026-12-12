@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "role": "Frontend Developer",
+    "type": "Full-time · Remote / Hybrid — Bangalore",
+    "dept": "Engineering",
+    "level": "Mid–Senior",
+    "exp": "2–5 yrs",
+    "desc": "Own the user-facing layer of our AI-powered products. Build fast, accessible, pixel-perfect interfaces in React and collaborate directly with designers and ML engineers.",
+    "skills": ["React", "TypeScript", "CSS / Tailwind", "REST & GraphQL", "Vite"],
+    "gradient": "linear-gradient(135deg, #2563EB, #06B6D4)",
+    "is_active": true,
+    "responsibilities": [
+      "Build and ship production-grade React applications with a focus on performance and UX.",
+      "Translate Figma designs into polished, accessible components with pixel precision.",
+      "Collaborate with backend and ML teams to integrate AI features into the frontend.",
+      "Establish and maintain a reusable component library and design system."
+    ],
+    "requirements": [
+      "2+ years of professional React experience with TypeScript.",
+      "Strong command of CSS — you can implement complex layouts without fighting the browser.",
+      "Experience with REST APIs and async state management.",
+      "An eye for design — you notice when something is 1px off and you care."
+    ]
+  },
+  {
+    "id": 2,
+    "role": "ML Engineer",
+    "type": "Full-time · Hybrid — Bangalore",
+    "dept": "AI/ML",
+    "level": "Senior",
+    "exp": "3–6 yrs",
+    "desc": "Design and deploy end-to-end machine learning pipelines for production. Work at the intersection of research and engineering to bring ML models from prototype to product.",
+    "skills": ["Python", "PyTorch", "MLflow", "FastAPI", "Docker", "Kubernetes"],
+    "gradient": "linear-gradient(135deg, #7C3AED, #2563EB)",
+    "is_active": true,
+    "responsibilities": [
+      "Build, train, and deploy ML models for real-world client use cases.",
+      "Design scalable MLOps pipelines including data ingestion, training, evaluation, and monitoring.",
+      "Collaborate with product teams to translate business requirements into ML solutions.",
+      "Champion best practices for reproducibility, versioning, and model governance."
+    ],
+    "requirements": [
+      "3+ years of hands-on ML engineering experience in a production setting.",
+      "Proficiency in PyTorch and familiarity with LLM fine-tuning techniques.",
+      "Experience with containerisation (Docker/Kubernetes) and cloud platforms (AWS/GCP).",
+      "Strong Python skills and comfort with software engineering principles."
+    ]
+  },
+  {
+    "id": 3,
+    "role": "Backend Engineer",
+    "type": "Full-time · Remote",
+    "dept": "Engineering",
+    "level": "Mid",
+    "exp": "2–4 yrs",
+    "desc": "Build robust, scalable APIs and microservices that power our AI products. You will work closely with ML engineers to expose model capabilities through clean, well-documented interfaces.",
+    "skills": ["Python", "FastAPI", "PostgreSQL", "Redis", "AWS", "Docker"],
+    "gradient": "linear-gradient(135deg, #06B6D4, #10B981)",
+    "is_active": true,
+    "responsibilities": [
+      "Design and implement RESTful and GraphQL APIs consumed by web and mobile clients.",
+      "Architect and maintain PostgreSQL schemas and query optimisation strategies.",
+      "Integrate ML model inference endpoints into production API surfaces.",
+      "Own reliability, observability, and on-call responsibilities for backend services."
+    ],
+    "requirements": [
+      "2+ years building production Python backends with FastAPI or Django.",
+      "Solid understanding of relational databases and query optimisation.",
+      "Experience with asynchronous programming and message queues.",
+      "Familiarity with AWS services: EC2, RDS, S3, Lambda."
+    ]
+  },
+  {
+    "id": 4,
+    "role": "AI Automation Consultant",
+    "type": "Contract · Remote",
+    "dept": "Consulting",
+    "level": "Senior",
+    "exp": "5+ yrs",
+    "desc": "Work directly with enterprise clients to identify automation opportunities, design AI-driven workflows, and guide implementation. This is a client-facing consulting role for someone who understands both business and technology.",
+    "skills": ["Process Analysis", "RPA", "LangChain", "Stakeholder Management", "Python"],
+    "gradient": "linear-gradient(135deg, #F59E0B, #EC4899)",
+    "is_active": false,
+    "responsibilities": [
+      "Conduct process discovery workshops with client stakeholders to identify automation ROI.",
+      "Design end-to-end AI automation solutions and produce solution architecture documents.",
+      "Oversee delivery teams during implementation and serve as technical escalation point.",
+      "Produce post-engagement ROI reports and identify expansion opportunities."
+    ],
+    "requirements": [
+      "5+ years in a consulting or solutions architecture role.",
+      "Deep understanding of RPA tools and agentic AI frameworks.",
+      "Excellent communication skills — comfortable presenting to C-suite executives.",
+      "Ability to travel to client sites in India and Southeast Asia as needed."
+    ]
+  }
+]

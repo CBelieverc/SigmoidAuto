@@ -1,0 +1,41 @@
+[
+  {
+    "id": 1,
+    "name": "KUNAL",
+    "role": "CEO & Co-Founder",
+    "bio": "Leads company vision, client partnerships, and product strategy—focused on delivering practical AI solutions that solve real operational challenges.",
+    "avatar": "K",
+    "gradient": "linear-gradient(135deg, #1D4ED8, #1E40AF)",
+    "social": {
+      "linkedin": "#",
+      "twitter": "#",
+      "github": "#"
+    }
+  },
+  {
+    "id": 2,
+    "name": "THUSHAR",
+    "role": "CTO & Co-Founder",
+    "bio": "Oversees technical architecture, AI/ML system design, and production reliability—turning complex workflows into scalable, maintainable systems.",
+    "avatar": "T",
+    "gradient": "linear-gradient(135deg, #0F766E, #1D4ED8)",
+    "social": {
+      "linkedin": "#",
+      "twitter": "#",
+      "github": "#"
+    }
+  },
+  {
+    "id": 3,
+    "name": "CHANDAN M",
+    "role": "Head of Engineering",
+    "bio": "Guides end-to-end software delivery across web, mobile, and cloud infrastructure—driving engineering quality, velocity, and dependable execution.",
+    "avatar": "CM",
+    "gradient": "linear-gradient(135deg, #111315, #1D4ED8)",
+    "social": {
+      "linkedin": "#",
+      "twitter": "#",
+      "github": "#"
+    }
+  }
+]

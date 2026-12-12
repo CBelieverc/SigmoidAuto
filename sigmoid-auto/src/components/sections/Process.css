@@ -1,0 +1,98 @@
+.process { overflow: hidden; }
+
+.process__orb { display: none; }
+
+.process__header {
+  text-align: left;
+  margin-bottom: 2.5rem;
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+
+.process__steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  position: relative; z-index: 1;
+  align-items: stretch;
+}
+
+.process__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.process__step-number {
+  width: 44px; height: 44px;
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.875rem; font-weight: 700;
+  background: var(--color-text);
+  color: #FFFFFF;
+  flex-shrink: 0;
+  position: relative; z-index: 1;
+}
+
+.process__step-connector {
+  width: 1px;
+  height: 1.25rem;
+  margin-left: 22px;
+  background: var(--color-border-strong);
+}
+
+.process__step-card {
+  padding: 1.5rem;
+  text-align: left;
+  display: flex; flex-direction: column; gap: 0.75rem;
+  width: 100%;
+  flex: 1;
+}
+
+.process__step-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.process__step-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.process__step-desc {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+/* Horizontal connector between steps */
+.process__steps::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  right: 22px;
+  height: 1px;
+  background: var(--color-border-strong);
+  z-index: 0;
+}
+
+@media (max-width: 1024px) {
+  .process__steps { grid-template-columns: repeat(2, 1fr); }
+  .process__steps::before { display: none; }
+}
+
+@media (max-width: 640px) {
+  .process__steps { grid-template-columns: 1fr; }
+}

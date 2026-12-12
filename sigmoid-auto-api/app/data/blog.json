@@ -1,0 +1,352 @@
+[
+  {
+    "id": 1,
+    "slug": "agentic-ai-reshaping-enterprise-2025",
+    "tag": "Agentic AI",
+    "date": "2025-04-12",
+    "readTime": "7 min read",
+    "author": {
+      "name": "KUNAL",
+      "role": "CEO & Co-Founder",
+      "avatar": "K"
+    },
+    "title": "How Agentic AI Is Reshaping Enterprise Operations in 2025",
+    "excerpt": "Agentic AI systems — models that plan, act, and self-correct over multiple steps — are no longer research curiosities. Here is what enterprise adoption actually looks like on the ground.",
+    "coverImage": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=1200&auto=format&fit=crop",
+    "cardImage": "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&auto=format&fit=crop",
+    "content": [
+      {
+        "type": "intro",
+        "text": "A year ago, the conversation around AI in the enterprise was almost entirely about copilots — tools that help humans write better emails, summarise documents, or autocomplete code. That era is not over, but a faster and more consequential wave is already here: agentic AI systems that act autonomously across multi-step workflows with minimal human intervention."
+      },
+      {
+        "type": "heading",
+        "text": "What Makes an AI System 'Agentic'?"
+      },
+      {
+        "type": "text",
+        "text": "The term gets used loosely, but a useful working definition is: an AI agent perceives its environment, forms a plan, executes a sequence of actions using tools (APIs, databases, browsers, code interpreters), and adapts its plan in response to feedback — all without a human directing each step. The key ingredients are a capable reasoning model (typically a frontier LLM), a tool-use layer, a memory mechanism, and an orchestration framework that handles retries, error recovery, and state management. Frameworks like LangGraph, CrewAI, and Autogen have matured considerably, and the underlying models are now reliable enough to power real production workflows."
+      },
+      {
+        "type": "heading",
+        "text": "Real Enterprise Use Cases We Are Seeing"
+      },
+      {
+        "type": "text",
+        "text": "The deployments gaining traction in 2025 share a common profile: well-bounded scope, measurable outcomes, and a human-in-the-loop for exceptions. Invoice processing agents that fetch invoices from email, validate line items against purchase orders, flag discrepancies, and post approved entries directly into ERP systems are saving finance teams 15–20 hours per week in mid-sized companies. Customer escalation agents that read support tickets, query order and CRM data, draft responses, and either auto-send routine replies or route complex cases to the right human team have cut first-response times from hours to minutes. Internal knowledge agents that answer employee questions by retrieving and synthesising information from Confluence, SharePoint, and internal wikis — with citations — are replacing the painful experience of hunting through dozens of tabs."
+      },
+      {
+        "type": "heading",
+        "text": "The Organisational Challenge Nobody Talks About"
+      },
+      {
+        "type": "text",
+        "text": "Technology is usually the easier half of an agentic AI deployment. The harder work is process redesign. When an agent can handle 80% of a workflow autonomously, the 20% that escalates to humans changes in character — it is now the genuinely ambiguous, high-stakes, or adversarial subset. Employees need new skills: how to review agent outputs critically, how to handle escalations efficiently, and how to tune agent behaviour through feedback. Organisations that treat agentic AI as a drop-in replacement for headcount without redesigning surrounding processes will see disappointing results. Those that invest in the human-agent collaboration model will compound gains over time."
+      },
+      {
+        "type": "image",
+        "src": "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1200&auto=format&fit=crop",
+        "caption": "Human-agent collaboration is the operating model of the near future — not full automation, but intelligent partnership."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "slug": "production-ml-pipelines-without-complexity",
+    "tag": "MLOps",
+    "date": "2025-03-28",
+    "readTime": "8 min read",
+    "author": {
+      "name": "THUSHAR",
+      "role": "CTO & Co-Founder",
+      "avatar": "T"
+    },
+    "title": "Production ML Pipelines Without the Complexity Tax",
+    "excerpt": "Most ML projects fail not because the models are bad, but because the infrastructure around them collapses under real-world conditions. Here is how to build pipelines that actually hold up.",
+    "coverImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&auto=format&fit=crop",
+    "cardImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop",
+    "content": [
+      {
+        "type": "intro",
+        "text": "The machine learning community has a model deployment problem. Survey after survey finds that the majority of ML models trained never reach production, and of those that do, a significant fraction are quietly retired within months because maintaining them becomes more expensive than the value they produce. The root cause is rarely model quality — it is infrastructure complexity that compounds over time."
+      },
+      {
+        "type": "heading",
+        "text": "The Hidden Costs of Ad-Hoc ML Infrastructure"
+      },
+      {
+        "type": "text",
+        "text": "When data scientists build models for production without a proper MLOps foundation, several failure modes emerge predictably. Training-serving skew — where the features computed at training time differ subtly from those computed at inference — silently degrades model performance without any obvious error. Lack of data versioning means reproducing a model trained three months ago becomes a multi-day investigation. Manual deployment processes create bottlenecks and introduce human error. Monitoring gaps mean models degrade in production for weeks before anyone notices. Each of these is a solvable problem, but solving them reactively after problems emerge is far more expensive than building a solid foundation upfront."
+      },
+      {
+        "type": "heading",
+        "text": "A Minimal Viable MLOps Stack"
+      },
+      {
+        "type": "text",
+        "text": "For most teams, the right answer is not a sprawling platform with dozens of components — it is a minimal, well-integrated stack that covers the critical path. We recommend: DVC or Delta Lake for data versioning; MLflow or W&B for experiment tracking and model registry; a feature store (Feast for self-hosted or Tecton for managed) to eliminate training-serving skew; containerised model serving via FastAPI or BentoML behind an API gateway; and Prometheus plus Grafana for monitoring latency, throughput, and prediction distribution drift. This stack can be stood up on AWS or GCP in a few days and handles the majority of production ML use cases reliably."
+      },
+      {
+        "type": "heading",
+        "text": "When to Add Complexity"
+      },
+      {
+        "type": "text",
+        "text": "Scale and use-case requirements should drive decisions about when to adopt more sophisticated tooling. If you are retraining models daily on large datasets, a full orchestration layer like Prefect or Airflow becomes necessary. If you are serving low-latency predictions at millions of requests per second, you need dedicated inference infrastructure. If you are managing dozens of models across multiple teams, a fully-featured ML platform like Vertex AI or SageMaker pays for itself in coordination costs saved. The mistake is adopting enterprise-grade complexity before you have enterprise-grade scale requirements. Start lean, instrument everything, and add components when a specific pain point demands it."
+      },
+      {
+        "type": "image",
+        "src": "https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=1200&auto=format&fit=crop",
+        "caption": "A clean, well-monitored ML pipeline is worth more than an elaborate platform no one maintains."
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "slug": "whatsapp-ai-agent-for-your-business",
+    "tag": "Conversational AI",
+    "date": "2025-03-10",
+    "readTime": "6 min read",
+    "author": {
+      "name": "CHANDAN M",
+      "role": "Head of Engineering",
+      "avatar": "CM"
+    },
+    "title": "Your Business Needs a WhatsApp AI Agent. Here Is Why and How.",
+    "excerpt": "WhatsApp has 500 million users in India alone. An AI agent that lives in your customers' most-used app can transform how you handle support, sales, and operations — without asking them to download anything.",
+    "coverImage": "https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=1200&auto=format&fit=crop",
+    "cardImage": "https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=800&auto=format&fit=crop",
+    "content": [
+      {
+        "type": "intro",
+        "text": "In India, asking a customer to download a new app for support or sales is a conversion killer. WhatsApp, on the other hand, is already open on their phone. It is where they message family and friends. An AI agent living inside that interface carries none of the friction of a new channel — and all of the familiarity advantage."
+      },
+      {
+        "type": "heading",
+        "text": "What a WhatsApp AI Agent Can Actually Do"
+      },
+      {
+        "type": "text",
+        "text": "The capabilities have expanded dramatically in the past year. A well-built WhatsApp AI agent can handle inbound queries and FAQs in natural language, including voice messages through speech-to-text. It can look up order status, appointment schedules, or account information by querying your backend systems in real time. It can collect structured data — forms, lead qualification information, survey responses — through a conversational interface that gets far higher completion rates than web forms. It can initiate proactive outbound messages for appointment reminders, order updates, and re-engagement campaigns. And it can hand off to a human agent with full conversation context when the situation requires it."
+      },
+      {
+        "type": "heading",
+        "text": "The Technical Architecture"
+      },
+      {
+        "type": "text",
+        "text": "The foundation is the WhatsApp Business API, accessible through Meta's Cloud API or through a BSP (Business Solution Provider). Incoming messages are handled by a webhook that routes them to your agent backend. The agent backend maintains conversation state (typically in Redis), calls an LLM for response generation with your business context injected via system prompt or RAG, and calls your internal APIs or databases to fulfil data requests. Tool use is the key capability that separates a useful agent from a fancy FAQ bot — the model needs to be able to call your order management system, your CRM, or your booking system to deliver real value. Response latency needs to stay under 3 seconds for a good conversational experience, which typically means optimising your LLM calls for speed (smaller models for routine intents, larger models for complex queries) and caching aggressively."
+      },
+      {
+        "type": "heading",
+        "text": "Compliance and Trust"
+      },
+      {
+        "type": "text",
+        "text": "Two non-negotiable requirements: opt-in and transparency. Users must explicitly opt in to receive messages from your business, and they must always be able to opt out with a simple message. The agent should clearly identify itself as an AI when asked — customers are more tolerant of AI than many businesses expect, but they become hostile when they feel deceived. A 'talk to a human' escape hatch should always be available and should work reliably. Getting these details right is what separates trusted deployments from ones that generate complaints and get your number flagged."
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "slug": "rpa-vs-ai-automation-which-to-choose",
+    "tag": "Automation",
+    "date": "2025-02-22",
+    "readTime": "7 min read",
+    "author": {
+      "name": "KUNAL",
+      "role": "CEO & Co-Founder",
+      "avatar": "K"
+    },
+    "title": "RPA vs AI Automation: Which One Does Your Business Actually Need?",
+    "excerpt": "Robotic Process Automation and AI-driven automation are often conflated, but they solve fundamentally different problems. Choosing the wrong one is an expensive mistake.",
+    "coverImage": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1200&auto=format&fit=crop",
+    "cardImage": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&auto=format&fit=crop",
+    "content": [
+      {
+        "type": "intro",
+        "text": "Over the past five years, both RPA (Robotic Process Automation) and AI-driven automation have been sold with nearly identical marketing language. 'Automate your business processes. Save time. Reduce errors.' The result is widespread confusion about which tool fits which problem — and a graveyard of failed automation projects that chose the wrong approach."
+      },
+      {
+        "type": "heading",
+        "text": "RPA: Precision for Stable, Structured Processes"
+      },
+      {
+        "type": "text",
+        "text": "RPA excels when the process is deterministic, the data is structured, and the systems involved have a stable UI or API. Copy data from a spreadsheet into an ERP. Generate a standardised monthly report by pulling from three systems. Process a batch of invoices that all follow the same format. These are tasks where RPA shines — it executes them with perfect consistency, at scale, without fatigue. Tools like UiPath, Automation Anywhere, and Microsoft Power Automate are mature, well-supported, and can be deployed by business analysts without deep engineering expertise. The failure mode is brittleness: if the UI changes, if the data format varies, or if the process has exceptions that deviate from the happy path, RPA bots break and require constant maintenance."
+      },
+      {
+        "type": "heading",
+        "text": "AI Automation: Flexibility for Variable, Unstructured Processes"
+      },
+      {
+        "type": "text",
+        "text": "AI-driven automation uses language models and other ML capabilities to handle variability that would break an RPA bot. Classifying and routing inbound emails that arrive in dozens of different formats. Extracting key information from unstructured documents — contracts, medical records, support tickets. Generating first-draft responses to customer queries. Making decisions based on multiple factors that do not reduce to a simple rule set. AI automation is more expensive to build and requires more sophisticated infrastructure to maintain, but it handles the messy reality of business data far more gracefully. The failure mode is unpredictability: AI systems require careful evaluation frameworks, monitoring for distributional drift, and human review loops for high-stakes outputs."
+      },
+      {
+        "type": "heading",
+        "text": "The Decision Framework"
+      },
+      {
+        "type": "text",
+        "text": "Ask three questions about any process you want to automate. First: is the input always structured and predictable? If yes, RPA is probably the right tool. If no, you need AI. Second: does the process require understanding, judgement, or generating content? If yes, you need AI. Third: how often does the process or the systems it touches change? High-change environments benefit from AI's flexibility; stable environments let you get away with cheaper RPA. Many real-world deployments benefit from a hybrid approach: RPA for the stable data movement steps, AI for the classification and decision steps. Getting this architecture right upfront is worth the investment in design."
+      },
+      {
+        "type": "image",
+        "src": "https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=1200&auto=format&fit=crop",
+        "caption": "The right automation choice depends on process structure, variability, and how often things change — not on which vendor has the biggest marketing budget."
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "slug": "data-analytics-mistakes-indian-smes",
+    "tag": "Data Analytics",
+    "date": "2025-02-05",
+    "readTime": "6 min read",
+    "author": {
+      "name": "THUSHAR",
+      "role": "CTO & Co-Founder",
+      "avatar": "T"
+    },
+    "title": "5 Data Analytics Mistakes Indian SMEs Keep Making (and How to Fix Them)",
+    "excerpt": "Indian small and mid-sized businesses are sitting on goldmines of data they cannot use. The obstacles are almost never technical — they are organisational and strategic.",
+    "coverImage": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&auto=format&fit=crop",
+    "cardImage": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&auto=format&fit=crop",
+    "content": [
+      {
+        "type": "intro",
+        "text": "In our work with Indian SMEs across retail, manufacturing, logistics, and healthcare, we see the same data analytics failure patterns repeat with striking consistency. The businesses are not short of data — most have years of transactional records, customer histories, and operational logs. What they lack is a path from raw data to decisions that matter."
+      },
+      {
+        "type": "heading",
+        "text": "Mistake 1: Treating the Dashboard as the Destination"
+      },
+      {
+        "type": "text",
+        "text": "The most common engagement we see goes like this: a business owner asks for 'a dashboard', their team spends weeks building something in Power BI or Tableau, and six months later nobody is using it. The problem is that a dashboard is not an outcome — it is a tool for supporting a decision process. If nobody has defined which decisions the dashboard is supposed to inform, it will display data that nobody acts on. The fix: start with the decision, not the visualisation. 'Which of our SKUs should we discount next month, and by how much?' is a decision. 'Show me sales by region' is a starting point for exploration, but not a decision framework."
+      },
+      {
+        "type": "heading",
+        "text": "Mistake 2: Siloed Data in Incompatible Systems"
+      },
+      {
+        "type": "text",
+        "text": "Inventory in Tally. Customer data in WhatsApp and a handwritten ledger. Sales in a custom ERP. Delivery records in an Excel sheet maintained by one person. This is the reality for most Indian SMEs, and it makes cross-functional analysis nearly impossible. The solution is not a big-bang data warehouse project — it is incremental integration starting with the highest-value junction. If you can join your sales data with your inventory data, you can suddenly see which products are your actual profit drivers versus which ones look profitable because you are ignoring carrying costs. Start there, prove the value, then expand."
+      },
+      {
+        "type": "heading",
+        "text": "Mistakes 3–5: Skipping Data Quality, Ignoring Seasonality, and Premature AI"
+      },
+      {
+        "type": "text",
+        "text": "Data quality issues — duplicates, missing values, inconsistent formats — corrupt analysis silently. A business that does not invest in data cleaning will make decisions on charts that look authoritative but are built on garbage. Equally damaging is ignoring India-specific seasonality: festivals, monsoon, local holidays, and agricultural cycles create patterns that generic analytics tools trained on Western data will misread. Finally, the growing enthusiasm for AI among Indian founders sometimes leads to deploying predictive models before the business has the basics right. A demand forecasting model is only as good as the historical demand data it trains on. Get the data house in order first — AI amplifies what is already there, it does not fix the foundations."
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "slug": "cloud-cost-optimisation-for-ai-workloads",
+    "tag": "Cloud",
+    "date": "2025-01-18",
+    "readTime": "8 min read",
+    "author": {
+      "name": "CHANDAN M",
+      "role": "Head of Engineering",
+      "avatar": "CM"
+    },
+    "title": "Cloud Cost Optimisation for AI Workloads: A Practical Guide",
+    "excerpt": "AI workloads can consume cloud budgets faster than any other category. Here are the techniques we use to keep inference and training costs under control without sacrificing performance.",
+    "coverImage": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1200&auto=format&fit=crop",
+    "cardImage": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=800&auto=format&fit=crop",
+    "content": [
+      {
+        "type": "intro",
+        "text": "When we inherit AI infrastructure from clients who have been running production workloads for 6–12 months without cost review, the same patterns emerge: over-provisioned GPU instances running at 15% utilisation, LLM API calls with no caching layer, training jobs that could use spot instances but are using on-demand, and models that are 10x larger than the task requires. The savings available are typically 40–70% with minimal impact on performance."
+      },
+      {
+        "type": "heading",
+        "text": "Inference Cost: Model Selection and Caching"
+      },
+      {
+        "type": "text",
+        "text": "LLM inference is usually the largest ongoing cost for AI-powered applications. The first optimisation is routing: not every request needs your most capable (and expensive) model. A well-implemented routing layer sends simple factual lookups to a fast, cheap model (like GPT-4o-mini or Claude Haiku) and reserves the heavyweight models for reasoning-intensive tasks. This alone typically cuts LLM costs by 50–60%. The second optimisation is semantic caching: if a user asks 'What are your business hours?' and that same question has been answered 500 times today, there is no reason to call the LLM each time. A semantic cache that retrieves similar previous responses can handle 20–40% of production traffic without any model call."
+      },
+      {
+        "type": "heading",
+        "text": "Training Cost: Spot Instances and Efficient Data Loading"
+      },
+      {
+        "type": "text",
+        "text": "ML training jobs are highly interruptible — if you design your training loop with regular checkpointing, spot instances (AWS) or preemptible VMs (GCP) cost 60–90% less than on-demand equivalents. Most teams avoid spot for training out of fear of interruption, but a properly checkpointed training run resumes within minutes of an interruption. The compounding savings over a year of regular training runs are substantial. Equally important is data loading efficiency: GPU utilisation below 80% during training almost always indicates a data loading bottleneck, not a model or compute problem. Solving it with prefetching, caching preprocessed batches, and using appropriate storage (not S3 directly — use FSx or instance-local SSD) often increases effective throughput without any additional spend."
+      },
+      {
+        "type": "heading",
+        "text": "Infrastructure Right-Sizing"
+      },
+      {
+        "type": "text",
+        "text": "The right GPU instance for your inference workload depends on your model size, batch size, latency requirements, and throughput requirements — and these are often different from what was assumed when the infrastructure was provisioned. A model that fits in 16GB VRAM does not need an A100 80GB. A workload that serves 100 requests per minute does not need 8 GPUs. Running a proper load test and profiling memory and compute utilisation during realistic traffic patterns takes half a day and routinely reveals that workloads can be moved to instances that cost one-quarter as much. Schedule this review every six months as a standing practice."
+      },
+      {
+        "type": "image",
+        "src": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&auto=format&fit=crop",
+        "caption": "Cloud spend visibility is a prerequisite for optimisation. If you cannot see where the money is going, you cannot reduce it systematically."
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "slug": "how-to-evaluate-ai-vendor-india",
+    "tag": "Strategy",
+    "date": "2025-01-05",
+    "readTime": "6 min read",
+    "author": {
+      "name": "KUNAL",
+      "role": "CEO & Co-Founder",
+      "avatar": "K"
+    },
+    "title": "How to Evaluate an AI Vendor in India: A No-Nonsense Checklist",
+    "excerpt": "The Indian AI consulting market is crowded with vendors who can talk the talk. Here is how to separate genuine capability from glossy decks and buzzword bingo.",
+    "coverImage": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&auto=format&fit=crop",
+    "cardImage": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&auto=format&fit=crop",
+    "content": [
+      {
+        "type": "intro",
+        "text": "In a market where every IT consultancy has rebranded itself as an 'AI-first company' overnight, evaluating vendors has become genuinely difficult. The red flags are subtle — sophisticated enough to fool non-technical decision-makers and occasionally technical ones too. Here is the evaluation framework we would apply if we were the buyers."
+      },
+      {
+        "type": "heading",
+        "text": "Ask for Production Evidence, Not Demos"
+      },
+      {
+        "type": "text",
+        "text": "Demo environments are optimised for impressiveness, not reliability. The questions that reveal real capability: Can you share a case study where your solution handled unexpected production failures? What does your model monitoring look like, and can I see a sample dashboard? What was your worst deployment, and how did you recover from it? Vendors who have actually shipped production AI systems will have honest, detailed answers to these questions. Vendors who have only done proof-of-concept work will give vague answers or pivot back to a polished demo."
+      },
+      {
+        "type": "heading",
+        "text": "Evaluate the Team, Not Just the Pitch"
+      },
+      {
+        "type": "text",
+        "text": "Ask to meet the people who will actually build your solution, not just the sales and leadership team. A technical screening conversation with the engineers who will work on your project reveals quickly whether their experience is deep or surface-level. Ask about specific technical choices: why they would use one framework over another for your use case, what trade-offs they see in different architectures, how they approach evaluation of LLM outputs. Deep practitioners think in trade-offs. Shallow ones speak in certainties and vendor talking points."
+      },
+      {
+        "type": "heading",
+        "text": "Contract Structure as a Signal of Confidence"
+      },
+      {
+        "type": "text",
+        "text": "How a vendor structures their commercial proposal tells you a lot about how confident they are in delivery. Vendors who insist on large upfront retainers with fuzzy deliverables and no performance milestones are protecting themselves from accountability. Look for milestone-based payments tied to specific, measurable outcomes. Look for SLAs on production systems that come with financial consequences if they are not met. Look for a clear definition of what 'done' means at each stage. A vendor willing to tie a meaningful portion of their compensation to delivered outcomes has skin in the game. That alignment is worth paying a premium for."
+      },
+      {
+        "type": "heading",
+        "text": "The Ownership Question"
+      },
+      {
+        "type": "text",
+        "text": "Who owns the IP, the data pipelines, the model weights, and the infrastructure when the engagement ends? This question trips up many buyers who discover post-engagement that the 'AI solution' they paid for is hosted on the vendor's infrastructure, uses proprietary tooling they cannot access, and cannot be migrated without starting from scratch. Insist on full IP transfer, documented architecture, reproducible training pipelines, and a clean handover plan before signing. Reputable vendors will have no objection to this. Vendors who push back are planning for lock-in."
+      }
+    ]
+  }
+]

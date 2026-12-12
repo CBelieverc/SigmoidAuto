@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "icon": "code",
+    "title": "Custom Software & Web Platforms",
+    "description": "Tailored web applications, SaaS products, APIs, and internal business systems engineered from the ground up around your exact workflows.",
+    "tags": ["React", "FastAPI / Node", "PostgreSQL"],
+    "gradient": "linear-gradient(135deg, #1D4ED8, #1E40AF)"
+  },
+  {
+    "id": 2,
+    "icon": "📱",
+    "title": "Mobile Applications",
+    "description": "Cross-platform iOS & Android apps with responsive UX, reliable offline support, and smart features where they add real value.",
+    "tags": ["React Native", "Flutter", "iOS/Android"],
+    "gradient": "linear-gradient(135deg, #0F766E, #1D4ED8)"
+  },
+  {
+    "id": 3,
+    "icon": "☁️",
+    "title": "Cloud & DevOps Solutions",
+    "description": "Scalable cloud architecture, CI/CD pipelines, and managed infrastructure built for high availability, security, and predictable cost.",
+    "tags": ["AWS", "GCP", "Kubernetes"],
+    "gradient": "linear-gradient(135deg, #111315, #1D4ED8)"
+  },
+  {
+    "id": 4,
+    "icon": "📊",
+    "title": "Data Engineering & Analytics",
+    "description": "Turn operational data into clear intelligence — unified ETL pipelines, live dashboards, and forecasting models that guide decisions.",
+    "tags": ["Power BI", "Python", "ETL"],
+    "gradient": "linear-gradient(135deg, #1D4ED8, #0F766E)"
+  },
+  {
+    "id": 5,
+    "icon": "🤖",
+    "title": "Applied AI & Process Automation",
+    "description": "Embed LLMs, document extraction, and intelligent workflow automation directly into your existing operations wherever it saves time and cost.",
+    "tags": ["LLM Integration", "Agentic AI", "Workflow AI"],
+    "gradient": "linear-gradient(135deg, #1E40AF, #0F766E)"
+  },
+  {
+    "id": 6,
+    "icon": "💬",
+    "title": "Conversational AI Integration",
+    "description": "Connect WhatsApp, Slack, Teams, Instagram, and web chat to assistants grounded in your business data that handle support and routine actions.",
+    "tags": ["WhatsApp AI", "Slack Bots", "Omnichannel"],
+    "gradient": "linear-gradient(135deg, #0F766E, #111315)"
+  }
+]

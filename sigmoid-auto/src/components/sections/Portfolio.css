@@ -1,0 +1,91 @@
+.portfolio {
+  overflow: hidden;
+  background: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.portfolio__orb { display: none; }
+
+.portfolio__header {
+  text-align: left; margin-bottom: 2.5rem;
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+
+.portfolio__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  position: relative; z-index: 1;
+}
+
+.portfolio-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.portfolio-card:hover { transform: translateY(-2px); background: #FFFFFF; }
+
+.portfolio-card__visual {
+  height: 190px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-muted);
+}
+
+.portfolio-card__visual-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.portfolio-card:hover .portfolio-card__visual-img { transform: scale(1.03); }
+
+.portfolio-card__visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(17, 19, 21, 0.55) 0%, transparent 65%);
+}
+
+.portfolio-card__visual-tag { position: relative; z-index: 1; }
+
+.portfolio-card__body {
+  padding: 1.5rem;
+  display: flex; flex-direction: column; gap: 0.875rem; flex: 1;
+}
+
+.portfolio-card__title { font-size: 1.075rem; font-weight: 700; line-height: 1.35; color: var(--color-text); }
+
+.portfolio-card__desc { font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.65; }
+
+.portfolio-card__metrics { display: flex; flex-direction: column; gap: 0.45rem; }
+
+.portfolio-card__metric {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.84rem; color: var(--color-text);
+  font-weight: 500;
+}
+
+.portfolio-card__metric-dot {
+  color: var(--color-accent-green);
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.portfolio-card__tech { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: auto; padding-top: 0.25rem; }
+
+.portfolio__cta { text-align: left; margin-top: 2.25rem; position: relative; z-index: 1; }
+
+@media (max-width: 1024px) { .portfolio__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .portfolio__grid { grid-template-columns: 1fr; } }

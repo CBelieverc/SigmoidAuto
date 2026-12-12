@@ -1,0 +1,93 @@
+.testimonials {
+  overflow: hidden;
+  background: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.testimonials__orb { display: none; }
+
+.testimonials__header {
+  text-align: center; margin-bottom: 2.5rem;
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+.testimonials__carousel {
+  position: relative; z-index: 1;
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex; flex-direction: column; gap: 1.75rem;
+}
+
+.testimonials__track {
+  position: relative;
+  min-height: 280px;
+}
+
+.testimonial-card {
+  position: absolute;
+  inset: 0;
+  padding: 2.25rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+  background: var(--color-bg);
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+
+.testimonial-card--active {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: all;
+  position: relative;
+}
+
+.testimonial-card__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #D97706;
+}
+
+.testimonial-card__quote {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: var(--color-text);
+  line-height: 1.7;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.testimonial-card__author {
+  display: flex; align-items: center; gap: 0.875rem;
+}
+
+.testimonial-card__avatar {
+  width: 46px; height: 46px;
+  border-radius: var(--radius-md);
+  background: var(--color-text);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem; font-weight: 600;
+  color: #FFFFFF; flex-shrink: 0;
+}
+
+.testimonial-card__name { font-size: 0.95rem; font-weight: 700; color: var(--color-text); }
+.testimonial-card__role { font-size: 0.825rem; color: var(--color-text-muted); }
+
+.testimonials__dots {
+  display: flex; justify-content: center; gap: 0.5rem;
+}
+
+.testimonials__dot {
+  width: 8px; height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-border-strong);
+  transition: all 0.25s ease;
+}
+
+.testimonials__dot--active {
+  background: var(--color-primary);
+  width: 24px;
+}

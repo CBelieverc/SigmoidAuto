@@ -1,0 +1,26 @@
+[
+  {
+    "step": "01",
+    "title": "Discover & Define",
+    "description": "We deep-dive into your business goals, existing systems and pain points to define a crystal-clear scope.",
+    "icon": "🔍"
+  },
+  {
+    "step": "02",
+    "title": "Design & Architect",
+    "description": "Our senior architects design the solution — wireframes, system design, tech stack selection, and proof of concept.",
+    "icon": "🏗️"
+  },
+  {
+    "step": "03",
+    "title": "Build & Iterate",
+    "description": "Agile 2-week sprints with continuous demos. You see progress every fortnight, not at the end.",
+    "icon": "⚡"
+  },
+  {
+    "step": "04",
+    "title": "Deploy & Scale",
+    "description": "Production deployment, monitoring, and post-launch support to ensure your solution runs flawlessly at scale.",
+    "icon": "🚀"
+  }
+]

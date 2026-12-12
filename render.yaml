@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: sigmoid-auto-api
+    runtime: python
+    rootDir: sigmoid-auto-api
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: CORS_ALLOW_ALL
+        value: "false"
+      - key: CORS_ORIGINS
+        value: https://sigmoidauto.com,https://www.sigmoidauto.com
