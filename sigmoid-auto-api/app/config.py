@@ -22,6 +22,16 @@ class Settings(BaseSettings):
     submissions_dir: Path = Path(__file__).resolve().parent / "data" / "submissions"
     max_resume_size_bytes: int = 5 * 1024 * 1024
 
+    # Email notifications (UI still displays public hello@sigmoidauto.com from contact.json)
+    notification_email: str = "chandanm2292@gmail.com"
+    resend_api_key: str = ""
+    resend_from_email: str = "Sigmoid Auto <onboarding@resend.dev>"
+    smtp_host: str = "smtp.gmail.com"
+    smtp_port: int = 587
+    smtp_user: str = ""
+    smtp_password: str = ""
+    smtp_use_tls: bool = True
+
     @field_validator("cors_origins", mode="before")
     @classmethod
     def parse_cors_origins(cls, value: Any) -> List[str]:

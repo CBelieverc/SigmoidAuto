@@ -21,6 +21,7 @@ from app.services.process_service import ProcessService
 from app.services.about_service import AboutService
 from app.services.portfolio_service import PortfolioService
 from app.services.newsletter_service import NewsletterService
+from app.services.email_service import EmailService
 
 
 # ---------------------------------------------------------------------------
@@ -77,12 +78,23 @@ def get_blog_service() -> BlogService:
     return BlogService(repo=get_blog_repository())
 
 
+@lru_cache(maxsize=1)
+def get_email_service() -> EmailService:
+    return EmailService()
+
+
 def get_contact_service() -> ContactService:
-    return ContactService(repo=get_contact_repository())
+    return ContactService(
+        repo=get_contact_repository(),
+        email_service=get_email_service(),
+    )
 
 
 def get_career_service() -> CareerService:
-    return CareerService(repo=get_career_repository())
+    return CareerService(
+        repo=get_career_repository(),
+        email_service=get_email_service(),
+    )
 
 
 @lru_cache(maxsize=1)
@@ -127,4 +139,7 @@ def get_newsletter_repository() -> NewsletterRepository:
 
 
 def get_newsletter_service() -> NewsletterService:
-    return NewsletterService(repo=get_newsletter_repository())
+    return NewsletterService(
+        repo=get_newsletter_repository(),
+        email_service=get_email_service(),
+    )

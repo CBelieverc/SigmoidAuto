@@ -3,6 +3,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import MagicMock, patch
 
 API_ROOT = Path(__file__).resolve().parents[1]
 if str(API_ROOT) not in sys.path:
@@ -183,6 +184,44 @@ class TestSigmoidAutoAPI(unittest.TestCase):
             parsed.cors_origins,
             ["https://sigmoidauto.com", "https://www.sigmoidauto.com"],
         )
+
+    def test_contact_display_email_unchanged_and_notification_email_configured(self) -> None:
+        contact_res = self.client.get("/api/v1/contact")
+        self.assertEqual(contact_res.status_code, 200)
+        self.assertEqual(contact_res.json()["data"]["email"], "hello@sigmoidauto.com")
+        self.assertEqual(settings.notification_email, "chandanm2292@gmail.com")
+
+    def test_contact_submit_dispatches_smtp_notification_to_configured_email(self) -> None:
+        from app.services.email_service import EmailService
+
+        orig_user = settings.smtp_user
+        orig_pass = settings.smtp_password
+        orig_resend = settings.resend_api_key
+        settings.smtp_user = "chandanm2292@gmail.com"
+        settings.smtp_password = "app-password"
+        settings.resend_api_key = ""
+
+        mock_server = MagicMock()
+        mock_smtp_cls = MagicMock()
+        mock_smtp_cls.return_value.__enter__.return_value = mock_server
+
+        try:
+            with patch("app.services.email_service.smtplib.SMTP", mock_smtp_cls):
+                sent = EmailService().send_notification(
+                    subject="Test Query",
+                    body_text="Hello",
+                    reply_to="client@example.com",
+                )
+            self.assertTrue(sent)
+            mock_server.starttls.assert_called_once()
+            mock_server.login.assert_called_once_with("chandanm2292@gmail.com", "app-password")
+            sent_msg = mock_server.send_message.call_args[0][0]
+            self.assertEqual(sent_msg["To"], "chandanm2292@gmail.com")
+            self.assertEqual(sent_msg["Reply-To"], "client@example.com")
+        finally:
+            settings.smtp_user = orig_user
+            settings.smtp_password = orig_pass
+            settings.resend_api_key = orig_resend
 
 
 if __name__ == "__main__":

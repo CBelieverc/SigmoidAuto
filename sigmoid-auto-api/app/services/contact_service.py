@@ -1,25 +1,44 @@
 import logging
 from datetime import datetime, timezone
+from typing import Optional
 from app.repositories.contact_repo import ContactRepository
 from app.schemas.contact import ContactFormSubmission, ContactInfo
+from app.services.email_service import EmailService
 
 logger = logging.getLogger(__name__)
 
 
 class ContactService:
-    def __init__(self, repo: ContactRepository) -> None:
+    def __init__(
+        self,
+        repo: ContactRepository,
+        email_service: Optional[EmailService] = None,
+    ) -> None:
         self._repo = repo
+        self._email_service = email_service or EmailService()
 
     def get_contact_info(self) -> ContactInfo:
         return self._repo.get()
 
     def submit_contact_form(self, submission: ContactFormSubmission) -> None:
-        """Persist and log the contact form submission."""
+        """Persist, email-notify, and log the contact form submission."""
         record = {
             **submission.model_dump(),
             "submitted_at": datetime.now(timezone.utc).isoformat(),
         }
         self._repo.save_submission(record)
+        self._email_service.send_notification(
+            subject=f"[Sigmoid Auto] New Project Query from {submission.name}",
+            body_text=(
+                f"Name: {submission.name}\n"
+                f"Email: {submission.email}\n"
+                f"Company: {submission.company or 'N/A'}\n"
+                f"Service: {submission.service or 'N/A'}\n"
+                f"Budget: {submission.budget or 'N/A'}\n\n"
+                f"Message:\n{submission.message}\n"
+            ),
+            reply_to=str(submission.email),
+        )
         logger.info(
             "New contact form submission | name=%s email=%s company=%s service=%s budget=%s",
             submission.name,
