@@ -1,3 +1,4 @@
+import logging
 import uvicorn
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -6,6 +7,11 @@ from fastapi.exceptions import HTTPException
 
 from app.config import settings
 from app.routers import services, testimonials, team, blog, contact, careers, stats, process, about, portfolio, newsletter
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+)
 
 app = FastAPI(
     title=settings.app_name,
