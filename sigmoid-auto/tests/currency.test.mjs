@@ -1,6 +1,27 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CURRENCIES, detectCurrencyCode } from '../src/utils/currency.js';
+import {
+  CURRENCIES,
+  detectCurrencyCode,
+  parseCloudflareTraceCountry,
+} from '../src/utils/currency.js';
+
+test('detectCurrencyCode prioritizes Cloudflare IP countryCode over timezone', () => {
+  assert.equal(detectCurrencyCode({ countryCode: 'US', timeZone: 'Asia/Kolkata' }), 'USD');
+  assert.equal(detectCurrencyCode({ countryCode: 'AE', timeZone: 'Asia/Kolkata' }), 'AED');
+  assert.equal(detectCurrencyCode({ countryCode: 'IN', timeZone: 'America/New_York' }), 'INR');
+  assert.equal(detectCurrencyCode({ countryCode: 'GB', timeZone: 'America/New_York' }), 'GBP');
+  assert.equal(detectCurrencyCode({ countryCode: 'DE', timeZone: 'America/New_York' }), 'EUR');
+  assert.equal(detectCurrencyCode({ countryCode: 'SG', timeZone: 'Asia/Kolkata' }), 'SGD');
+  assert.equal(detectCurrencyCode({ countryCode: 'AU', timeZone: 'America/New_York' }), 'AUD');
+  assert.equal(detectCurrencyCode({ countryCode: 'CA', timeZone: 'America/New_York' }), 'CAD');
+});
+
+test('parseCloudflareTraceCountry extracts loc country code cleanly', () => {
+  assert.equal(parseCloudflareTraceCountry('fl=1184f29\nip=1.2.3.4\nloc=AE\ntls=TLSv1.3\n'), 'AE');
+  assert.equal(parseCloudflareTraceCountry('loc=US\n'), 'US');
+  assert.equal(parseCloudflareTraceCountry('<!doctype html>'), '');
+});
 
 test('detectCurrencyCode maps regional timezones to local currencies', () => {
   assert.equal(detectCurrencyCode({ timeZone: 'Asia/Kolkata' }), 'INR');

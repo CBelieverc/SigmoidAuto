@@ -3,8 +3,26 @@ import {
   CURRENCIES,
   CURRENCY_CHANGE_EVENT,
   CURRENCY_STORAGE_KEY,
+  detectCurrencyCode,
   getInitialCurrencyCode,
+  hasManualCurrencyOverride,
+  parseCloudflareTraceCountry,
 } from '../utils/currency';
+
+let cachedGeoCountryPromise = null;
+
+function fetchEdgeCountryCode() {
+  if (typeof window === 'undefined' || typeof fetch === 'undefined') {
+    return Promise.resolve('');
+  }
+  if (!cachedGeoCountryPromise) {
+    cachedGeoCountryPromise = fetch('/cdn-cgi/trace', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.text() : ''))
+      .then((text) => parseCloudflareTraceCountry(text))
+      .catch(() => '');
+  }
+  return cachedGeoCountryPromise;
+}
 
 export function useRegionCurrency() {
   const [currencyCode, setCurrencyCodeState] = useState(getInitialCurrencyCode);
@@ -17,7 +35,20 @@ export function useRegionCurrency() {
       }
     };
     window.addEventListener(CURRENCY_CHANGE_EVENT, onCurrencyChange);
-    return () => window.removeEventListener(CURRENCY_CHANGE_EVENT, onCurrencyChange);
+
+    let cancelled = false;
+    if (!hasManualCurrencyOverride()) {
+      fetchEdgeCountryCode().then((countryCode) => {
+        if (cancelled || !countryCode || hasManualCurrencyOverride()) return;
+        const detected = detectCurrencyCode({ countryCode });
+        setCurrencyCodeState(detected);
+      });
+    }
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener(CURRENCY_CHANGE_EVENT, onCurrencyChange);
+    };
   }, []);
 
   const setCurrencyCode = (nextCode) => {

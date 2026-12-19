@@ -158,11 +158,62 @@ const AED_TIMEZONES = new Set([
   'Asia/Kuwait',
 ]);
 
+const COUNTRY_TO_CURRENCY = {
+  IN: 'INR',
+  US: 'USD',
+  GB: 'GBP',
+  UK: 'GBP',
+  AE: 'AED',
+  SA: 'AED',
+  QA: 'AED',
+  OM: 'AED',
+  BH: 'AED',
+  KW: 'AED',
+  SG: 'SGD',
+  AU: 'AUD',
+  NZ: 'AUD',
+  CA: 'CAD',
+  AT: 'EUR',
+  BE: 'EUR',
+  CH: 'EUR',
+  CY: 'EUR',
+  DE: 'EUR',
+  DK: 'EUR',
+  EE: 'EUR',
+  ES: 'EUR',
+  FI: 'EUR',
+  FR: 'EUR',
+  GR: 'EUR',
+  HR: 'EUR',
+  IE: 'EUR',
+  IT: 'EUR',
+  LT: 'EUR',
+  LU: 'EUR',
+  LV: 'EUR',
+  MT: 'EUR',
+  NL: 'EUR',
+  NO: 'EUR',
+  PT: 'EUR',
+  SE: 'EUR',
+  SI: 'EUR',
+  SK: 'EUR',
+};
+
+export function parseCloudflareTraceCountry(traceText = '') {
+  const match = String(traceText || '').match(/^loc=([A-Z]{2})$/m);
+  return match ? match[1] : '';
+}
+
 /**
- * Detects the best-matching currency code from timezone and locale inputs.
+ * Detects the best-matching currency code from IP country code, timezone, and locale inputs.
  * Falls back to USD when running outside a matching region.
  */
-export function detectCurrencyCode({ timeZone = '', locales = [] } = {}) {
+export function detectCurrencyCode({ countryCode = '', timeZone = '', locales = [] } = {}) {
+  const country = String(countryCode || '').trim().toUpperCase();
+  if (country && COUNTRY_TO_CURRENCY[country]) {
+    return COUNTRY_TO_CURRENCY[country];
+  }
+
   const tz = String(timeZone || '').trim();
   const localeList = (Array.isArray(locales) ? locales : [locales])
     .filter(Boolean)
@@ -197,6 +248,20 @@ export function detectCurrencyCode({ timeZone = '', locales = [] } = {}) {
   }
 
   return 'USD';
+}
+
+export function hasManualCurrencyOverride() {
+  if (typeof window === 'undefined') return false;
+  try {
+    const queryCode = new URLSearchParams(window.location.search).get('currency')?.toUpperCase();
+    if (queryCode && CURRENCIES[queryCode]) return true;
+
+    const saved = window.localStorage.getItem(CURRENCY_STORAGE_KEY)?.toUpperCase();
+    if (saved && CURRENCIES[saved]) return true;
+  } catch {
+    // Ignore storage/URL access errors
+  }
+  return false;
 }
 
 export function getInitialCurrencyCode() {
