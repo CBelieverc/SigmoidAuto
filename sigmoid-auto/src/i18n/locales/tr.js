@@ -246,5 +246,49 @@ export default {
       { role: 'CTO ve Kurucu Ortak', bio: 'Teknik mimari, yapay zekâ/ML sistem tasarımı ve üretim güvenilirliğini yönetir.' },
       { role: 'Mühendislik Başkanı', bio: 'Web, mobil ve bulut altyapısı genelinde uçtan uca yazılım kalitesi ve teslim hızını yönetir.' },
     ],
+    blogs: {
+          "agentic-ai-reshaping-enterprise-2025": {
+                "tag": "Agentic AI",
+                "readTime": "7 dk okuma",
+                "title": "Agentic AI 2025’te Kurumsal Operasyonları Nasıl Dönüştürüyor",
+                "excerpt": "Çok adımlı planlama yapan, uygulayan ve kendini düzelten yapay zekâ sistemleri artık sadece araştırma değil. İşte sahadaki gerçekler."
+          },
+          "production-ml-pipelines-without-complexity": {
+                "tag": "MLOps",
+                "readTime": "8 dk okuma",
+                "title": "Gereksiz Karmaşıklık Olmadan Canlı ML Hatları Kurmak",
+                "excerpt": "Çoğu ML projesi model kötü olduğu için değil, çevresindeki altyapı gerçek dünyada çöktüğü için başarısız olur."
+          },
+          "whatsapp-ai-agent-for-your-business": {
+                "tag": "Konuşma AI’sı",
+                "readTime": "6 dk okuma",
+                "title": "İşletmenizin Neden Bir WhatsApp AI Ajanına İhtiyacı Var?",
+                "excerpt": "Müşterilerin en sık kullandığı uygulamada çalışan bir AI ajanı, yeni uygulama indirtmeden destek ve satışları dönüştürür."
+          },
+          "rpa-vs-ai-automation-which-to-choose": {
+                "tag": "Otomasyon",
+                "readTime": "7 dk okuma",
+                "title": "RPA ve AI Otomasyonu: İşletmenizin Gerçekte Hangisine İhtiyacı Var?",
+                "excerpt": "Sıkça karıştırılırlar ancak tamamen farklı sorunları çözerler. Yanlış seçim pahalıya mal olur."
+          },
+          "data-analytics-mistakes-indian-smes": {
+                "tag": "Veri Analitiği",
+                "readTime": "6 dk okuma",
+                "title": "KOBİ’lerin Sürekli Yaptığı 5 Veri Analitiği Hatası (ve Çözümleri)",
+                "excerpt": "Büyüyen işletmeler kullanamadıkları bir veri altın madeninin üzerinde oturuyor. Engeller neredeyse her zaman stratejiktir."
+          },
+          "cloud-cost-optimisation-for-ai-workloads": {
+                "tag": "Bulut",
+                "readTime": "8 dk okuma",
+                "title": "AI İş Yükleri İçin Bulut Maliyeti Optimizasyonu: Pratik Rehber",
+                "excerpt": "AI iş yükleri bulut bütçelerini diğer her kategoriden daha hızlı tüketir. Performanstan ödün vermeden maliyet kontrolü yöntemleri."
+          },
+          "how-to-evaluate-ai-vendor-india": {
+                "tag": "Strateji",
+                "readTime": "6 dk okuma",
+                "title": "Bir AI ve Yazılım Tedarikçisi Nasıl Değerlendirilir: Kontrol Listesi",
+                "excerpt": "Pazar süslü sunumlarla dolu. Gerçek mühendislik kapasitesini boş vaatlerden ayırmanın pratik yolları."
+          }
+    },
   },
 };

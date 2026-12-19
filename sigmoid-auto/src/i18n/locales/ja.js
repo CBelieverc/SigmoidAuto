@@ -246,5 +246,49 @@ export default {
       { role: 'CTO・共同創業者', bio: 'システムアーキテクチャ、AI/ML設計、本番環境の信頼性確保を統括。' },
       { role: 'エンジニアリング責任者', bio: 'Web・モバイル・クラウド全般のエンドツーエンド開発品質と開発スピードを牽引。' },
     ],
+    blogs: {
+          "agentic-ai-reshaping-enterprise-2025": {
+                "tag": "エージェンティックAI",
+                "readTime": "読了 7分",
+                "title": "2025年、自律型AIエージェントが企業業務をどう変革しているか",
+                "excerpt": "複数ステップで計画・実行・自己修正を行うAIシステムは研究段階を超えました。現場での実践的な導入像を解説します。"
+          },
+          "production-ml-pipelines-without-complexity": {
+                "tag": "MLOps",
+                "readTime": "読了 8分",
+                "title": "過剰な複雑さを避けた本番MLパイプラインの構築法",
+                "excerpt": "多くのMLプロジェクトが失敗する理由はモデルではなく本番基盤の崩壊です。実運用に耐えるシンプルな設計を解説します。"
+          },
+          "whatsapp-ai-agent-for-your-business": {
+                "tag": "対話型AI",
+                "readTime": "読了 6分",
+                "title": "ビジネスにWhatsApp AIエージェントが必要な理由と導入法",
+                "excerpt": "顧客が毎日使うチャットアプリ上で動くAIエージェントは、専用アプリ不要でサポート・営業・業務を一変させます。"
+          },
+          "rpa-vs-ai-automation-which-to-choose": {
+                "tag": "業務自動化",
+                "readTime": "読了 7分",
+                "title": "RPAとAI自動化：貴社に本当に必要なのはどちらか？",
+                "excerpt": "混同されがちなRPAとAI自動化ですが、解決する課題は根本的に異なります。誤った選択は大きなコスト損失につながります。"
+          },
+          "data-analytics-mistakes-indian-smes": {
+                "tag": "データ分析",
+                "readTime": "読了 6分",
+                "title": "中小企業が陥りがちなデータ分析5つの失敗と改善策",
+                "excerpt": "多くの企業が活用できないデータ資産を抱えています。障壁の多くは技術ではなく組織と戦略にあります。"
+          },
+          "cloud-cost-optimisation-for-ai-workloads": {
+                "tag": "クラウド",
+                "readTime": "読了 8分",
+                "title": "AIワークロードのためのクラウドコスト最適化実践ガイド",
+                "excerpt": "AI処理は他のどのシステムよりも急速にクラウド予算を消費します。性能を落とさず推論・学習コストを抑える手法を紹介します。"
+          },
+          "how-to-evaluate-ai-vendor-india": {
+                "tag": "戦略",
+                "readTime": "読了 6分",
+                "title": "AI・ソフトウェア開発ベンダーを見極める実践チェックリスト",
+                "excerpt": "華やかな提案書と流行語が溢れる市場で、本物の技術力を持つパートナーを見分けるためのポイントを整理しました。"
+          }
+    },
   },
 };

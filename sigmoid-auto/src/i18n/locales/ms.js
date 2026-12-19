@@ -246,5 +246,49 @@ export default {
       { role: 'CTO & Pengasas Bersama', bio: 'Menyelia seni bina teknikal, reka bentuk sistem AI/ML dan kebolehpercayaan pengeluaran.' },
       { role: 'Ketua Kejuruteraan', bio: 'Memacu penyampaian perisian menyeluruh merentas web, mudah alih dan awan dengan kualiti tinggi.' },
     ],
+    blogs: {
+          "agentic-ai-reshaping-enterprise-2025": {
+                "tag": "AI Ejenik",
+                "readTime": "7 min bacaan",
+                "title": "Bagaimana AI Ejenik Mengubah Operasi Perusahaan pada 2025",
+                "excerpt": "Sistem AI yang merancang, bertindak dan membetulkan diri sendiri merentasi pelbagai langkah kini bukan lagi sekadar kajian."
+          },
+          "production-ml-pipelines-without-complexity": {
+                "tag": "MLOps",
+                "readTime": "8 min bacaan",
+                "title": "Saluran ML Pengeluaran Tanpa Kerumitan Berlebihan",
+                "excerpt": "Kebanyakan projek ML gagal bukan kerana model lemah, tetapi kerana infrastruktur di sekelilingnya runtuh dalam operasi sebenar."
+          },
+          "whatsapp-ai-agent-for-your-business": {
+                "tag": "AI Perbualan",
+                "readTime": "6 min bacaan",
+                "title": "Perniagaan Anda Perlukan Ejen AI WhatsApp. Ini Sebab & Caranya.",
+                "excerpt": "Ejen AI dalam aplikasi yang paling kerap digunakan pelanggan mengubah sokongan, jualan dan operasi tanpa memuat turun aplikasi baharu."
+          },
+          "rpa-vs-ai-automation-which-to-choose": {
+                "tag": "Automasi",
+                "readTime": "7 min bacaan",
+                "title": "RPA lwn Automasi AI: Mana Satu Yang Perniagaan Anda Perlukan?",
+                "excerpt": "Kedua-duanya sering disamakan, namun menyelesaikan masalah yang sangat berbeza. Memilih yang salah amat merugikan."
+          },
+          "data-analytics-mistakes-indian-smes": {
+                "tag": "Analitik Data",
+                "readTime": "6 min bacaan",
+                "title": "5 Kesilapan Analitik Data PKS (dan Cara Memperbaikinya)",
+                "excerpt": "Perniagaan kecil dan sederhana memiliki data berharga yang tidak dimanfaatkan. Halangannya hampir selalu bersifat strategik."
+          },
+          "cloud-cost-optimisation-for-ai-workloads": {
+                "tag": "Awan",
+                "readTime": "8 min bacaan",
+                "title": "Pengoptimuman Kos Awan untuk Beban Kerja AI: Panduan Praktikal",
+                "excerpt": "Beban kerja AI menggunakan bajet awan lebih pantas daripada kategori lain. Ini teknik kami mengawal kos tanpa menjejaskan prestasi."
+          },
+          "how-to-evaluate-ai-vendor-india": {
+                "tag": "Strategi",
+                "readTime": "6 min bacaan",
+                "title": "Cara Menilai Vendor AI & Perisian: Senarai Semak Praktikal",
+                "excerpt": "Pasaran dipenuhi pembentangan menarik. Begini cara membezakan keupayaan kejuruteraan sebenar daripada kata-kata kosong."
+          }
+    },
   },
 };

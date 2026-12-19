@@ -246,5 +246,49 @@ export default {
       { role: 'CTO e Cofundador', bio: 'Supervisiona arquitetura técnica, sistemas de IA/ML e confiabilidade em produção para fluxos complexos.' },
       { role: 'Head de Engenharia', bio: 'Conduz a entrega de ponta a ponta em web, mobile e nuvem garantindo qualidade técnica e velocidade.' },
     ],
+    blogs: {
+          "agentic-ai-reshaping-enterprise-2025": {
+                "tag": "IA Agêntica",
+                "readTime": "7 min de leitura",
+                "title": "Como a IA Agêntica Está Transformando Operações Empresariais em 2025",
+                "excerpt": "Sistemas de IA que planejam, agem e se autocorrigem em múltiplas etapas já são realidade. Veja como funciona a adoção prática."
+          },
+          "production-ml-pipelines-without-complexity": {
+                "tag": "MLOps",
+                "readTime": "8 min de leitura",
+                "title": "Pipelines de ML em Produção Sem Complexidade Excessiva",
+                "excerpt": "A maioria dos projetos de ML falha não pelo modelo, mas pela infraestrutura que não resiste ao mundo real. Veja como construir pipelines sólidos."
+          },
+          "whatsapp-ai-agent-for-your-business": {
+                "tag": "IA Conversacional",
+                "readTime": "6 min de leitura",
+                "title": "Sua Empresa Precisa de um Agente de IA no WhatsApp. Por Quê e Como.",
+                "excerpt": "Um agente de IA no aplicativo que seus clientes já usam todos os dias transforma suporte, vendas e operações sem exigir novos downloads."
+          },
+          "rpa-vs-ai-automation-which-to-choose": {
+                "tag": "Automação",
+                "readTime": "7 min de leitura",
+                "title": "RPA vs Automação com IA: Qual Sua Empresa Realmente Precisa?",
+                "excerpt": "Automação robótica e automação com IA são frequentemente confundidas, mas resolvem problemas bem distintos."
+          },
+          "data-analytics-mistakes-indian-smes": {
+                "tag": "Análise de Dados",
+                "readTime": "6 min de leitura",
+                "title": "5 Erros de Análise de Dados em PMEs (e Como Corrigi-los)",
+                "excerpt": "Empresas em crescimento acumulam dados valiosos que não conseguem usar. Os obstáculos quase sempre são estratégicos, não técnicos."
+          },
+          "cloud-cost-optimisation-for-ai-workloads": {
+                "tag": "Cloud",
+                "readTime": "8 min de leitura",
+                "title": "Otimização de Custos em Nuvem para Cargas de IA: Guia Prático",
+                "excerpt": "Cargas de IA consomem orçamentos cloud mais rápido que qualquer outra área. Veja técnicas para controlar custos sem perder performance."
+          },
+          "how-to-evaluate-ai-vendor-india": {
+                "tag": "Estratégia",
+                "readTime": "6 min de leitura",
+                "title": "Como Avaliar um Fornecedor de IA e Software: Checklist Prático",
+                "excerpt": "O mercado está cheio de apresentações bonitas. Saiba como separar capacidade real de engenharia de discursos vazios."
+          }
+    },
   },
 };

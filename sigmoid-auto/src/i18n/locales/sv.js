@@ -246,5 +246,49 @@ export default {
       { role: 'CTO & Medgrundare', bio: 'Ansvarar för systemarkitektur, AI/ML-design och hög driftsäkerhet i produktion.' },
       { role: 'Head of Engineering', bio: 'Styr leverans över webb, mobil och moln med starkt fokus på kodkvalitet och tempo.' },
     ],
+    blogs: {
+          "agentic-ai-reshaping-enterprise-2025": {
+                "tag": "Agentisk AI",
+                "readTime": "7 min läsning",
+                "title": "Hur Agentisk AI Omformar Företagsdrift under 2025",
+                "excerpt": "AI-system som planerar, agerar och korrigerar sig själva över flera steg är inte längre bara forskning."
+          },
+          "production-ml-pipelines-without-complexity": {
+                "tag": "MLOps",
+                "readTime": "8 min läsning",
+                "title": "Produktionsklara ML-Pipelines Utan Onödig Komplexitet",
+                "excerpt": "De flesta ML-projekt misslyckas inte på grund av dåliga modeller, utan för att infrastrukturen brister i verklig drift."
+          },
+          "whatsapp-ai-agent-for-your-business": {
+                "tag": "Konversationell AI",
+                "readTime": "6 min läsning",
+                "title": "Ditt Företag Behöver en WhatsApp AI-Agent. Varför och Hur.",
+                "excerpt": "En AI-agent i kundernas mest använda app förbättrar support, försäljning och drift utan att kräva nya nedladdningar."
+          },
+          "rpa-vs-ai-automation-which-to-choose": {
+                "tag": "Automatisering",
+                "readTime": "7 min läsning",
+                "title": "RPA vs AI-Automatisering: Vad Behöver Ert Företag Egentligen?",
+                "excerpt": "Begreppen blandas ofta ihop men löser helt olika problem. Att välja fel blir snabbt dyrt."
+          },
+          "data-analytics-mistakes-indian-smes": {
+                "tag": "Dataanalys",
+                "readTime": "6 min läsning",
+                "title": "5 Vanliga Dataanalys-Misstag i SMB-Företag (och Lösningarna)",
+                "excerpt": "Mindre och medelstora företag har värdefull data som inte används. Hindren är nästan alltid organisatoriska."
+          },
+          "cloud-cost-optimisation-for-ai-workloads": {
+                "tag": "Molnet",
+                "readTime": "8 min läsning",
+                "title": "Molnkostnadsoptimering för AI-Arbetslaster: Praktisk Guide",
+                "excerpt": "AI-arbetslaster förbrukar molnbudget snabbare än någon annan kategori. Så håller vi kostnaderna nere utan att tappa prestanda."
+          },
+          "how-to-evaluate-ai-vendor-india": {
+                "tag": "Strategi",
+                "readTime": "6 min läsning",
+                "title": "Så Utvärderar Ni en AI- & Mjukvaruleverantör: Checklista",
+                "excerpt": "Marknaden är full av fina presentationer. Så skiljer ni verklig ingenjörskapacitet från tomma ord."
+          }
+    },
   },
 };

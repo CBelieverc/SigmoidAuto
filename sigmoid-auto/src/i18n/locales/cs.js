@@ -246,5 +246,49 @@ export default {
       { role: 'CTO & Spoluzakladatel', bio: 'Dohlíží na technickou architekturu, návrh AI/ML systémů a spolehlivost v produkci.' },
       { role: 'Head of Engineering', bio: 'Vede kompletní dodávky v oblasti webu, mobilů a cloudu s důrazem na kvalitu a termíny.' },
     ],
+    blogs: {
+          "agentic-ai-reshaping-enterprise-2025": {
+                "tag": "Agentní AI",
+                "readTime": "7 min čtení",
+                "title": "Jak Agentní AI Mění Firemní Provoz v Roce 2025",
+                "excerpt": "AI systémy schopné plánovat, jednat a samy se opravovat ve více krocích už nejsou jen výzkum. Podívejte se na praxi."
+          },
+          "production-ml-pipelines-without-complexity": {
+                "tag": "MLOps",
+                "readTime": "8 min čtení",
+                "title": "Produkční ML Pipeline Bez Zbytečné Složité Architektury",
+                "excerpt": "Většina ML projektů neselže kvůli modelu, ale kvůli infrastruktuře, která se v provozu zhroutí. Takhle vydrží."
+          },
+          "whatsapp-ai-agent-for-your-business": {
+                "tag": "Konverzační AI",
+                "readTime": "6 min čtení",
+                "title": "Vaše Firma Potřebuje WhatsApp AI Agenta. Proč a Jak.",
+                "excerpt": "AI agent v aplikaci, kterou zákazníci používají každý den, promění podporu i obchod bez nutnosti stahovat novou aplikaci."
+          },
+          "rpa-vs-ai-automation-which-to-choose": {
+                "tag": "Automatizace",
+                "readTime": "7 min čtení",
+                "title": "RPA vs AI Automatizace: Co Vaše Firma Skutečně Potřebuje?",
+                "excerpt": "Často se zaměňují, ale řeší zásadně odlišné problémy. Špatná volba je drahá chyba."
+          },
+          "data-analytics-mistakes-indian-smes": {
+                "tag": "Datová Analytika",
+                "readTime": "6 min čtení",
+                "title": "5 Chyb v Datové Analytice MSP (a Jak Je Opravit)",
+                "excerpt": "Menší a střední firmy sedí na pokladu dat, která neumějí využít. Překážky bývají organizační, ne technické."
+          },
+          "cloud-cost-optimisation-for-ai-workloads": {
+                "tag": "Cloud",
+                "readTime": "8 min čtení",
+                "title": "Optimalizace Cloudových Nákladů pro AI: Praktický Průvodce",
+                "excerpt": "AI zátěže spotřebují cloudový rozpočet rychleji než cokoliv jiného. Tady jsou techniky, jak udržet náklady pod kontrolou."
+          },
+          "how-to-evaluate-ai-vendor-india": {
+                "tag": "Strategie",
+                "readTime": "6 min čtení",
+                "title": "Jak Vyhodnotit Dodavatele AI a Softwaru: Praktický Checklist",
+                "excerpt": "Trh je plný líbivých prezentací. Takto odlišíte skutečné inženýrské schopnosti od prázdných frází."
+          }
+    },
   },
 };

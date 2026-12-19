@@ -6,8 +6,9 @@ import './Blog.css';
 
 export default function Blog() {
   const containerRef = useStaggerAnimation(0.1);
-  const { data: blogs, loading, error } = useBlogs();
-  const { ui, routePrefix } = useI18n();
+  const { data: rawBlogs, loading, error } = useBlogs();
+  const { ui, routePrefix, localizeBlogs } = useI18n();
+  const blogs = localizeBlogs(rawBlogs);
   const featured = (blogs ?? []).slice(0, 3);
 
   if (!loading && (error || !blogs || blogs.length === 0)) return null;

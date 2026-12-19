@@ -246,5 +246,49 @@ export default {
       { role: 'CTO & Mitgründer', bio: 'Verantwortet Systemarchitektur, KI/ML-Design und Produktionszuverlässigkeit für komplexe Anforderungen.' },
       { role: 'Head of Engineering', bio: 'Steuert End-to-End-Auslieferung über Web, Mobile und Cloud mit höchstem Anspruch an Codequalität.' },
     ],
+    blogs: {
+          "agentic-ai-reshaping-enterprise-2025": {
+                "tag": "Agentische KI",
+                "readTime": "7 Min. Lesezeit",
+                "title": "Wie Agentische KI Unternehmensabläufe 2025 Neu Formt",
+                "excerpt": "KI-Systeme, die mehrstufig planen, handeln und sich selbst korrigieren, sind längst Praxis. So sieht produktive Einführung wirklich aus."
+          },
+          "production-ml-pipelines-without-complexity": {
+                "tag": "MLOps",
+                "readTime": "8 Min. Lesezeit",
+                "title": "Produktive ML-Pipelines Ohne Komplexitätsballast",
+                "excerpt": "Die meisten ML-Projekte scheitern nicht am Modell, sondern an instabiler Infrastruktur. So bauen Sie verlässliche Pipelines."
+          },
+          "whatsapp-ai-agent-for-your-business": {
+                "tag": "Konversationelle KI",
+                "readTime": "6 Min. Lesezeit",
+                "title": "Warum Ihr Unternehmen Einen WhatsApp-KI-Agenten Braucht",
+                "excerpt": "Ein KI-Assistent direkt in der meistgenutzten App Ihrer Kunden verändert Support, Vertrieb und Betrieb ohne neue App-Downloads."
+          },
+          "rpa-vs-ai-automation-which-to-choose": {
+                "tag": "Automatisierung",
+                "readTime": "7 Min. Lesezeit",
+                "title": "RPA vs. KI-Automatisierung: Was Braucht Ihr Unternehmen Wirklich?",
+                "excerpt": "Beide Begriffe werden oft vermischt, lösen aber grundlegend verschiedene Aufgaben. Eine Fehlentscheidung wird schnell teuer."
+          },
+          "data-analytics-mistakes-indian-smes": {
+                "tag": "Datenanalyse",
+                "readTime": "6 Min. Lesezeit",
+                "title": "5 Häufige Datenanalyse-Fehler im Mittelstand (und Wie Man Sie Behebt)",
+                "excerpt": "Wachsende Unternehmen sitzen auf wertvollen Daten, nutzen sie aber kaum. Die Hürden sind meist organisatorisch, nicht technisch."
+          },
+          "cloud-cost-optimisation-for-ai-workloads": {
+                "tag": "Cloud",
+                "readTime": "8 Min. Lesezeit",
+                "title": "Cloud-Kostenoptimierung für KI-Workloads: Ein Praxisleitfaden",
+                "excerpt": "KI-Workloads verbrauchen Cloud-Budgets schneller als jede andere Kategorie. Mit diesen Techniken bleiben Kosten und Leistung im Gleichgewicht."
+          },
+          "how-to-evaluate-ai-vendor-india": {
+                "tag": "Strategie",
+                "readTime": "6 Min. Lesezeit",
+                "title": "So Bewerten Sie Einen KI- & Software-Partner: Klare Checkliste",
+                "excerpt": "Der Markt ist voll von großen Versprechen. So trennen Sie echte Engineering-Kompetenz von Hochglanz-Präsentationen."
+          }
+    },
   },
 };

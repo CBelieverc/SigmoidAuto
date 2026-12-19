@@ -246,5 +246,49 @@ export default {
       { role: 'CTO & Cofondateur', bio: 'Supervise l’architecture technique, la conception des systèmes IA/ML et la fiabilité en production.' },
       { role: 'Directeur de l’Ingénierie', bio: 'Pilote la livraison logicielle web, mobile et cloud avec un haut niveau de qualité et d’exécution.' },
     ],
+    blogs: {
+          "agentic-ai-reshaping-enterprise-2025": {
+                "tag": "IA Agentique",
+                "readTime": "7 min de lecture",
+                "title": "Comment l’IA Agentique Transforme les Opérations d’Entreprise en 2025",
+                "excerpt": "Les systèmes d’IA capables de planifier, agir et s’autocorriger en plusieurs étapes ne sont plus théoriques. Voici leur adoption concrète sur le terrain."
+          },
+          "production-ml-pipelines-without-complexity": {
+                "tag": "MLOps",
+                "readTime": "8 min de lecture",
+                "title": "Des Pipelines ML en Production Sans Surcouche Complexe",
+                "excerpt": "La plupart des projets ML échouent non à cause des modèles, mais parce que l’infrastructure cède en conditions réelles. Voici comment bâtir du solide."
+          },
+          "whatsapp-ai-agent-for-your-business": {
+                "tag": "IA Conversationnelle",
+                "readTime": "6 min de lecture",
+                "title": "Votre Entreprise a Besoin d’un Agent IA WhatsApp. Pourquoi et Comment.",
+                "excerpt": "Un agent IA intégré à l’application la plus utilisée par vos clients transforme support, ventes et opérations sans aucune installation."
+          },
+          "rpa-vs-ai-automation-which-to-choose": {
+                "tag": "Automatisation",
+                "readTime": "7 min de lecture",
+                "title": "RPA vs Automatisation IA : Laquelle Faut-il Vraiment Choisir ?",
+                "excerpt": "Souvent confondues, ces deux approches résolvent pourtant des problèmes radicalement différents. Se tromper coûte cher."
+          },
+          "data-analytics-mistakes-indian-smes": {
+                "tag": "Analytique Data",
+                "readTime": "6 min de lecture",
+                "title": "5 Erreurs d’Analytique Data Courantes en PME (et Comment les Corriger)",
+                "excerpt": "Les PME disposent de mines d’or de données inexploitées. Les freins sont presque toujours organisationnels et stratégiques."
+          },
+          "cloud-cost-optimisation-for-ai-workloads": {
+                "tag": "Cloud",
+                "readTime": "8 min de lecture",
+                "title": "Optimiser les Coûts Cloud des Charges IA : Guide Pratique",
+                "excerpt": "Les charges d’IA consomment le budget cloud plus vite que tout le reste. Voici nos méthodes pour maîtriser inférence et entraînement."
+          },
+          "how-to-evaluate-ai-vendor-india": {
+                "tag": "Stratégie",
+                "readTime": "6 min de lecture",
+                "title": "Comment Évaluer un Prestataire IA & Logiciel : Liste de Contrôle",
+                "excerpt": "Le marché regorge de discours séduisants. Voici comment distinguer une véritable maîtrise technique des présentations commerciales."
+          }
+    },
   },
 };

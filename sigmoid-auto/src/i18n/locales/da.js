@@ -246,5 +246,49 @@ export default {
       { role: 'CTO & Medstifter', bio: 'Står i spidsen for teknisk arkitektur, AI/ML-design og driftssikkerhed i produktion.' },
       { role: 'Head of Engineering', bio: 'Leder leverancen på tværs af web, mobil og cloud med højt fokus på kvalitet.' },
     ],
+    blogs: {
+          "agentic-ai-reshaping-enterprise-2025": {
+                "tag": "Agentisk AI",
+                "readTime": "7 min læsning",
+                "title": "Hvordan Agentisk AI Omformer Virksomhedsdrift i 2025",
+                "excerpt": "AI-systemer, der planlægger, handler og korrigerer sig selv over flere trin, er nu virkelighed i erhvervslivet."
+          },
+          "production-ml-pipelines-without-complexity": {
+                "tag": "MLOps",
+                "readTime": "8 min læsning",
+                "title": "ML-Pipelines i Produktion Uden Unødig Kompleksitet",
+                "excerpt": "De fleste ML-projekter fejler ikke på grund af dårlige modeller, men fordi infrastrukturen bryder sammen i virkeligheden."
+          },
+          "whatsapp-ai-agent-for-your-business": {
+                "tag": "Samtale-AI",
+                "readTime": "6 min læsning",
+                "title": "Din Virksomhed Har Brug for en WhatsApp AI-Agent. Hvorfor og Hvordan.",
+                "excerpt": "En AI-agent i kundernes foretrukne beskedapp forvandler support, salg og drift uden at kræve nye downloads."
+          },
+          "rpa-vs-ai-automation-which-to-choose": {
+                "tag": "Automatisering",
+                "readTime": "7 min læsning",
+                "title": "RPA vs AI-Automatisering: Hvad Har Din Virksomhed Faktisk Brug For?",
+                "excerpt": "De bliver ofte forvekslet, men løser fundamentalt forskellige problemer. Det forkerte valg er dyrt."
+          },
+          "data-analytics-mistakes-indian-smes": {
+                "tag": "Dataanalyse",
+                "readTime": "6 min læsning",
+                "title": "5 Dataanalyse-Fejl SMV’er Bliver Ved Med at Begå (og Hvordan De Løses)",
+                "excerpt": "Voksende virksomheder sidder på guldgruber af data, de ikke bruger. Forhindringerne er næsten altid strategiske."
+          },
+          "cloud-cost-optimisation-for-ai-workloads": {
+                "tag": "Cloud",
+                "readTime": "8 min læsning",
+                "title": "Cloud-Omkostningsoptimering til AI-Workloads: Praktisk Guide",
+                "excerpt": "AI-workloads bruger cloudbudgetter hurtigere end nogen anden kategori. Her er metoderne til at styre omkostningerne."
+          },
+          "how-to-evaluate-ai-vendor-india": {
+                "tag": "Strategi",
+                "readTime": "6 min læsning",
+                "title": "Sådan Vurderer Du en AI- & Softwareleverandør: Praktisk Tjekliste",
+                "excerpt": "Markedet er fyldt med flotte slides. Sådan skelner du reel teknisk styrke fra tomme buzzwords."
+          }
+    },
   },
 };

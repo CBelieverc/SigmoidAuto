@@ -246,5 +246,49 @@ export default {
       { role: 'CTO & Medgründer', bio: 'Har ansvar for teknisk arkitektur, AI/ML-design og driftssikkerhet i produksjon.' },
       { role: 'Head of Engineering', bio: 'Styrer leveranser på tvers av web, mobil og sky med høyt fokus på kvalitet.' },
     ],
+    blogs: {
+          "agentic-ai-reshaping-enterprise-2025": {
+                "tag": "Agentisk AI",
+                "readTime": "7 min lesing",
+                "title": "Hvordan Agentisk AI Omformer Bedriftsdrift i 2025",
+                "excerpt": "AI-systemer som planlegger, handler og retter seg selv over flere steg er ikke lenger bare forskning."
+          },
+          "production-ml-pipelines-without-complexity": {
+                "tag": "MLOps",
+                "readTime": "8 min lesing",
+                "title": "ML-Pipelines i Produksjon Uten Kompleksitetsavgift",
+                "excerpt": "De fleste ML-prosjekter feiler ikke på grunn av dårlige modeller, men fordi infrastrukturen rundt bryter sammen."
+          },
+          "whatsapp-ai-agent-for-your-business": {
+                "tag": "Samtale-AI",
+                "readTime": "6 min lesing",
+                "title": "Bedriften Din Trenger en WhatsApp AI-Agent. Hvorfor og Hvordan.",
+                "excerpt": "En AI-agent i appen kundene allerede bruker mest, forvandler kundestøtte, salg og drift uten ekstra apper."
+          },
+          "rpa-vs-ai-automation-which-to-choose": {
+                "tag": "Automatisering",
+                "readTime": "7 min lesing",
+                "title": "RPA vs AI-Automatisering: Hva Trenger Bedriften Din Egentlig?",
+                "excerpt": "De blandes ofte sammen, men løser helt ulike problemer. Feil valg blir raskt kostbart."
+          },
+          "data-analytics-mistakes-indian-smes": {
+                "tag": "Dataanalyse",
+                "readTime": "6 min lesing",
+                "title": "5 Dataanalyse-Feil SMB-er Gjør (og Hvordan Fikse Dem)",
+                "excerpt": "Små og mellomstore bedrifter sitter på verdifulle data de ikke klarer å bruke. Hindringene er sjelden tekniske."
+          },
+          "cloud-cost-optimisation-for-ai-workloads": {
+                "tag": "Sky",
+                "readTime": "8 min lesing",
+                "title": "Kostnadsoptimalisering i Skyen for AI-Arbeidsmengder",
+                "excerpt": "AI-arbeidsmengder bruker skybudsjett raskere enn noen annen kategori. Slik holder du kostnadene under kontroll."
+          },
+          "how-to-evaluate-ai-vendor-india": {
+                "tag": "Strategi",
+                "readTime": "6 min lesing",
+                "title": "Slik Vurderer Du en AI- og Programvareleverandør: Sjekkliste",
+                "excerpt": "Markedet er fullt av pene presentasjoner. Slik skiller du ekte ingeniørkompetanse fra tomme løfter."
+          }
+    },
   },
 };

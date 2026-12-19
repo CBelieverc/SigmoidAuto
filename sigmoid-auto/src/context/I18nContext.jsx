@@ -177,6 +177,27 @@ export function I18nProvider({ children }) {
     [lang, localePack],
   );
 
+  const localizeBlog = useCallback(
+    (post) => {
+      if (!post || typeof post !== 'object') return post;
+      const ov = lang !== 'en' ? localePack?.data?.blogs?.[post.slug] : null;
+      if (!ov) return post;
+      return {
+        ...post,
+        tag: ov.tag || post.tag,
+        title: ov.title || post.title,
+        excerpt: ov.excerpt || post.excerpt,
+        readTime: ov.readTime || post.readTime,
+      };
+    },
+    [lang, localePack],
+  );
+
+  const localizeBlogs = useCallback(
+    (posts) => (Array.isArray(posts) ? posts.map(localizeBlog) : posts),
+    [localizeBlog],
+  );
+
   const routePrefix = regionSlug ? `/${regionSlug}` : '';
 
   const value = useMemo(
@@ -193,6 +214,8 @@ export function I18nProvider({ children }) {
       ui,
       localizeArray,
       localizeObject,
+      localizeBlog,
+      localizeBlogs,
       setLanguage,
     }),
     [
@@ -207,6 +230,8 @@ export function I18nProvider({ children }) {
       ui,
       localizeArray,
       localizeObject,
+      localizeBlog,
+      localizeBlogs,
       setLanguage,
     ],
   );

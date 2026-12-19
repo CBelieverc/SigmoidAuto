@@ -36,8 +36,9 @@ function SkeletonCard() {
 
 export default function BlogListPage() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
-  const { data: blogs, loading } = useBlogs();
-  const { lang, ui, routePrefix } = useI18n();
+  const { data: rawBlogs, loading } = useBlogs();
+  const { ui, routePrefix, localizeBlogs } = useI18n();
+  const blogs = localizeBlogs(rawBlogs);
 
   const [featured, ...rest] = blogs ?? [];
 
@@ -57,7 +58,6 @@ export default function BlogListPage() {
             <span className="section-label">{ui.blog.label}</span>
             <h1 className="blog-list__hero-title">{ui.blog.allArticlesTitle}</h1>
             <p className="blog-list__hero-sub">{ui.blog.allArticlesSub}</p>
-            {lang !== 'en' && <p className="blog-list__hero-sub">{ui.blog.languageNotice}</p>}
           </div>
         </div>
 

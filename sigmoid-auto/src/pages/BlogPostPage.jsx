@@ -1,7 +1,8 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useBlog, useBlogs } from '../api/hooks';
 import { useI18n } from '../hooks/useI18n';
+import { translateBlogBlocks } from '../utils/translateBlog';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import SEO from '../components/seo/SEO';
@@ -68,11 +69,45 @@ function PostSkeleton() {
 
 export default function BlogPostPage() {
   const { slug } = useParams();
-  const { data: post, loading, error } = useBlog(slug);
-  const { data: allBlogs } = useBlogs();
-  const { ui, routePrefix } = useI18n();
+  const { data: rawPost, loading, error } = useBlog(slug);
+  const { data: rawAllBlogs } = useBlogs();
+  const { lang, ui, routePrefix, localizeBlog, localizeBlogs } = useI18n();
+  const post = localizeBlog(rawPost);
+  const allBlogs = localizeBlogs(rawAllBlogs);
 
-  useEffect(() => { window.scrollTo(0, 0); }, [slug]);
+  const [translatedBlocks, setTranslatedBlocks] = useState(null);
+  const [translating, setTranslating] = useState(false);
+  const [showOriginal, setShowOriginal] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
+
+  useEffect(() => {
+    let cancelled = false;
+    setTranslatedBlocks(null);
+    setShowOriginal(false);
+    if (!rawPost?.content || lang === 'en') {
+      setTranslating(false);
+      return;
+    }
+
+    setTranslating(true);
+    translateBlogBlocks(slug, rawPost.content, lang)
+      .then((blocks) => {
+        if (!cancelled && blocks) setTranslatedBlocks(blocks);
+      })
+      .catch(() => {
+        if (!cancelled) setTranslatedBlocks(null);
+      })
+      .finally(() => {
+        if (!cancelled) setTranslating(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [slug, rawPost, lang]);
 
   const articleJsonLd = useMemo(() => {
     if (!post) return null;
@@ -107,6 +142,8 @@ export default function BlogPostPage() {
   if (error || !post) return <Navigate to={`${routePrefix}/blog`} replace />;
 
   const related = (allBlogs ?? []).filter((b) => b.slug !== slug).slice(0, 3);
+  const activeContent =
+    lang !== 'en' && !showOriginal && translatedBlocks ? translatedBlocks : post.content;
 
   return (
     <>
@@ -146,12 +183,26 @@ export default function BlogPostPage() {
 
         <div className="container blog-post__layout">
           <article className="blog-post__article">
-            {renderContent(post.content)}
+            {lang !== 'en' && (translating || translatedBlocks) && (
+              <div className="blog-post__tx-bar" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem', padding: '0.65rem 0.9rem', borderRadius: '8px', background: 'var(--color-bg-muted)', fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>
+                <span>{translating ? ui.blog.translatingNotice : ui.blog.autoTranslated}</span>
+                {translatedBlocks && (
+                  <button
+                    type="button"
+                    className="blog-card__link"
+                    onClick={() => setShowOriginal((v) => !v)}
+                  >
+                    {showOriginal ? ui.blog.showTranslated : ui.blog.showOriginal}
+                  </button>
+                )}
+              </div>
+            )}
+            {renderContent(activeContent)}
           </article>
 
           <aside className="blog-post__sidebar">
             <div className="blog-post__sidebar-card glass-card">
-              <h3 className="blog-post__sidebar-title">About the Author</h3>
+              <h3 className="blog-post__sidebar-title">{ui.blog.aboutAuthor}</h3>
               <div className="blog-post__sidebar-author">
                 <div className="blog-post__avatar blog-post__avatar--lg" aria-hidden="true">{post.author.avatar}</div>
                 <div>
@@ -177,7 +228,7 @@ export default function BlogPostPage() {
 
         {related.length > 0 && (
           <div className="container blog-post__related">
-            <h2 className="blog-post__related-title">More Articles</h2>
+            <h2 className="blog-post__related-title">{ui.blog.moreArticles}</h2>
             <div className="blog-post__related-grid">
               {related.map((rp) => (
                 <Link key={rp.id} to={`${routePrefix}/blog/${rp.slug}`} className="blog-post__related-card glass-card">

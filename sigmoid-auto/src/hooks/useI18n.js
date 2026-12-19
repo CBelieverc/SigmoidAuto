@@ -16,6 +16,8 @@ const FALLBACK_VALUE = {
   ui: EN_UI,
   localizeArray: (_k, arr) => arr,
   localizeObject: (_k, obj) => obj,
+  localizeBlog: (p) => p,
+  localizeBlogs: (arr) => arr,
   setLanguage: () => {},
 };
 

@@ -246,5 +246,49 @@ export default {
       { role: 'Teknologiajohtaja & Perustajajäsen', bio: 'Vastaa teknisestä arkkitehtuurista, AI/ML-suunnittelusta ja tuotantovarmuudesta.' },
       { role: 'Head of Engineering', bio: 'Johtaa web-, mobiili- ja pilvitoimituksia varmistaen laadun, nopeuden ja toimitusvarmuuden.' },
     ],
+    blogs: {
+          "agentic-ai-reshaping-enterprise-2025": {
+                "tag": "Agenttinen AI",
+                "readTime": "7 min lukuaika",
+                "title": "Miten Agenttinen Tekoäly Muuttaa Yritysten Toimintaa Vuonna 2025",
+                "excerpt": "Monivaiheisesti suunnittelevat ja itseään korjaavat AI-järjestelmät ovat nyt todellista tuotantokäyttöä."
+          },
+          "production-ml-pipelines-without-complexity": {
+                "tag": "MLOps",
+                "readTime": "8 min lukuaika",
+                "title": "Tuotantotason ML-Putket Ilman Turhaa Monimutkaisuutta",
+                "excerpt": "Useimmat ML-projektit epäonnistuvat infrastruktuurin, eivät mallin vuoksi. Näin rakennat kestävän putken."
+          },
+          "whatsapp-ai-agent-for-your-business": {
+                "tag": "Keskusteleva AI",
+                "readTime": "6 min lukuaika",
+                "title": "Yrityksesi Tarvitsee WhatsApp AI-Agentin: Miksi ja Miten",
+                "excerpt": "Asiakkaiden eniten käyttämässä sovelluksessa toimiva AI-agentti tehostaa tukea ja myyntiä ilman uusia asennuksia."
+          },
+          "rpa-vs-ai-automation-which-to-choose": {
+                "tag": "Automaatio",
+                "readTime": "7 min lukuaika",
+                "title": "RPA vs. AI-Automaatio: Kumpaa Yrityksesi Oikeasti Tarvitsee?",
+                "excerpt": "Nämä kaksi sekoitetaan usein, vaikka ne ratkaisevat täysin eri ongelmia. Väärä valinta tulee kalliiksi."
+          },
+          "data-analytics-mistakes-indian-smes": {
+                "tag": "Data-analytiikka",
+                "readTime": "6 min lukuaika",
+                "title": "5 Data-analytiikan Virhettä Pk-yrityksissä (ja Miten Korjata Ne)",
+                "excerpt": "Kasvavilla yrityksillä on arvokasta dataa vailla käyttöä. Esteet ovat lähes aina strategisia, eivät teknisiä."
+          },
+          "cloud-cost-optimisation-for-ai-workloads": {
+                "tag": "Pilvi",
+                "readTime": "8 min lukuaika",
+                "title": "Pilvikustannusten Optimointi AI-Kuormille: Käytännön Opas",
+                "excerpt": "AI-kuormat kuluttavat pilvibudjettia nopeammin kuin mikään muu. Näillä keinoilla pidät kulut kurissa."
+          },
+          "how-to-evaluate-ai-vendor-india": {
+                "tag": "Strategia",
+                "readTime": "6 min lukuaika",
+                "title": "Näin Arvioit AI- ja Ohjelmistotoimittajan: Selkeä Tarkistuslista",
+                "excerpt": "Markkinoilla on paljon kauniita kalvoja. Näin erotat todellisen insinööriosaamisen tyhjistä lupauksista."
+          }
+    },
   },
 };

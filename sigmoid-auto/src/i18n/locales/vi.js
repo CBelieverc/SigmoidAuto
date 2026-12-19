@@ -246,5 +246,49 @@ export default {
       { role: 'CTO & Đồng sáng lập', bio: 'Phụ trách kiến trúc kỹ thuật, thiết kế hệ thống AI/ML và độ tin cậy vận hành.' },
       { role: 'Giám đốc Kỹ thuật', bio: 'Điều phối phát triển toàn trình trên web, di động và đám mây đảm bảo chất lượng và tiến độ.' },
     ],
+    blogs: {
+          "agentic-ai-reshaping-enterprise-2025": {
+                "tag": "AI Tự chủ",
+                "readTime": "7 phút đọc",
+                "title": "AI Tự chủ (Agentic AI) Đang Định hình Lại Vận hành Doanh nghiệp 2025",
+                "excerpt": "Hệ thống AI có khả năng lập kế hoạch, hành động và tự hiệu chỉnh qua nhiều bước không còn là thử nghiệm. Đây là thực tế triển khai."
+          },
+          "production-ml-pipelines-without-complexity": {
+                "tag": "MLOps",
+                "readTime": "8 phút đọc",
+                "title": "Xây dựng Pipeline ML Thực chiến Không Phức tạp Hóa",
+                "excerpt": "Phần lớn dự án ML thất bại không phải do mô hình kém mà vì hạ tầng sụp đổ khi vận hành thực tế. Đây là cách thiết kế bền vững."
+          },
+          "whatsapp-ai-agent-for-your-business": {
+                "tag": "AI Hội thoại",
+                "readTime": "6 phút đọc",
+                "title": "Doanh nghiệp Bạn Cần Một Trợ lý AI WhatsApp: Lý do và Cách làm",
+                "excerpt": "Trợ lý AI hoạt động ngay trên ứng dụng nhắn tin quen thuộc giúp thay đổi cách chăm sóc khách hàng và bán hàng mà không cần cài app mới."
+          },
+          "rpa-vs-ai-automation-which-to-choose": {
+                "tag": "Tự động hóa",
+                "readTime": "7 phút đọc",
+                "title": "RPA và Tự động hóa AI: Doanh nghiệp Bạn Thực sự Cần Gì?",
+                "excerpt": "Hai khái niệm thường bị nhầm lẫn nhưng giải quyết những bài toán hoàn toàn khác nhau. Chọn sai sẽ rất tốn kém."
+          },
+          "data-analytics-mistakes-indian-smes": {
+                "tag": "Phân tích Dữ liệu",
+                "readTime": "6 phút đọc",
+                "title": "5 Sai lầm Phân tích Dữ liệu ở Doanh nghiệp SME (và Cách Khắc phục)",
+                "excerpt": "Các doanh nghiệp vừa và nhỏ đang ngồi trên mỏ vàng dữ liệu chưa khai thác. Rào cản hiếm khi nằm ở kỹ thuật mà ở chiến lược."
+          },
+          "cloud-cost-optimisation-for-ai-workloads": {
+                "tag": "Đám mây",
+                "readTime": "8 phút đọc",
+                "title": "Tối ưu Chi phí Cloud cho Tác vụ AI: Hướng dẫn Thực tế",
+                "excerpt": "Tác vụ AI tiêu tốn ngân sách cloud nhanh hơn mọi hạng mục khác. Đây là các kỹ thuật kiểm soát chi phí mà không giảm hiệu năng."
+          },
+          "how-to-evaluate-ai-vendor-india": {
+                "tag": "Chiến lược",
+                "readTime": "6 phút đọc",
+                "title": "Cách Đánh giá Đối tác AI & Phần mềm: Danh sách Kiểm tra Thực tế",
+                "excerpt": "Thị trường có rất nhiều lời hứa hào nhoáng. Đây là cách phân biệt năng lực kỹ thuật thực sự với những bản thuyết trình bóng bẩy."
+          }
+    },
   },
 };

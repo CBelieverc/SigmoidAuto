@@ -246,5 +246,49 @@ export default {
       { role: 'CTO 兼联合创始人', bio: '主导技术架构、AI/ML系统设计与生产级高可用保障。' },
       { role: '工程负责人', bio: '统筹Web、移动端与云端全链路交付，确保代码质量、研发效率与稳定上线。' },
     ],
+    blogs: {
+          "agentic-ai-reshaping-enterprise-2025": {
+                "tag": "智能体 AI",
+                "readTime": "阅读约 7 分钟",
+                "title": "2025年智能体 AI 如何重塑企业日常运营",
+                "excerpt": "能够多步骤规划、执行并自我修正的 AI 系统已不再停留在实验室。本文拆解真实企业落地实践。"
+          },
+          "production-ml-pipelines-without-complexity": {
+                "tag": "MLOps",
+                "readTime": "阅读约 8 分钟",
+                "title": "打造低复杂度的生产级机器学习流水线",
+                "excerpt": "大多数 ML 项目失败并非模型不够好，而是周边基础设施在真实环境中崩溃。以下是稳健架构的核心做法。"
+          },
+          "whatsapp-ai-agent-for-your-business": {
+                "tag": "对话式 AI",
+                "readTime": "阅读约 6 分钟",
+                "title": "为什么您的企业需要 WhatsApp AI 助手（以及如何落地）",
+                "excerpt": "直接运行在客户常用聊天软件中的 AI 助手，无需下载新应用即可全面升级客服、销售与运营效率。"
+          },
+          "rpa-vs-ai-automation-which-to-choose": {
+                "tag": "流程自动化",
+                "readTime": "阅读约 7 分钟",
+                "title": "RPA 与 AI 自动化：您的企业究竟需要哪一种？",
+                "excerpt": "两者常被混为一谈，但解决的问题本质不同。选错方案往往意味着高昂的返工成本。"
+          },
+          "data-analytics-mistakes-indian-smes": {
+                "tag": "数据分析",
+                "readTime": "阅读约 6 分钟",
+                "title": "中小企业常犯的 5 个数据分析错误及修复方法",
+                "excerpt": "成长型企业往往坐拥大量数据却无法转化为决策。真正的障碍很少在技术，而在于组织与战略。"
+          },
+          "cloud-cost-optimisation-for-ai-workloads": {
+                "tag": "云架构",
+                "readTime": "阅读约 8 分钟",
+                "title": "AI 工作负载的云成本优化实战指南",
+                "excerpt": "AI 任务消耗云预算的速度远超其他系统。本文分享在不牺牲性能的前提下控制推理与训练成本的方法。"
+          },
+          "how-to-evaluate-ai-vendor-india": {
+                "tag": "战略",
+                "readTime": "阅读约 6 分钟",
+                "title": "如何评估 AI 与软件技术供应商：实用核对清单",
+                "excerpt": "面对市场上的华丽 PPT 和概念术语，这份清单帮您甄别真正具备工程交付能力的合作伙伴。"
+          }
+    },
   },
 };

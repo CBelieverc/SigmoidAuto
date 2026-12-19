@@ -246,5 +246,49 @@ export default {
       { role: 'CTO & Cofondator', bio: 'Supervizează arhitectura tehnică, sistemele AI/ML și fiabilitatea în producție.' },
       { role: 'Head of Engineering', bio: 'Coordonează livrarea completă web, mobilă și cloud cu accent pe calitate și ritm.' },
     ],
+    blogs: {
+          "agentic-ai-reshaping-enterprise-2025": {
+                "tag": "AI Agentic",
+                "readTime": "7 min de citit",
+                "title": "Cum Transformă AI-ul Agentic Operațiunile Companiilor în 2025",
+                "excerpt": "Sistemele AI care planifică, acționează și se autocorectează în mai mulți pași nu mai sunt doar cercetare. Iată aplicarea reală."
+          },
+          "production-ml-pipelines-without-complexity": {
+                "tag": "MLOps",
+                "readTime": "8 min de citit",
+                "title": "Pipeline-uri ML în Producție Fără Complexitate Inutilă",
+                "excerpt": "Majoritatea proiectelor ML eșuează nu din cauza modelelor, ci pentru că infrastructura cedează în condiții reale."
+          },
+          "whatsapp-ai-agent-for-your-business": {
+                "tag": "AI Conversațional",
+                "readTime": "6 min de citit",
+                "title": "Afacerea Ta Are Nevoie de un Agent AI pe WhatsApp. De Ce și Cum.",
+                "excerpt": "Un agent AI în cea mai folosită aplicație a clienților transformă suportul și vânzările fără a le cere să descarce nimic nou."
+          },
+          "rpa-vs-ai-automation-which-to-choose": {
+                "tag": "Automatizare",
+                "readTime": "7 min de citit",
+                "title": "RPA vs Automatizare AI: De Care Are Nevoie Cu Adevărat Compania Ta?",
+                "excerpt": "Sunt adesea confundate, dar rezolvă probleme fundamental diferite. Alegerea greșită costă scump."
+          },
+          "data-analytics-mistakes-indian-smes": {
+                "tag": "Analiză Date",
+                "readTime": "6 min de citit",
+                "title": "5 Greșeli de Analiză a Datelor în IMM-uri (și Cum Le Corectezi)",
+                "excerpt": "Companiile în creștere stau pe mine de aur de date nefolosite. Obstacolele sunt aproape întotdeauna strategice."
+          },
+          "cloud-cost-optimisation-for-ai-workloads": {
+                "tag": "Cloud",
+                "readTime": "8 min de citit",
+                "title": "Optimizarea Costurilor Cloud pentru Sarcini AI: Ghid Practic",
+                "excerpt": "Sarcinile AI consumă bugetul cloud mai repede decât orice altă categorie. Iată tehnicile noastre de control al costurilor."
+          },
+          "how-to-evaluate-ai-vendor-india": {
+                "tag": "Strategie",
+                "readTime": "6 min de citit",
+                "title": "Cum Evaluezi un Furnizor de AI și Software: Checklist Practic",
+                "excerpt": "Piața este plină de prezentări lucioase. Iată cum separi capacitatea reală de inginerie de promisiunile goale."
+          }
+    },
   },
 };

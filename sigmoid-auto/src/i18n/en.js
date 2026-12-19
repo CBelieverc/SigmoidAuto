@@ -81,6 +81,12 @@ export const EN_UI = {
     allArticlesTitle: 'AI, Engineering & Business Intelligence',
     allArticlesSub:
       'Practical guides, deep dives, and real-world case studies from our team of AI engineers and strategists.',
+    aboutAuthor: 'About the Author',
+    moreArticles: 'More Articles',
+    translatingNotice: 'Translating article...',
+    autoTranslated: 'Auto-translated from English',
+    showOriginal: 'View English original',
+    showTranslated: 'View translated',
     languageNotice: 'Articles are currently published in English.',
   },
   cta: {

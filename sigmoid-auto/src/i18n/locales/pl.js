@@ -246,5 +246,49 @@ export default {
       { role: 'CTO i Współzałożyciel', bio: 'Nadzoruje architekturę techniczną, projektowanie systemów AI/ML oraz niezawodność produkcyjną.' },
       { role: 'Head of Engineering', bio: 'Prowadzi kompleksowe dostarczanie projektów webowych, mobilnych i chmurowych.' },
     ],
+    blogs: {
+          "agentic-ai-reshaping-enterprise-2025": {
+                "tag": "Agentic AI",
+                "readTime": "7 min czytania",
+                "title": "Jak Agentic AI Zmienia Operacje w Firmach w 2025 Roku",
+                "excerpt": "Systemy AI planujące, działające i korygujące własne kroki wyszły poza laboratoria. Tak wygląda ich realne wdrożenie."
+          },
+          "production-ml-pipelines-without-complexity": {
+                "tag": "MLOps",
+                "readTime": "8 min czytania",
+                "title": "Produkcyjne Pipeline’y ML Bez Zbędnej Złożoności",
+                "excerpt": "Większość projektów ML upada nie przez słabe modele, lecz przez kruchą infrastrukturę. Zobacz, jak budować stabilnie."
+          },
+          "whatsapp-ai-agent-for-your-business": {
+                "tag": "Konwersacyjne AI",
+                "readTime": "6 min czytania",
+                "title": "Twoja Firma Potrzebuje Agenta AI na WhatsApp. Dlaczego i Jak.",
+                "excerpt": "Agent AI w aplikacji, z której klienci korzystają na co dzień, usprawnia obsługę i sprzedaż bez pobierania nowych apek."
+          },
+          "rpa-vs-ai-automation-which-to-choose": {
+                "tag": "Automatyzacja",
+                "readTime": "7 min czytania",
+                "title": "RPA czy Automatyzacja AI: Czego Naprawdę Potrzebuje Twoja Firma?",
+                "excerpt": "Często są mylone, ale rozwiązują zupełnie inne problemy. Zły wybór generuje wysokie koszty."
+          },
+          "data-analytics-mistakes-indian-smes": {
+                "tag": "Analityka Danych",
+                "readTime": "6 min czytania",
+                "title": "5 Błędów Analityki Danych w MŚP (i Jak Je Naprawić)",
+                "excerpt": "Rozwijające się firmy mają kopalnię danych, których nie potrafią użyć. Przeszkody prawie zawsze leżą w strategii, nie w kodzie."
+          },
+          "cloud-cost-optimisation-for-ai-workloads": {
+                "tag": "Chmura",
+                "readTime": "8 min czytania",
+                "title": "Optymalizacja Kosztów Chmury dla Obciążeń AI: Praktyczny Poradnik",
+                "excerpt": "Obciążenia AI pochłaniają budżet chmurowy szybciej niż inne systemy. Oto sprawdzone sposoby kontroli kosztów."
+          },
+          "how-to-evaluate-ai-vendor-india": {
+                "tag": "Strategia",
+                "readTime": "6 min czytania",
+                "title": "Jak Ocenić Dostawcę AI i Oprogramowania: Konkretna Checklista",
+                "excerpt": "Rynek jest pełen efektownych prezentacji. Tak odróżnisz prawdziwy zespół inżynierski od pustych haseł."
+          }
+    },
   },
 };

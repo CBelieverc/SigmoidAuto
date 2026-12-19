@@ -246,5 +246,49 @@ export default {
       { role: 'CTO & Co-Fondatore', bio: 'Supervisiona l’architettura tecnica, il design IA/ML e l’affidabilità in produzione.' },
       { role: 'Head of Engineering', bio: 'Coordina la consegna end-to-end su web, mobile e cloud garantendo qualità e puntualità.' },
     ],
+    blogs: {
+          "agentic-ai-reshaping-enterprise-2025": {
+                "tag": "AI Agentica",
+                "readTime": "7 min di lettura",
+                "title": "Come l’AI Agentica Sta Trasformando le Operazioni Aziendali nel 2025",
+                "excerpt": "Sistemi AI che pianificano, agiscono e si autocorreggono su più passaggi non sono più solo ricerca. Ecco l’adozione reale in azienda."
+          },
+          "production-ml-pipelines-without-complexity": {
+                "tag": "MLOps",
+                "readTime": "8 min di lettura",
+                "title": "Pipeline ML in Produzione Senza Complessità Eccessiva",
+                "excerpt": "La maggior parte dei progetti ML fallisce non per modelli scarsi, ma perché l’infrastruttura crolla nel mondo reale."
+          },
+          "whatsapp-ai-agent-for-your-business": {
+                "tag": "AI Conversazionale",
+                "readTime": "6 min di lettura",
+                "title": "La Tua Azienda Ha Bisogno di un Agente AI su WhatsApp. Perché e Come.",
+                "excerpt": "Un agente AI nell’app più usata dai tuoi clienti trasforma supporto, vendite e operazioni senza far scaricare nulla."
+          },
+          "rpa-vs-ai-automation-which-to-choose": {
+                "tag": "Automazione",
+                "readTime": "7 min di lettura",
+                "title": "RPA vs Automazione AI: Di Quale Ha Davvero Bisogno la Tua Azienda?",
+                "excerpt": "Spesso confuse tra loro, risolvono problemi fondamentalmente diversi. Scegliere lo strumento sbagliato costa caro."
+          },
+          "data-analytics-mistakes-indian-smes": {
+                "tag": "Analisi Dati",
+                "readTime": "6 min di lettura",
+                "title": "5 Errori di Analisi Dati nelle PMI (e Come Risolverli)",
+                "excerpt": "Le piccole e medie imprese possiedono miniere di dati inutilizzati. Gli ostacoli sono quasi sempre organizzativi, non tecnici."
+          },
+          "cloud-cost-optimisation-for-ai-workloads": {
+                "tag": "Cloud",
+                "readTime": "8 min di lettura",
+                "title": "Ottimizzazione dei Costi Cloud per Carichi AI: Guida Pratica",
+                "excerpt": "I carichi AI consumano budget cloud più velocemente di qualsiasi altra categoria. Ecco come tenere i costi sotto controllo."
+          },
+          "how-to-evaluate-ai-vendor-india": {
+                "tag": "Strategia",
+                "readTime": "6 min di lettura",
+                "title": "Come Valutare un Fornitore AI e Software: Checklist Pratica",
+                "excerpt": "Il mercato è pieno di presentazioni lucide. Ecco come distinguere la reale capacità ingegneristica dalle parole vuote."
+          }
+    },
   },
 };

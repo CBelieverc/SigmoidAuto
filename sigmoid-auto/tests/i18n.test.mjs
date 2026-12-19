@@ -90,5 +90,10 @@ test('all 27 non-English locale packs load cleanly with complete UI and data ove
     assert.equal(pack.data.process.length, 4, `${code} process length`);
     assert.equal(pack.data.testimonials.length, 3, `${code} testimonials length`);
     assert.equal(pack.data.team.length, 3, `${code} team length`);
+    assert.ok(pack.data.blogs && typeof pack.data.blogs === 'object', `${code} blogs object`);
+    assert.equal(Object.keys(pack.data.blogs).length, 7, `${code} blogs length`);
+    for (const [slug, post] of Object.entries(pack.data.blogs)) {
+      assert.ok(post.tag && post.readTime && post.title && post.excerpt, `${code} blog ${slug} fields`);
+    }
   }
 });

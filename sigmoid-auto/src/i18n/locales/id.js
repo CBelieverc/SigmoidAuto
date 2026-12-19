@@ -246,5 +246,49 @@ export default {
       { role: 'CTO & Co-Founder', bio: 'Mengawasi arsitektur teknis, desain sistem AI/ML, dan keandalan sistem di lingkungan produksi.' },
       { role: 'Head of Engineering', bio: 'Memandu pengiriman perangkat lunak web, mobile, dan cloud dengan fokus pada kualitas dan kecepatan eksekusi.' },
     ],
+    blogs: {
+          "agentic-ai-reshaping-enterprise-2025": {
+                "tag": "Agentic AI",
+                "readTime": "7 mnt baca",
+                "title": "Bagaimana Agentic AI Mengubah Operasional Perusahaan di 2025",
+                "excerpt": "Sistem AI yang merencanakan, bertindak, dan mengoreksi diri dalam beberapa langkah kini bukan sekadar riset. Begini penerapan nyatanya."
+          },
+          "production-ml-pipelines-without-complexity": {
+                "tag": "MLOps",
+                "readTime": "8 mnt baca",
+                "title": "Membangun Pipeline ML Produksi Tanpa Rumit Berlebihan",
+                "excerpt": "Mayoritas proyek ML gagal bukan karena modelnya buruk, melainkan infrastruktur di sekitarnya runtuh saat dipakai nyata."
+          },
+          "whatsapp-ai-agent-for-your-business": {
+                "tag": "AI Percakapan",
+                "readTime": "6 mnt baca",
+                "title": "Bisnis Anda Membutuhkan Agen AI WhatsApp. Ini Alasan & Caranya.",
+                "excerpt": "Agen AI di aplikasi pesan yang paling sering dipakai pelanggan dapat mengubah layanan, penjualan, dan operasional tanpa unduh aplikasi baru."
+          },
+          "rpa-vs-ai-automation-which-to-choose": {
+                "tag": "Otomatisasi",
+                "readTime": "7 mnt baca",
+                "title": "RPA vs Otomatisasi AI: Mana yang Sebenarnya Bisnis Anda Butuhkan?",
+                "excerpt": "Keduanya sering disamakan, padahal menyelesaikan masalah yang sangat berbeda. Salah memilih bisa berbiaya mahal."
+          },
+          "data-analytics-mistakes-indian-smes": {
+                "tag": "Analitik Data",
+                "readTime": "6 mnt baca",
+                "title": "5 Kesalahan Analitik Data pada UMKM & Cara Memperbaikinya",
+                "excerpt": "Bisnis berkembang sering memiliki data melimpah yang belum termanfaatkan. Hambatannya hampir selalu strategis, bukan teknis."
+          },
+          "cloud-cost-optimisation-for-ai-workloads": {
+                "tag": "Cloud",
+                "readTime": "8 mnt baca",
+                "title": "Optimasi Biaya Cloud untuk Beban Kerja AI: Panduan Praktis",
+                "excerpt": "Beban kerja AI menguras anggaran cloud lebih cepat dari kategori lain. Simak teknik menjaga biaya tetap terkendali tanpa mengorbankan performa."
+          },
+          "how-to-evaluate-ai-vendor-india": {
+                "tag": "Strategi",
+                "readTime": "6 mnt baca",
+                "title": "Cara Menilai Vendor AI & Software: Daftar Periksa Praktis",
+                "excerpt": "Pasar dipenuhi janji manis. Begini cara membedakan kemampuan engineering nyata dari sekadar presentasi mengilap."
+          }
+    },
   },
 };

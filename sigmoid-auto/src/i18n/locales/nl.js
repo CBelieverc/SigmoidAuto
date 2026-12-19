@@ -246,5 +246,49 @@ export default {
       { role: 'CTO & Mede-oprichter', bio: 'Overziet technische architectuur, AI/ML-systeemontwerp en betrouwbaarheid in productie.' },
       { role: 'Head of Engineering', bio: 'Stuurt end-to-end softwarelevering aan over web, mobiel en cloud.' },
     ],
+    blogs: {
+          "agentic-ai-reshaping-enterprise-2025": {
+                "tag": "Agentic AI",
+                "readTime": "7 min leestijd",
+                "title": "Hoe Agentic AI Bedrijfsprocessen in 2025 Hervormt",
+                "excerpt": "AI-systemen die plannen, handelen en zichzelf corrigeren over meerdere stappen zijn geen onderzoeksexperiment meer."
+          },
+          "production-ml-pipelines-without-complexity": {
+                "tag": "MLOps",
+                "readTime": "8 min leestijd",
+                "title": "Productie-ML-Pipelines Zonder Onnodige Complexiteit",
+                "excerpt": "De meeste ML-projecten falen niet door slechte modellen, maar omdat de infrastructuur eromheen bezwijkt in de praktijk."
+          },
+          "whatsapp-ai-agent-for-your-business": {
+                "tag": "Conversationele AI",
+                "readTime": "6 min leestijd",
+                "title": "Uw Bedrijf Heeft een WhatsApp AI-Agent Nodig. Waarom en Hoe.",
+                "excerpt": "Een AI-agent in de meest gebruikte app van uw klanten transformeert support, sales en operaties zonder extra downloads."
+          },
+          "rpa-vs-ai-automation-which-to-choose": {
+                "tag": "Automatisering",
+                "readTime": "7 min leestijd",
+                "title": "RPA vs AI-Automatisering: Welke Heeft Uw Bedrijf Echt Nodig?",
+                "excerpt": "Ze worden vaak door elkaar gehaald, maar lossen fundamenteel andere problemen op. De verkeerde keuze is kostbaar."
+          },
+          "data-analytics-mistakes-indian-smes": {
+                "tag": "Data-analyse",
+                "readTime": "6 min leestijd",
+                "title": "5 Data-analysefouten die MKB-Bedrijven Blijven Maken (en Hoe Ze Op te Lossen)",
+                "excerpt": "Groeiende bedrijven zitten op waardevolle data die ze niet benutten. De obstakels zijn bijna altijd strategisch, niet technisch."
+          },
+          "cloud-cost-optimisation-for-ai-workloads": {
+                "tag": "Cloud",
+                "readTime": "8 min leestijd",
+                "title": "Cloudkosten Optimaliseren voor AI-Workloads: Praktische Gids",
+                "excerpt": "AI-workloads verbruiken cloudbudgetten sneller dan elke andere categorie. Zo houdt u de kosten onder controle."
+          },
+          "how-to-evaluate-ai-vendor-india": {
+                "tag": "Strategie",
+                "readTime": "6 min leestijd",
+                "title": "Een AI- en Softwarepartner Beoordelen: Praktische Checklist",
+                "excerpt": "De markt zit vol mooie praatjes. Zo onderscheidt u echte engineeringkracht van gladde presentaties."
+          }
+    },
   },
 };

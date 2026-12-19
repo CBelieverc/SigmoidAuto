@@ -246,5 +246,49 @@ export default {
       { role: 'CTO & 공동 창립자', bio: '기술 아키텍처, AI/ML 시스템 설계 및 상용 안정성을 총괄합니다.' },
       { role: '엔지니어링 총괄', bio: '웹, 모바일, 클라우드 전반의 end-to-end 소프트웨어 품질과 실행력을 이끕니다.' },
     ],
+    blogs: {
+          "agentic-ai-reshaping-enterprise-2025": {
+                "tag": "에이전틱 AI",
+                "readTime": "7분 소요",
+                "title": "2025년 에이전틱 AI가 기업 운영을 재편하는 방식",
+                "excerpt": "다단계로 계획하고 실행하며 스스로 수정하는 AI 시스템은 더 이상 연구용 개념이 아닙니다. 실제 기업 도입 사례를 살펴봅니다."
+          },
+          "production-ml-pipelines-without-complexity": {
+                "tag": "MLOps",
+                "readTime": "8분 소요",
+                "title": "불필요한 복잡성 없이 상용 ML 파이프라인 구축하기",
+                "excerpt": "대부분의 ML 프로젝트는 모델 성능이 아니라 실제 환경에서 무너지는 인프라 때문에 실패합니다. 견고한 설계 방법을 소개합니다."
+          },
+          "whatsapp-ai-agent-for-your-business": {
+                "tag": "대화형 AI",
+                "readTime": "6분 소요",
+                "title": "비즈니스에 WhatsApp AI 에이전트가 필요한 이유와 구축 방법",
+                "excerpt": "고객이 가장 많이 쓰는 메신저 안에서 작동하는 AI 에이전트는 별도 앱 설치 없이 고객 지원과 영업을 혁신합니다."
+          },
+          "rpa-vs-ai-automation-which-to-choose": {
+                "tag": "자동화",
+                "readTime": "7분 소요",
+                "title": "RPA vs AI 자동화: 우리 회사에 실제로 필요한 것은?",
+                "excerpt": "자주 혼동되지만 두 기술은 근본적으로 다른 문제를 해결합니다. 잘못된 선택은 비싼 시행착오로 이어집니다."
+          },
+          "data-analytics-mistakes-indian-smes": {
+                "tag": "데이터 분석",
+                "readTime": "6분 소요",
+                "title": "중소기업이 반복하는 데이터 분석 실수 5가지와 해결책",
+                "excerpt": "많은 기업이 활용하지 못하는 방대한 데이터를 보유하고 있습니다. 장애물은 기술보다 조직과 전략에 있는 경우가 많습니다."
+          },
+          "cloud-cost-optimisation-for-ai-workloads": {
+                "tag": "클라우드",
+                "readTime": "8분 소요",
+                "title": "AI 워크로드를 위한 클라우드 비용 최적화 실전 가이드",
+                "excerpt": "AI 워크로드는 다른 어떤 영역보다 빠르게 클라우드 예산을 소모합니다. 성능을 유지하며 비용을 통제하는 기법을 소개합니다."
+          },
+          "how-to-evaluate-ai-vendor-india": {
+                "tag": "전략",
+                "readTime": "6분 소요",
+                "title": "AI 및 소프트웨어 개발 파트너 평가 체크리스트",
+                "excerpt": "화려한 제안서와 유행어가 넘치는 시장에서 진짜 엔지니어링 역량을 가려내는 실무 기준을 정리했습니다."
+          }
+    },
   },
 };
