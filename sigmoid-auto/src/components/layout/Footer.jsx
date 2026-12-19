@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FOOTER_LINKS } from '../../data/siteData';
+import { useServices } from '../../api/hooks';
 import { useI18n } from '../../hooks/useI18n';
 import { api } from '../../api/client';
 import Icon from '../ui/Icon';
@@ -9,7 +10,9 @@ import './Footer.css';
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const navigate = useNavigate();
-  const { ui, routePrefix } = useI18n();
+  const { ui, routePrefix, localizeArray } = useI18n();
+  const { data: rawServices } = useServices();
+  const localizedServices = localizeArray('services', rawServices) ?? [];
   const [email, setEmail] = useState('');
   const [newsletterStatus, setNewsletterStatus] = useState('idle');
   const [newsletterMsg, setNewsletterMsg] = useState('');
@@ -97,19 +100,25 @@ export default function Footer() {
             <div key={category} className="footer__col">
               <h3 className="footer__col-title">{footerLinkTranslations[category] || category}</h3>
               <ul className="footer__col-links">
-                {links.map((item) => (
-                  <li key={item.label}>
-                    {item.type === 'route' ? (
-                      <Link to={`${routePrefix}${item.href}`} className="footer__link">
-                        {footerLinkTranslations[item.label] || item.label}
-                      </Link>
-                    ) : (
-                      <a href={item.href} className="footer__link" onClick={(e) => handleLink(e, item)}>
-                        {footerLinkTranslations[item.label] || item.label}
-                      </a>
-                    )}
-                  </li>
-                ))}
+                {links.map((item, idx) => {
+                  const translatedLabel =
+                    category === 'Services'
+                      ? localizedServices[idx]?.title || item.label
+                      : footerLinkTranslations[item.label] || item.label;
+                  return (
+                    <li key={item.label}>
+                      {item.type === 'route' ? (
+                        <Link to={`${routePrefix}${item.href}`} className="footer__link">
+                          {translatedLabel}
+                        </Link>
+                      ) : (
+                        <a href={item.href} className="footer__link" onClick={(e) => handleLink(e, item)}>
+                          {translatedLabel}
+                        </a>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
