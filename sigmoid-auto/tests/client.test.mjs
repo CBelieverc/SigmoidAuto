@@ -78,6 +78,27 @@ test('api.subscribeNewsletter posts to /newsletter/subscribe', async () => {
   }
 });
 
+test('api.submitContact surfaces friendly timeout error when request aborts', async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = (_url, options) =>
+    new Promise((_resolve, reject) => {
+      options.signal.addEventListener('abort', () => {
+        const err = new Error('Aborted');
+        err.name = 'AbortError';
+        reject(err);
+      });
+    });
+
+  try {
+    await assert.rejects(
+      () => api.submitContact({ name: 'Ada', email: 'ada@example.com', message: 'Hi' }, { timeoutMs: 10 }),
+      /hello@sigmoidauto\.com/,
+    );
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test('SEO assets (robots.txt, sitemap.xml, index.html) cover all public routes and blog slugs', () => {
   const robots = fs.readFileSync(path.join(frontendRoot, 'public', 'robots.txt'), 'utf-8');
   assert.match(robots, /Sitemap:\s*https:\/\/sigmoidauto\.com\/sitemap\.xml/);

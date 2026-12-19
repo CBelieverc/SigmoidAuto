@@ -1,4 +1,7 @@
 const BASE_URL = import.meta.env?.VITE_API_URL ?? 'http://localhost:8000/api/v1';
+const REQUEST_TIMEOUT_MS = 20000;
+const TIMEOUT_FALLBACK_MESSAGE =
+  'The server took too long to respond. Please try again, or reach us directly at hello@sigmoidauto.com or WhatsApp +91 86182 68008.';
 
 async function parseErrorMessage(res, path) {
   try {
@@ -19,13 +22,51 @@ async function request(path) {
   return json.data;
 }
 
-async function post(path, body) {
+async function fetchWithTimeout(url, options, timeoutMs = REQUEST_TIMEOUT_MS) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } catch (err) {
+    if (err?.name === 'AbortError') {
+      throw new Error(TIMEOUT_FALLBACK_MESSAGE);
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function post(path, body, timeoutMs = REQUEST_TIMEOUT_MS) {
   const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
-  const res = await fetch(`${BASE_URL}${path}`, {
+  const options = {
     method: 'POST',
     headers: isFormData ? undefined : { 'Content-Type': 'application/json' },
     body: isFormData ? body : JSON.stringify(body),
-  });
+  };
+
+  // Prefer same-origin Cloudflare Pages Functions in deployed browser sessions for zero cold-start latency.
+  const canTryEdge =
+    !isFormData &&
+    typeof window !== 'undefined' &&
+    window.location?.hostname &&
+    !['localhost', '127.0.0.1'].includes(window.location.hostname) &&
+    (path === '/contact/submit' || path === '/newsletter/subscribe');
+
+  if (canTryEdge) {
+    try {
+      const edgeRes = await fetchWithTimeout(`/api/v1${path}`, options, timeoutMs);
+      if (edgeRes.ok) return edgeRes.json();
+      if (edgeRes.status !== 404 && edgeRes.status !== 503) {
+        throw new Error(await parseErrorMessage(edgeRes, path));
+      }
+    } catch (err) {
+      if (err?.message === TIMEOUT_FALLBACK_MESSAGE) throw err;
+      // Fall back to Render backend if edge function is unavailable or unconfigured.
+    }
+  }
+
+  const res = await fetchWithTimeout(`${BASE_URL}${path}`, options, timeoutMs);
   if (!res.ok) throw new Error(await parseErrorMessage(res, path));
   return res.json();
 }
@@ -42,7 +83,7 @@ export const api = {
   getStats:            () => request('/stats'),
   getProcess:          () => request('/process'),
   getAbout:            () => request('/about'),
-  submitContact:       (body) => post('/contact/submit', body),
-  submitApplication:   (body) => post('/careers/apply', body),
-  subscribeNewsletter: (body) => post('/newsletter/subscribe', body),
+  submitContact:       (body, opts) => post('/contact/submit', body, opts?.timeoutMs),
+  submitApplication:   (body, opts) => post('/careers/apply', body, opts?.timeoutMs),
+  subscribeNewsletter: (body, opts) => post('/newsletter/subscribe', body, opts?.timeoutMs),
 };
