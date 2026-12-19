@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useStats } from '../../api/hooks';
+import { useI18n } from '../../hooks/useI18n';
 import './Stats.css';
 
 export default function Stats() {
-  const { data: stats, loading, error } = useStats();
+  const { data: rawStats, loading, error } = useStats();
+  const { localizeArray } = useI18n();
+  const stats = localizeArray('stats', rawStats);
   const [started, setStarted] = useState(false);
   const sectionRef = useRef(null);
 
@@ -35,8 +38,8 @@ export default function Stats() {
                   <p className="stats__label skeleton" style={{ width: '7rem', height: '1rem', marginTop: '0.5rem', borderRadius: '0.25rem' }} />
                 </div>
               ))
-            : stats.map((stat) => (
-                <StatCounter key={stat.label} stat={stat} started={started} />
+            : stats.map((stat, idx) => (
+                <StatCounter key={idx} stat={stat} started={started} />
               ))}
         </div>
       </div>

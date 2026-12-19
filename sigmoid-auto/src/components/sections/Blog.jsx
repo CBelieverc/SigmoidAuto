@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom';
 import { useStaggerAnimation } from '../../hooks/useScrollAnimation';
 import { useBlogs } from '../../api/hooks';
+import { useI18n } from '../../hooks/useI18n';
 import './Blog.css';
 
 export default function Blog() {
   const containerRef = useStaggerAnimation(0.1);
   const { data: blogs, loading, error } = useBlogs();
+  const { ui, routePrefix } = useI18n();
   const featured = (blogs ?? []).slice(0, 3);
 
   if (!loading && (error || !blogs || blogs.length === 0)) return null;
@@ -15,11 +17,11 @@ export default function Blog() {
       <div className="glow-orb glow-orb-purple blog__orb" aria-hidden="true" />
       <div className="container">
         <div className="blog__header">
-          <div className="section-label">Insights</div>
-          <h2 className="section-title">From the <span className="gradient-text">Blog</span></h2>
-          <p className="section-subtitle">
-            AI trends, engineering deep-dives, and practical guides from our team.
-          </p>
+          <div className="section-label">{ui.blog.label}</div>
+          <h2 className="section-title">
+            {ui.blog.titlePrefix} <span className="gradient-text">{ui.blog.titleHighlight}</span>
+          </h2>
+          <p className="section-subtitle">{ui.blog.subtitle}</p>
         </div>
 
         <div ref={containerRef} className="blog__grid">
@@ -48,8 +50,12 @@ export default function Blog() {
                     </div>
                     <h3 className="blog-card__title">{post.title}</h3>
                     <p className="blog-card__excerpt">{post.excerpt}</p>
-                    <Link to={`/blog/${post.slug}`} className="blog-card__link" aria-label={`Read: ${post.title}`}>
-                      Read Article <span aria-hidden="true">→</span>
+                    <Link
+                      to={`${routePrefix}/blog/${post.slug}`}
+                      className="blog-card__link"
+                      aria-label={`${ui.blog.readArticle}: ${post.title}`}
+                    >
+                      {ui.blog.readArticle} <span aria-hidden="true">→</span>
                     </Link>
                   </div>
                 </article>
@@ -57,7 +63,7 @@ export default function Blog() {
         </div>
 
         <div className="blog__cta fade-up">
-          <Link to="/blog" className="btn btn-outline">View All Articles →</Link>
+          <Link to={`${routePrefix}/blog`} className="btn btn-outline">{ui.blog.viewAll}</Link>
         </div>
       </div>
     </section>

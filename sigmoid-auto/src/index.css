@@ -237,3 +237,24 @@ ul, ol { list-style: none; }
 @media (max-width: 768px) {
   .section { padding: 3.25rem 0; }
 }
+
+/* ---- RTL Support ---- */
+[dir='rtl'] .services__header,
+[dir='rtl'] .contact__header {
+  align-items: flex-start;
+  text-align: start;
+}
+
+[dir='rtl'] .hero__content,
+[dir='rtl'] .about__text,
+[dir='rtl'] .blog-card__body,
+[dir='rtl'] .sprint-card,
+[dir='rtl'] .contact__form-wrap {
+  text-align: start;
+}
+
+[dir='rtl'] .hero__btn-main .ui-icon,
+[dir='rtl'] .service-card__link .ui-icon,
+[dir='rtl'] .sprint-card__btn .ui-icon[viewBox='0 0 24 24']:last-child {
+  transform: scaleX(-1);
+}

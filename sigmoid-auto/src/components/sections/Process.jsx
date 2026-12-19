@@ -1,10 +1,13 @@
 import { useStaggerAnimation } from '../../hooks/useScrollAnimation';
 import { useProcess } from '../../api/hooks';
+import { useI18n } from '../../hooks/useI18n';
 import Icon from '../ui/Icon';
 import './Process.css';
 
 export default function Process() {
-  const { data: steps, loading, error } = useProcess();
+  const { data: rawSteps, loading, error } = useProcess();
+  const { ui, localizeArray } = useI18n();
+  const steps = localizeArray('process', rawSteps);
   const containerRef = useStaggerAnimation(0.1);
 
   if (!loading && (error || !steps || steps.length === 0)) return null;
@@ -14,13 +17,11 @@ export default function Process() {
       <div className="glow-orb glow-orb-blue process__orb" aria-hidden="true" />
       <div className="container">
         <div className="process__header">
-          <div className="section-label">How We Work</div>
+          <div className="section-label">{ui.process.label}</div>
           <h2 className="section-title">
-            Our <span className="gradient-text">Process</span>
+            {ui.process.titlePrefix} <span className="gradient-text">{ui.process.titleHighlight}</span>
           </h2>
-          <p className="section-subtitle">
-            A battle-tested 4-step framework refined across 50+ projects. Transparent, collaborative, and results-driven.
-          </p>
+          <p className="section-subtitle">{ui.process.subtitle}</p>
         </div>
 
         <div ref={containerRef} className="process__steps">

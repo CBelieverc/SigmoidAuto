@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FOOTER_LINKS } from '../../data/siteData';
+import { useI18n } from '../../hooks/useI18n';
 import { api } from '../../api/client';
 import Icon from '../ui/Icon';
 import './Footer.css';
@@ -8,16 +9,30 @@ import './Footer.css';
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const navigate = useNavigate();
+  const { ui, routePrefix } = useI18n();
   const [email, setEmail] = useState('');
   const [newsletterStatus, setNewsletterStatus] = useState('idle');
   const [newsletterMsg, setNewsletterMsg] = useState('');
+
+  const footerLinkTranslations = {
+    Company: ui.footer.companyTitle,
+    Services: ui.footer.servicesTitle,
+    Legal: ui.footer.legalTitle,
+    'About Us': ui.footer.aboutUs,
+    Team: ui.footer.team,
+    Careers: ui.footer.careers,
+    Blog: ui.footer.blog,
+    'Privacy Policy': ui.footer.privacy,
+    'Terms of Service': ui.footer.terms,
+    'Contact Us': ui.footer.contactUs,
+  };
 
   const handleNewsletterSubmit = async (e) => {
     e.preventDefault();
     const trimmed = email.trim();
     if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
       setNewsletterStatus('error');
-      setNewsletterMsg('Please enter a valid email address.');
+      setNewsletterMsg(ui.footer.invalidEmail);
       return;
     }
 
@@ -26,11 +41,11 @@ export default function Footer() {
     try {
       const res = await api.subscribeNewsletter({ email: trimmed });
       setNewsletterStatus('success');
-      setNewsletterMsg(res?.data?.message || 'Thanks for subscribing!');
+      setNewsletterMsg(res?.data?.message || ui.footer.subscribed);
       setEmail('');
     } catch (err) {
       setNewsletterStatus('error');
-      setNewsletterMsg(err?.message || 'Subscription failed. Please try again.');
+      setNewsletterMsg(err?.message || ui.footer.subscribeFailed);
     }
   };
 
@@ -42,8 +57,7 @@ export default function Footer() {
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' });
       } else {
-        // On non-home pages, navigate home then scroll
-        navigate('/');
+        navigate(routePrefix || '/');
         setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 300);
       }
     }
@@ -56,15 +70,13 @@ export default function Footer() {
         <div className="footer__top">
           {/* Brand */}
           <div className="footer__brand">
-            <Link to="/" className="footer__logo">
+            <Link to={routePrefix || '/'} className="footer__logo">
               <span className="footer__logo-icon" aria-hidden="true">
                 <Icon name="brand" size={18} />
               </span>
               <span>Sigmoid <span className="gradient-text">Auto</span></span>
             </Link>
-            <p className="footer__tagline">
-              Custom software, web &amp; mobile apps, and cloud systems — enhanced with practical AI wherever it improves your business.
-            </p>
+            <p className="footer__tagline">{ui.footer.tagline}</p>
             <div className="footer__social" aria-label="Social media links">
               {[
                 { label: 'WhatsApp', icon: 'whatsapp', href: 'https://wa.me/918618268008' },
@@ -83,15 +95,17 @@ export default function Footer() {
           {/* Link Columns */}
           {Object.entries(FOOTER_LINKS).map(([category, links]) => (
             <div key={category} className="footer__col">
-              <h3 className="footer__col-title">{category}</h3>
+              <h3 className="footer__col-title">{footerLinkTranslations[category] || category}</h3>
               <ul className="footer__col-links">
                 {links.map((item) => (
                   <li key={item.label}>
                     {item.type === 'route' ? (
-                      <Link to={item.href} className="footer__link">{item.label}</Link>
+                      <Link to={`${routePrefix}${item.href}`} className="footer__link">
+                        {footerLinkTranslations[item.label] || item.label}
+                      </Link>
                     ) : (
                       <a href={item.href} className="footer__link" onClick={(e) => handleLink(e, item)}>
-                        {item.label}
+                        {footerLinkTranslations[item.label] || item.label}
                       </a>
                     )}
                   </li>
@@ -102,12 +116,12 @@ export default function Footer() {
 
           {/* Newsletter */}
           <div className="footer__newsletter">
-            <h3 className="footer__col-title">Stay Updated</h3>
-            <p className="footer__newsletter-text">Get engineering insights, practical AI use cases, and company updates delivered to your inbox.</p>
+            <h3 className="footer__col-title">{ui.footer.stayUpdated}</h3>
+            <p className="footer__newsletter-text">{ui.footer.newsletterText}</p>
             <form className="footer__newsletter-form" onSubmit={handleNewsletterSubmit} noValidate>
               <input
                 type="email"
-                placeholder="your@email.com"
+                placeholder={ui.footer.newsletterPlaceholder}
                 className="footer__input"
                 aria-label="Email for newsletter"
                 value={email}
@@ -125,7 +139,7 @@ export default function Footer() {
                 className="btn btn-primary footer__newsletter-btn"
                 disabled={newsletterStatus === 'sending'}
               >
-                {newsletterStatus === 'sending' ? 'Subscribing...' : 'Subscribe'}
+                {newsletterStatus === 'sending' ? ui.footer.subscribing : ui.footer.subscribe}
               </button>
               {newsletterMsg && (
                 <p
@@ -142,10 +156,10 @@ export default function Footer() {
         <div className="divider" />
 
         <div className="footer__bottom">
-          <p className="footer__copy">© {currentYear} Sigmoid Auto Private Limited. All rights reserved. Engineered in India.</p>
+          <p className="footer__copy">© {currentYear} {ui.footer.copyright}</p>
           <nav className="footer__bottom-links" aria-label="Footer legal links">
-            <Link to="/privacy" className="footer__link">Privacy Policy</Link>
-            <Link to="/terms" className="footer__link">Terms of Service</Link>
+            <Link to={`${routePrefix}/privacy`} className="footer__link">{ui.footer.privacy}</Link>
+            <Link to={`${routePrefix}/terms`} className="footer__link">{ui.footer.terms}</Link>
           </nav>
         </div>
       </div>

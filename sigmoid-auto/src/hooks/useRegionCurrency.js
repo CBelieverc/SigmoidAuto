@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   CURRENCIES,
   CURRENCY_CHANGE_EVENT,
@@ -11,7 +11,7 @@ import {
 
 let cachedGeoCountryPromise = null;
 
-function fetchEdgeCountryCode() {
+export function fetchEdgeCountryCode() {
   if (typeof window === 'undefined' || typeof fetch === 'undefined') {
     return Promise.resolve('');
   }
@@ -51,7 +51,7 @@ export function useRegionCurrency() {
     };
   }, []);
 
-  const setCurrencyCode = (nextCode) => {
+  const setCurrencyCode = useCallback((nextCode) => {
     if (!CURRENCIES[nextCode]) return;
     setCurrencyCodeState(nextCode);
     try {
@@ -60,7 +60,7 @@ export function useRegionCurrency() {
       // Ignore storage errors
     }
     window.dispatchEvent(new CustomEvent(CURRENCY_CHANGE_EVENT, { detail: nextCode }));
-  };
+  }, []);
 
   return {
     currency: CURRENCIES[currencyCode] || CURRENCIES.USD,

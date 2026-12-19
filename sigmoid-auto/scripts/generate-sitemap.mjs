@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { REGION_ROUTES } from '../src/i18n/config.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const frontendRoot = path.resolve(__dirname, '..');
@@ -14,6 +15,12 @@ const TODAY = new Date().toISOString().slice(0, 10);
 
 const staticRoutes = [
   { loc: '/', changefreq: 'weekly', priority: '1.0', lastmod: TODAY },
+  ...Object.keys(REGION_ROUTES).map((slug) => ({
+    loc: `/${slug}`,
+    changefreq: 'weekly',
+    priority: '0.9',
+    lastmod: TODAY,
+  })),
   { loc: '/blog', changefreq: 'weekly', priority: '0.8', lastmod: TODAY },
   { loc: '/careers', changefreq: 'weekly', priority: '0.7', lastmod: TODAY },
   { loc: '/privacy', changefreq: 'yearly', priority: '0.3', lastmod: '2025-05-01' },

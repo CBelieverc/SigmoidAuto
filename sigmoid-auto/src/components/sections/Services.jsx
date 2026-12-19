@@ -1,9 +1,10 @@
 import { useStaggerAnimation } from '../../hooks/useScrollAnimation';
 import { useServices } from '../../api/hooks';
+import { useI18n } from '../../hooks/useI18n';
 import Icon from '../ui/Icon';
 import './Services.css';
 
-function ServiceCard({ service, index }) {
+function ServiceCard({ service, index, learnMoreLabel }) {
   return (
     <div className={`service-card glass-card fade-up stagger-${(index % 6) + 1}`}>
       <div className="service-card__icon-wrap" aria-hidden="true">
@@ -26,7 +27,7 @@ function ServiceCard({ service, index }) {
           document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
         }}
       >
-        Learn more <Icon name="arrow-right" size={14} />
+        {learnMoreLabel} <Icon name="arrow-right" size={14} />
       </a>
     </div>
   );
@@ -45,7 +46,9 @@ function SkeletonCard() {
 
 export default function Services() {
   const containerRef = useStaggerAnimation(0.05);
-  const { data: services, loading, error } = useServices();
+  const { data: rawServices, loading, error } = useServices();
+  const { ui, localizeArray } = useI18n();
+  const services = localizeArray('services', rawServices);
 
   if (!loading && (error || !services || services.length === 0)) return null;
 
@@ -55,17 +58,22 @@ export default function Services() {
       <div className="glow-orb glow-orb-cyan services__orb" aria-hidden="true" />
       <div className="container">
         <div className="services__header">
-          <div className="section-label">What We Do</div>
-          <h2 className="section-title">Our <span className="gradient-text">Services</span></h2>
-          <p className="section-subtitle">
-            From custom web and mobile products to cloud systems and practical AI — we build whatever your business needs.
-          </p>
+          <div className="section-label">{ui.services.label}</div>
+          <h2 className="section-title">
+            {ui.services.titlePrefix} <span className="gradient-text">{ui.services.titleHighlight}</span>
+          </h2>
+          <p className="section-subtitle">{ui.services.subtitle}</p>
         </div>
         <div ref={containerRef} className="services__grid">
           {loading
             ? Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)
             : (services ?? []).map((service, i) => (
-                <ServiceCard key={service.id} service={service} index={i} />
+                <ServiceCard
+                  key={service.id}
+                  service={service}
+                  index={i}
+                  learnMoreLabel={ui.services.learnMore}
+                />
               ))}
         </div>
       </div>

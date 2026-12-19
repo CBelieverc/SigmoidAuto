@@ -13,6 +13,7 @@ import Blog from '../components/sections/Blog';
 import CTA from '../components/sections/CTA';
 import EntrySprints from '../components/sections/EntrySprints';
 import Contact from '../components/sections/Contact';
+import { useI18n } from '../hooks/useI18n';
 
 const HOME_JSON_LD = {
   '@context': 'https://schema.org',
@@ -54,11 +55,13 @@ const HOME_JSON_LD = {
 };
 
 export default function HomePage() {
+  const { ui } = useI18n();
+
   return (
     <>
       <SEO
-        title="Sigmoid Auto | Custom Software & Applied AI Engineering"
-        description="Custom software, web and mobile apps, cloud engineering, and practical AI solutions built around your business."
+        title={ui.seo.homeTitle}
+        description={ui.seo.homeDescription}
         path="/"
         jsonLd={HOME_JSON_LD}
       />

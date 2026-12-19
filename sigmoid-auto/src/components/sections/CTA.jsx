@@ -1,11 +1,13 @@
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import { useContact } from '../../api/hooks';
+import { useI18n } from '../../hooks/useI18n';
 import Icon from '../ui/Icon';
 import './CTA.css';
 
 export default function CTA() {
   const ref = useScrollAnimation(0.2);
   const { data: contactInfo } = useContact();
+  const { ui } = useI18n();
 
   const whatsappRaw = (contactInfo?.whatsapp || '+918618268008').replace(/\D/g, '');
   const whatsappHref = `https://wa.me/${whatsappRaw}?text=${encodeURIComponent("Hi Sigmoid Auto, I'd like to discuss a project.")}`;
@@ -26,13 +28,13 @@ export default function CTA() {
       <div className="cta-banner__orb cta-banner__orb-2" aria-hidden="true" />
 
       <div ref={ref} className="container cta-banner__content">
-        <p className="cta-banner__eyebrow fade-up">Ready to transform your business?</p>
+        <p className="cta-banner__eyebrow fade-up">{ui.cta.eyebrow}</p>
         <h2 id="cta-heading" className="cta-banner__title fade-up stagger-1">
-          Let&apos;s Build Something <span className="gradient-text">Extraordinary</span> Together
+          {ui.cta.titlePrefix}{' '}
+          <span className="gradient-text">{ui.cta.titleHighlight}</span>{' '}
+          {ui.cta.titleSuffix}
         </h2>
-        <p className="cta-banner__sub fade-up stagger-2">
-          Share your idea, book a quick 15-minute intro call, or chat directly on WhatsApp.
-        </p>
+        <p className="cta-banner__sub fade-up stagger-2">{ui.cta.sub}</p>
         <div className="cta-banner__cta fade-up stagger-3">
           <a
             href={calUrl || '#contact'}
@@ -41,7 +43,7 @@ export default function CTA() {
             onClick={handleBookCall}
           >
             <Icon name="calendar" size={16} />
-            <span>Book a 15-Min Call</span>
+            <span>{ui.cta.bookCall}</span>
           </a>
           <a
             href={whatsappHref}
@@ -50,7 +52,7 @@ export default function CTA() {
             className="btn btn-outline cta-banner__btn"
           >
             <Icon name="whatsapp" size={16} />
-            <span>WhatsApp Us</span>
+            <span>{ui.cta.whatsapp}</span>
           </a>
           <a href={`mailto:${email}`} className="btn btn-outline cta-banner__btn">
             <Icon name="mail" size={16} />

@@ -1,16 +1,13 @@
 import { useSiteData } from '../../context/useSiteData';
+import { useI18n } from '../../hooks/useI18n';
 import Icon from '../ui/Icon';
 import './Hero.css';
 
-const CAPABILITIES = [
-  { icon: 'code',       title: 'Custom Web & Business Software', tag: 'Full-Stack' },
-  { icon: 'smartphone', title: 'Mobile Apps & Internal Tools',   tag: 'iOS / Android' },
-  { icon: 'cpu',        title: 'Applied AI & Smart Automation',  tag: 'LLM / RPA' },
-  { icon: 'cloud',      title: 'Cloud Systems & Data Pipelines', tag: 'AWS / GCP' },
-];
+const CAPABILITY_ICONS = ['code', 'smartphone', 'cpu', 'cloud'];
 
 export default function Hero() {
   const { hasPortfolio } = useSiteData();
+  const { ui } = useI18n();
 
   const scrollToContact = () => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   const scrollToWork = () => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' });
@@ -23,21 +20,21 @@ export default function Hero() {
         {/* Left Editorial Column */}
         <div className="hero__content">
           <h1 className="hero__title">
-            Custom software built for your business — <span className="gradient-text">powered by AI</span> where it counts.
+            {ui.hero.titlePrefix}{' '}
+            <span className="gradient-text">{ui.hero.titleHighlight}</span>{' '}
+            {ui.hero.titleSuffix}
           </h1>
 
-          <p className="hero__subtitle">
-            From web platforms, mobile apps, and internal tools to cloud infrastructure, we build whatever your business needs — and integrate AI wherever it saves time, cuts manual work, or improves decisions.
-          </p>
+          <p className="hero__subtitle">{ui.hero.subtitle}</p>
 
           <div className="hero__cta">
             <button className="btn btn-primary hero__btn-main" onClick={scrollToContact}>
-              <span>Start a Project</span>
+              <span>{ui.hero.startProject}</span>
               <Icon name="arrow-right" size={16} />
             </button>
             {hasPortfolio && (
               <button className="btn btn-outline hero__btn-secondary" onClick={scrollToWork}>
-                <span>View Case Studies</span>
+                <span>{ui.hero.viewCaseStudies}</span>
               </button>
             )}
           </div>
@@ -45,26 +42,26 @@ export default function Hero() {
           <div className="hero__meta-row">
             <span className="hero__meta-item">
               <Icon name="check-circle" size={15} />
-              <span>24h Technical Response</span>
+              <span>{ui.hero.metaResponse}</span>
             </span>
             <span className="hero__meta-item">
               <Icon name="shield-check" size={15} />
-              <span>Full IP Ownership</span>
+              <span>{ui.hero.metaIp}</span>
             </span>
             <span className="hero__meta-item">
               <Icon name="globe" size={15} />
-              <span>Startups, MSMEs &amp; Enterprises</span>
+              <span>{ui.hero.metaClients}</span>
             </span>
           </div>
         </div>
 
         {/* Right Capabilities Card */}
-        <aside className="hero__panel glass-card" aria-label="Core capabilities">
+        <aside className="hero__panel glass-card" aria-label={ui.hero.panelLabel}>
           <div className="hero__panel-list">
-            {CAPABILITIES.map((cap) => (
+            {ui.hero.capabilities.map((cap, idx) => (
               <div key={cap.title} className="hero__panel-row">
                 <span className="hero__panel-icon">
-                  <Icon name={cap.icon} size={17} />
+                  <Icon name={CAPABILITY_ICONS[idx] || 'code'} size={17} />
                 </span>
                 <span className="hero__panel-title">{cap.title}</span>
                 <span className="hero__panel-tag">{cap.tag}</span>

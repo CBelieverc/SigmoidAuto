@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  COUNTRY_TO_LANG,
+  REGION_ROUTES,
+  SUPPORTED_LANGUAGES,
+  detectLanguage,
+  resolveRegionPath,
+} from '../src/i18n/config.js';
+import { EN_UI } from '../src/i18n/en.js';
+import { loadLocalePack, mergeDeep } from '../src/i18n/loadLocale.js';
+
+test('resolveRegionPath parses region routes and preserves subpaths', () => {
+  assert.deepEqual(resolveRegionPath('/'), { regionSlug: null, routeConfig: null, restPath: '/' });
+  assert.deepEqual(resolveRegionPath('/blog/my-post'), {
+    regionSlug: null,
+    routeConfig: null,
+    restPath: '/blog/my-post',
+  });
+
+  const de = resolveRegionPath('/de');
+  assert.equal(de.regionSlug, 'de');
+  assert.equal(de.routeConfig.lang, 'de');
+  assert.equal(de.routeConfig.currency, 'EUR');
+  assert.equal(de.restPath, '/');
+
+  const saBlog = resolveRegionPath('/sa/blog');
+  assert.equal(saBlog.regionSlug, 'sa');
+  assert.equal(saBlog.routeConfig.lang, 'ar');
+  assert.equal(saBlog.routeConfig.currency, 'AED');
+  assert.equal(saBlog.restPath, '/blog');
+});
+
+test('detectLanguage follows route, query, saved preference, browser locale, and IP country', () => {
+  assert.equal(detectLanguage({ pathname: '/fr', countryCode: 'JP', locales: ['de-DE'] }), 'fr');
+  assert.equal(detectLanguage({ pathname: '/', search: '?lang=ja', countryCode: 'US' }), 'ja');
+  assert.equal(detectLanguage({ pathname: '/', savedLang: 'es', countryCode: 'DE' }), 'es');
+  assert.equal(detectLanguage({ pathname: '/', locales: ['ko-KR'], countryCode: 'US' }), 'ko');
+  assert.equal(detectLanguage({ pathname: '/', locales: ['en-US'], countryCode: 'SA' }), 'ar');
+  assert.equal(detectLanguage({ pathname: '/', locales: ['en-US'], countryCode: 'BR' }), 'pt');
+  assert.equal(detectLanguage({ pathname: '/', locales: ['en-US'], countryCode: 'JP' }), 'ja');
+  assert.equal(detectLanguage({ pathname: '/', locales: ['en-US'], countryCode: 'AE' }), 'en');
+  assert.equal(detectLanguage({ pathname: '/', locales: ['en-US'], countryCode: 'US' }), 'en');
+});
+
+test('all country mappings and region routes reference valid supported languages', () => {
+  const valid = new Set(SUPPORTED_LANGUAGES.map((l) => l.code));
+  for (const lang of Object.values(COUNTRY_TO_LANG)) {
+    assert.ok(valid.has(lang), `Unsupported country lang ${lang}`);
+  }
+  for (const cfg of Object.values(REGION_ROUTES)) {
+    assert.ok(valid.has(cfg.lang), `Unsupported route lang ${cfg.lang}`);
+  }
+});
+
+test('all 14 non-English locale packs load cleanly with complete UI and data overrides', async () => {
+  const nonEn = SUPPORTED_LANGUAGES.filter((l) => l.code !== 'en');
+  assert.equal(nonEn.length, 14);
+
+  for (const { code } of nonEn) {
+    const pack = await loadLocalePack(code);
+    assert.ok(pack, `Missing locale pack for ${code}`);
+    const mergedUi = mergeDeep(EN_UI, pack.ui);
+    assert.ok(mergedUi.hero.titlePrefix, `${code} missing hero.titlePrefix`);
+    assert.ok(mergedUi.sprints.mvp.title, `${code} missing sprints.mvp.title`);
+    assert.equal(mergedUi.hero.capabilities.length, 4, `${code} capabilities length`);
+    assert.equal(mergedUi.sprints.mvp.deliverables.length, 4, `${code} mvp deliverables`);
+    assert.equal(mergedUi.sprints.audit.deliverables.length, 4, `${code} audit deliverables`);
+
+    assert.equal(pack.data.stats.length, 3, `${code} stats length`);
+    assert.equal(pack.data.services.length, 6, `${code} services length`);
+    assert.equal(pack.data.portfolio.length, 6, `${code} portfolio length`);
+    assert.equal(pack.data.about.values.length, 4, `${code} about.values length`);
+    assert.equal(pack.data.process.length, 4, `${code} process length`);
+    assert.equal(pack.data.testimonials.length, 3, `${code} testimonials length`);
+    assert.equal(pack.data.team.length, 3, `${code} team length`);
+  }
+});

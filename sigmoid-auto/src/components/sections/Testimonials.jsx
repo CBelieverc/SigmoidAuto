@@ -1,16 +1,18 @@
 import { useState, useEffect, useRef } from 'react';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import { useTestimonials } from '../../api/hooks';
+import { useI18n } from '../../hooks/useI18n';
 import Icon from '../ui/Icon';
 import './Testimonials.css';
 
 export default function Testimonials() {
-  const [active, setActive]   = useState(0);
-  const intervalRef           = useRef(null);
-  const sectionRef            = useScrollAnimation(0.1);
-  const { data: testimonials, loading, error } = useTestimonials();
+  const [active, setActive] = useState(0);
+  const intervalRef = useRef(null);
+  const sectionRef = useScrollAnimation(0.1);
+  const { data: rawTestimonials, loading, error } = useTestimonials();
+  const { ui, localizeArray } = useI18n();
 
-  const list = testimonials ?? [];
+  const list = localizeArray('testimonials', rawTestimonials) ?? [];
 
   const goTo = (index) => {
     setActive(index);
@@ -31,8 +33,10 @@ export default function Testimonials() {
       <div className="glow-orb glow-orb-cyan testimonials__orb" aria-hidden="true" />
       <div ref={sectionRef} className="container">
         <div className="testimonials__header">
-          <div className="section-label">Client Love</div>
-          <h2 className="section-title">What Our <span className="gradient-text">Clients Say</span></h2>
+          <div className="section-label">{ui.testimonials.label}</div>
+          <h2 className="section-title">
+            {ui.testimonials.titlePrefix} <span className="gradient-text">{ui.testimonials.titleHighlight}</span>
+          </h2>
         </div>
 
         {loading ? (

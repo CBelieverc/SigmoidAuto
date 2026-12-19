@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useBlogs } from '../api/hooks';
+import { useI18n } from '../hooks/useI18n';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import SEO from '../components/seo/SEO';
@@ -36,6 +37,7 @@ function SkeletonCard() {
 export default function BlogListPage() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
   const { data: blogs, loading } = useBlogs();
+  const { lang, ui, routePrefix } = useI18n();
 
   const [featured, ...rest] = blogs ?? [];
 
@@ -52,13 +54,10 @@ export default function BlogListPage() {
           <div className="grid-bg" aria-hidden="true" />
           <div className="glow-orb glow-orb-purple" style={{ width: 500, height: 500, top: -100, left: -100, opacity: 0.3 }} aria-hidden="true" />
           <div className="container blog-list__hero-inner">
-            <span className="section-label">Sigmoid Auto Insights</span>
-            <h1 className="blog-list__hero-title">
-              AI, Engineering &amp; <span className="gradient-text">Business Intelligence</span>
-            </h1>
-            <p className="blog-list__hero-sub">
-              Practical guides, deep dives, and real-world case studies from our team of AI engineers and strategists.
-            </p>
+            <span className="section-label">{ui.blog.label}</span>
+            <h1 className="blog-list__hero-title">{ui.blog.allArticlesTitle}</h1>
+            <p className="blog-list__hero-sub">{ui.blog.allArticlesSub}</p>
+            {lang !== 'en' && <p className="blog-list__hero-sub">{ui.blog.languageNotice}</p>}
           </div>
         </div>
 
@@ -73,7 +72,7 @@ export default function BlogListPage() {
           ) : (
             <>
               {featured && (
-                <Link to={`/blog/${featured.slug}`} className="blog-list__featured glass-card">
+                <Link to={`${routePrefix}/blog/${featured.slug}`} className="blog-list__featured glass-card">
                   <div className="blog-list__featured-image-wrap">
                     <img src={featured.coverImage} alt={featured.title} className="blog-list__featured-image" loading="eager" />
                     <span className="tag blog-list__featured-tag">{featured.tag}</span>
@@ -91,14 +90,14 @@ export default function BlogListPage() {
                         <p className="blog-list__author-role">{featured.author.role}</p>
                       </div>
                     </div>
-                    <span className="blog-card__link">Read Article →</span>
+                    <span className="blog-card__link">{ui.blog.readArticle} →</span>
                   </div>
                 </Link>
               )}
 
               <div className="blog-list__grid">
                 {rest.map((post) => (
-                  <Link key={post.id} to={`/blog/${post.slug}`} className="blog-list__card glass-card">
+                  <Link key={post.id} to={`${routePrefix}/blog/${post.slug}`} className="blog-list__card glass-card">
                     <div className="blog-list__card-image-wrap">
                       <img src={post.cardImage} alt={post.title} className="blog-list__card-image" loading="lazy" />
                       <span className="tag blog-list__card-tag">{post.tag}</span>

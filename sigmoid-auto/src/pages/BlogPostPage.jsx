@@ -1,6 +1,7 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { useEffect, useMemo } from 'react';
 import { useBlog, useBlogs } from '../api/hooks';
+import { useI18n } from '../hooks/useI18n';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import SEO from '../components/seo/SEO';
@@ -69,6 +70,7 @@ export default function BlogPostPage() {
   const { slug } = useParams();
   const { data: post, loading, error } = useBlog(slug);
   const { data: allBlogs } = useBlogs();
+  const { ui, routePrefix } = useI18n();
 
   useEffect(() => { window.scrollTo(0, 0); }, [slug]);
 
@@ -102,7 +104,7 @@ export default function BlogPostPage() {
   }, [post]);
 
   if (loading) return <><Navbar /><PostSkeleton /><Footer /></>;
-  if (error || !post) return <Navigate to="/blog" replace />;
+  if (error || !post) return <Navigate to={`${routePrefix}/blog`} replace />;
 
   const related = (allBlogs ?? []).filter((b) => b.slug !== slug).slice(0, 3);
 
@@ -122,7 +124,7 @@ export default function BlogPostPage() {
           <img src={post.coverImage} alt={post.title} className="blog-post__cover-img" />
           <div className="blog-post__cover-overlay" aria-hidden="true" />
           <div className="container blog-post__cover-content">
-            <Link to="/blog" className="blog-post__back">← Back to Blog</Link>
+            <Link to={`${routePrefix}/blog`} className="blog-post__back">{ui.blog.backToAll}</Link>
             <span className="tag">{post.tag}</span>
             <h1 className="blog-post__title">{post.title}</h1>
             <div className="blog-post__cover-meta">
@@ -160,14 +162,14 @@ export default function BlogPostPage() {
             </div>
 
             <div className="blog-post__sidebar-card glass-card">
-              <h3 className="blog-post__sidebar-title">Start a Project</h3>
-              <p className="blog-post__sidebar-text">Have a project in mind? We reply within 24 hours.</p>
+              <h3 className="blog-post__sidebar-title">{ui.hero.startProject}</h3>
+              <p className="blog-post__sidebar-text">{ui.hero.metaResponse}</p>
               <Link
-                to="/#contact"
+                to={`${routePrefix || '/'}#contact`}
                 className="btn btn-primary blog-post__sidebar-btn"
                 onClick={() => { setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 100); }}
               >
-                Get in Touch
+                {ui.nav.getStarted}
               </Link>
             </div>
           </aside>
@@ -178,14 +180,14 @@ export default function BlogPostPage() {
             <h2 className="blog-post__related-title">More Articles</h2>
             <div className="blog-post__related-grid">
               {related.map((rp) => (
-                <Link key={rp.id} to={`/blog/${rp.slug}`} className="blog-post__related-card glass-card">
+                <Link key={rp.id} to={`${routePrefix}/blog/${rp.slug}`} className="blog-post__related-card glass-card">
                   <div className="blog-post__related-image-wrap">
                     <img src={rp.cardImage} alt={rp.title} className="blog-post__related-image" loading="lazy" />
                   </div>
                   <div className="blog-post__related-body">
                     <span className="tag">{rp.tag}</span>
                     <h4 className="blog-post__related-heading">{rp.title}</h4>
-                    <span className="blog-card__link">Read →</span>
+                    <span className="blog-card__link">{ui.blog.readArticle} →</span>
                   </div>
                 </Link>
               ))}

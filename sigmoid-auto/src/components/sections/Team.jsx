@@ -1,5 +1,6 @@
 import { useStaggerAnimation } from '../../hooks/useScrollAnimation';
 import { useTeam } from '../../api/hooks';
+import { useI18n } from '../../hooks/useI18n';
 import Icon from '../ui/Icon';
 import './Team.css';
 
@@ -33,7 +34,9 @@ function TeamCard({ member, index }) {
 
 export default function Team() {
   const containerRef = useStaggerAnimation(0.1);
-  const { data: team, loading, error } = useTeam();
+  const { data: rawTeam, loading, error } = useTeam();
+  const { ui, localizeArray } = useI18n();
+  const team = localizeArray('team', rawTeam);
 
   if (!loading && (error || !team || team.length === 0)) return null;
 
@@ -42,11 +45,11 @@ export default function Team() {
       <div className="grid-bg" aria-hidden="true" />
       <div className="container">
         <div className="team__header">
-          <div className="section-label">The People</div>
-          <h2 className="section-title">Meet the <span className="gradient-text">Team</span></h2>
-          <p className="section-subtitle">
-            Seasoned engineers, designers and AI researchers — united by a passion for building things that matter.
-          </p>
+          <div className="section-label">{ui.team.label}</div>
+          <h2 className="section-title">
+            {ui.team.titlePrefix} <span className="gradient-text">{ui.team.titleHighlight}</span>
+          </h2>
+          <p className="section-subtitle">{ui.team.subtitle}</p>
         </div>
         <div ref={containerRef} className="team__grid">
           {loading

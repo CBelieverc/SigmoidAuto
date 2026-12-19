@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { REGION_ROUTES } from '../../i18n/config';
+import { useI18n } from '../../hooks/useI18n';
 
 const SITE_URL = 'https://sigmoidauto.com';
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
@@ -26,6 +28,31 @@ function setCanonical(href) {
   el.setAttribute('href', href);
 }
 
+function syncHreflangLinks(baseRestPath) {
+  document.head.querySelectorAll('link[data-seo-hreflang="true"]').forEach((node) => node.remove());
+
+  const suffix = baseRestPath === '/' ? '' : baseRestPath;
+  const entries = [
+    { hreflang: 'x-default', href: `${SITE_URL}${baseRestPath === '/' ? '/' : baseRestPath}` },
+    ...Object.entries(REGION_ROUTES).map(([slug, cfg]) => ({
+      hreflang: cfg.hreflang,
+      href: `${SITE_URL}/${slug}${suffix}`,
+    })),
+  ];
+
+  const seen = new Set();
+  for (const item of entries) {
+    if (seen.has(item.hreflang)) continue;
+    seen.add(item.hreflang);
+    const link = document.createElement('link');
+    link.setAttribute('rel', 'alternate');
+    link.setAttribute('hreflang', item.hreflang);
+    link.setAttribute('href', item.href);
+    link.setAttribute('data-seo-hreflang', 'true');
+    document.head.appendChild(link);
+  }
+}
+
 export default function SEO({
   title = DEFAULT_TITLE,
   description = DEFAULT_DESCRIPTION,
@@ -34,12 +61,16 @@ export default function SEO({
   image = DEFAULT_IMAGE,
   jsonLd = null,
 }) {
+  const { routePrefix } = useI18n();
+
   useEffect(() => {
     const cleanPath = path.startsWith('/') ? path : `/${path}`;
-    const canonicalUrl = `${SITE_URL}${cleanPath === '/' ? '/' : cleanPath}`;
+    const fullPath = `${routePrefix}${cleanPath === '/' && routePrefix ? '' : cleanPath}` || '/';
+    const canonicalUrl = `${SITE_URL}${fullPath}`;
 
     document.title = title;
     setCanonical(canonicalUrl);
+    syncHreflangLinks(cleanPath);
 
     setMeta('name', 'description', description);
     setMeta('property', 'og:type', type);
@@ -61,7 +92,7 @@ export default function SEO({
       }
       script.textContent = JSON.stringify(jsonLd);
     }
-  }, [title, description, path, type, image, jsonLd]);
+  }, [title, description, path, routePrefix, type, image, jsonLd]);
 
   return null;
 }

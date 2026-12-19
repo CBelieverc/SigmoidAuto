@@ -1,5 +1,6 @@
 import { useStaggerAnimation } from '../../hooks/useScrollAnimation';
 import { usePortfolio } from '../../api/hooks';
+import { useI18n } from '../../hooks/useI18n';
 import Icon from '../ui/Icon';
 import './Portfolio.css';
 
@@ -42,7 +43,9 @@ function PortfolioCard({ item, index }) {
 
 export default function Portfolio() {
   const containerRef = useStaggerAnimation(0.1);
-  const { data: portfolio, loading, error } = usePortfolio();
+  const { data: rawPortfolio, loading, error } = usePortfolio();
+  const { ui, localizeArray } = useI18n();
+  const portfolio = localizeArray('portfolio', rawPortfolio);
 
   if (!loading && (error || !portfolio || portfolio.length === 0)) return null;
 
@@ -52,13 +55,11 @@ export default function Portfolio() {
       <div className="glow-orb glow-orb-purple portfolio__orb" aria-hidden="true" />
       <div className="container">
         <div className="portfolio__header">
-          <div className="section-label">Selected Work</div>
+          <div className="section-label">{ui.portfolio.label}</div>
           <h2 className="section-title">
-            What We&apos;ve <span className="gradient-text">Built</span>
+            {ui.portfolio.titlePrefix} <span className="gradient-text">{ui.portfolio.titleHighlight}</span>
           </h2>
-          <p className="section-subtitle">
-            Anonymized client case studies showing the production systems, architecture, and measured outcomes we&apos;ve delivered.
-          </p>
+          <p className="section-subtitle">{ui.portfolio.subtitle}</p>
         </div>
         <div ref={containerRef} className="portfolio__grid">
           {loading
@@ -76,8 +77,15 @@ export default function Portfolio() {
               ))}
         </div>
         <div className="portfolio__cta">
-          <a href="#contact" className="btn btn-outline" onClick={(e) => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }}>
-            Discuss Your Project →
+          <a
+            href="#contact"
+            className="btn btn-outline"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+          >
+            {ui.portfolio.cta}
           </a>
         </div>
       </div>

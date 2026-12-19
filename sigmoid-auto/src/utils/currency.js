@@ -1,3 +1,5 @@
+import { resolveRegionPath } from '../i18n/config.js';
+
 export const CURRENCY_STORAGE_KEY = 'sigmoid_currency';
 export const CURRENCY_CHANGE_EVENT = 'sigmoid:currency-change';
 
@@ -253,6 +255,9 @@ export function detectCurrencyCode({ countryCode = '', timeZone = '', locales = 
 export function hasManualCurrencyOverride() {
   if (typeof window === 'undefined') return false;
   try {
+    const { routeConfig } = resolveRegionPath(window.location.pathname);
+    if (routeConfig?.currency && CURRENCIES[routeConfig.currency]) return true;
+
     const queryCode = new URLSearchParams(window.location.search).get('currency')?.toUpperCase();
     if (queryCode && CURRENCIES[queryCode]) return true;
 
@@ -270,6 +275,9 @@ export function getInitialCurrencyCode() {
   try {
     const queryCode = new URLSearchParams(window.location.search).get('currency')?.toUpperCase();
     if (queryCode && CURRENCIES[queryCode]) return queryCode;
+
+    const { routeConfig } = resolveRegionPath(window.location.pathname);
+    if (routeConfig?.currency && CURRENCIES[routeConfig.currency]) return routeConfig.currency;
 
     const saved = window.localStorage.getItem(CURRENCY_STORAGE_KEY)?.toUpperCase();
     if (saved && CURRENCIES[saved]) return saved;
