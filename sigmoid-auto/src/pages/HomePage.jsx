@@ -11,6 +11,7 @@ import Team from '../components/sections/Team';
 import Portfolio from '../components/sections/Portfolio';
 import Blog from '../components/sections/Blog';
 import CTA from '../components/sections/CTA';
+import EntrySprints from '../components/sections/EntrySprints';
 import Contact from '../components/sections/Contact';
 
 const HOME_JSON_LD = {
@@ -73,6 +74,7 @@ export default function HomePage() {
         <Team />
         <Blog />
         <CTA />
+        <EntrySprints />
         <Contact />
       </main>
       <Footer />

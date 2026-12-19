@@ -7,7 +7,7 @@ import Icon from '../ui/Icon';
 import './Contact.css';
 
 const SERVICES_LIST = [
-  '2-Week MVP / Architecture Sprint',
+  '2-Week MVP & Architecture Sprint',
   '1-Week Operations Automation Audit',
   'Custom Software & Web',
   'Mobile App',
