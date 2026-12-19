@@ -191,6 +191,19 @@ export function trackEvent(eventName, params = {}) {
   }
 }
 
+export function trackPageView(pathname = '/') {
+  if (typeof window === 'undefined') return;
+  const consent = getCookieConsent();
+  if (!consent?.analytics) return;
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'page_view', {
+      page_path: pathname,
+      page_location: window.location.href,
+      page_title: typeof document !== 'undefined' ? document.title : '',
+    });
+  }
+}
+
 export function initConsentGatedAnalytics(measurementId) {
   if (!measurementId || typeof document === 'undefined' || typeof window === 'undefined') return;
   const consent = getCookieConsent();

@@ -6,6 +6,8 @@ import {
   getCookieConsent,
   initConsentGatedAnalytics,
   saveCookieConsent,
+  trackEvent,
+  trackPageView,
 } from '../../utils/cookies';
 import './CookieBanner.css';
 
@@ -26,9 +28,34 @@ export default function CookieBanner() {
       captureAttribution(location.pathname, location.search);
       if (GA_MEASUREMENT_ID) {
         initConsentGatedAnalytics(GA_MEASUREMENT_ID);
+        trackPageView(location.pathname);
       }
     }
   }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    const onDocClick = (event) => {
+      const anchor = event.target?.closest?.('a');
+      if (!anchor) return;
+      const href = anchor.getAttribute('href') || '';
+      if (href.includes('cal.com')) {
+        trackEvent('book_cal_click', { page_path: location.pathname, href });
+      } else if (href.includes('wa.me')) {
+        trackEvent('whatsapp_click', { page_path: location.pathname, href });
+      } else if (href.startsWith('mailto:') || href.startsWith('tel:')) {
+        trackEvent('direct_contact_click', { page_path: location.pathname, href });
+      }
+    };
+    const onSprintSelect = (event) => {
+      trackEvent('sprint_select', { sprint_id: event?.detail?.id || 'unknown', page_path: location.pathname });
+    };
+    document.addEventListener('click', onDocClick);
+    window.addEventListener('sigmoid:select-sprint', onSprintSelect);
+    return () => {
+      document.removeEventListener('click', onDocClick);
+      window.removeEventListener('sigmoid:select-sprint', onSprintSelect);
+    };
+  }, [location.pathname]);
 
   useEffect(() => {
     const handleOpen = () => {
