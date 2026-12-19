@@ -1,11 +1,22 @@
 import { useState, useEffect } from 'react';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
+import { useRegionCurrency } from '../../hooks/useRegionCurrency';
 import { useContact } from '../../api/hooks';
 import { api } from '../../api/client';
 import Icon from '../ui/Icon';
 import './Contact.css';
 
-const SERVICES_LIST = ['Custom Software & Web', 'Mobile App', 'Cloud & DevOps', 'Data & Analytics', 'AI & Process Automation', 'Conversational AI', 'Other'];
+const SERVICES_LIST = [
+  '2-Week MVP / Architecture Sprint',
+  '1-Week Operations Automation Audit',
+  'Custom Software & Web',
+  'Mobile App',
+  'Cloud & DevOps',
+  'Data & Analytics',
+  'AI & Process Automation',
+  'Conversational AI',
+  'Other',
+];
 const CALL_SLOTS = [
   '10:00 AM – 12:00 PM IST',
   '12:00 PM – 3:00 PM IST',
@@ -33,14 +44,31 @@ export default function Contact() {
   const [errors, setErrors]     = useState({});
   const ref                     = useScrollAnimation(0.1);
   const { data: contactInfo }   = useContact();
+  const { currency }            = useRegionCurrency();
 
   useEffect(() => {
     const onOpenCall = () => {
       setMode('call');
       setStatus('idle');
     };
+    const onSelectSprint = (event) => {
+      const detail = event?.detail || {};
+      setMode('project');
+      setStatus('idle');
+      setErrors({});
+      setForm((prev) => ({
+        ...prev,
+        service: detail.service || prev.service,
+        budget: detail.budget || prev.budget,
+        message: detail.message || prev.message,
+      }));
+    };
     window.addEventListener('sigmoid:open-call', onOpenCall);
-    return () => window.removeEventListener('sigmoid:open-call', onOpenCall);
+    window.addEventListener('sigmoid:select-sprint', onSelectSprint);
+    return () => {
+      window.removeEventListener('sigmoid:open-call', onOpenCall);
+      window.removeEventListener('sigmoid:select-sprint', onSelectSprint);
+    };
   }, []);
 
   const phoneDisplay = contactInfo?.phone || '+91 86182 68008';
@@ -274,10 +302,9 @@ export default function Contact() {
                     <label htmlFor="budget" className="contact__label">Estimated Budget</label>
                     <select id="budget" name="budget" className="contact__input contact__select" value={form.budget} onChange={handleChange}>
                       <option value="">Select budget range...</option>
-                      <option value="under-5">Under ₹5 Lakh</option>
-                      <option value="5-15">₹5 – 15 Lakh</option>
-                      <option value="15-50">₹15 – 50 Lakh</option>
-                      <option value="50+">₹50 Lakh+</option>
+                      {currency.budgets.map((b) => (
+                        <option key={b.value} value={b.value}>{b.label}</option>
+                      ))}
                     </select>
                   </div>
                 )}
