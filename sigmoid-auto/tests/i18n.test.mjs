@@ -41,6 +41,13 @@ test('detectLanguage follows route, query, saved preference, browser locale, and
   assert.equal(detectLanguage({ pathname: '/', locales: ['en-US'], countryCode: 'JP' }), 'ja');
   assert.equal(detectLanguage({ pathname: '/', locales: ['en-US'], countryCode: 'AE' }), 'en');
   assert.equal(detectLanguage({ pathname: '/', locales: ['en-US'], countryCode: 'US' }), 'en');
+  assert.equal(detectLanguage({ pathname: '/', locales: ['en-US', 'es'], countryCode: 'US' }), 'en');
+  assert.equal(detectLanguage({ pathname: '/', locales: ['en-IN', 'hi-IN'], countryCode: 'IN' }), 'en');
+  assert.equal(detectLanguage({ pathname: '/', locales: ['hi-IN', 'en-IN'], countryCode: 'IN' }), 'en');
+  assert.equal(detectLanguage({ pathname: '/', locales: ['hi-IN'], countryCode: '' }), 'en');
+  assert.equal(detectLanguage({ pathname: '/hi', countryCode: 'IN' }), 'hi');
+  assert.equal(detectLanguage({ pathname: '/', search: '?lang=hi', countryCode: 'IN' }), 'hi');
+  assert.equal(detectLanguage({ pathname: '/', savedLang: 'hi', countryCode: 'IN' }), 'hi');
 });
 
 test('all country mappings and region routes reference valid supported languages', () => {

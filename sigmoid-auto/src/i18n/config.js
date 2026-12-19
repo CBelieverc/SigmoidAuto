@@ -171,13 +171,22 @@ export function detectLanguage({
   const normalizedSaved = normalizeLangCode(savedLang);
   if (normalizedSaved) return normalizedSaved;
 
-  const localeList = Array.isArray(locales) ? locales : [locales];
-  for (const loc of localeList) {
-    const code = normalizeLangCode(loc);
-    if (code && code !== 'en') return code;
+  const country = String(countryCode || '').trim().toUpperCase();
+
+  // India loads in English by default unless explicitly requested via /hi, ?lang=hi, or the language switcher.
+  if (country === 'IN') {
+    return 'en';
   }
 
-  const country = String(countryCode || '').trim().toUpperCase();
+  const localeList = Array.isArray(locales) ? locales : [locales];
+  for (const loc of localeList) {
+    const raw = String(loc || '').trim().toLowerCase();
+    if (raw.endsWith('-in')) return 'en';
+    const code = normalizeLangCode(loc);
+    if (code === 'en') break;
+    if (code) return code;
+  }
+
   if (country && COUNTRY_TO_LANG[country]) {
     return COUNTRY_TO_LANG[country];
   }
