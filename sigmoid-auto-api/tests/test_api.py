@@ -188,8 +188,28 @@ class TestSigmoidAutoAPI(unittest.TestCase):
     def test_contact_display_email_unchanged_and_notification_email_configured(self) -> None:
         contact_res = self.client.get("/api/v1/contact")
         self.assertEqual(contact_res.status_code, 200)
-        self.assertEqual(contact_res.json()["data"]["email"], "hello@sigmoidauto.com")
+        data = contact_res.json()["data"]
+        self.assertEqual(data["email"], "hello@sigmoidauto.com")
+        self.assertEqual(data["whatsapp"], "+918618268008")
         self.assertEqual(settings.notification_email, "chandanm2292@gmail.com")
+
+    def test_contact_call_booking_persists_schedule_fields(self) -> None:
+        res = self.client.post(
+            "/api/v1/contact/submit",
+            json={
+                "name": "Priya",
+                "email": "priya@example.com",
+                "inquiry_type": "call",
+                "preferred_date": "2026-12-21",
+                "preferred_time": "10:00 AM – 12:00 PM IST",
+                "message": "Discuss mobile app build",
+            },
+        )
+        self.assertEqual(res.status_code, 201)
+        stored_file = settings.submissions_dir / "contact_submissions.jsonl"
+        records = [json.loads(line) for line in stored_file.read_text(encoding="utf-8").splitlines()]
+        self.assertEqual(records[-1]["inquiry_type"], "call")
+        self.assertEqual(records[-1]["preferred_date"], "2026-12-21")
 
     def test_contact_submit_dispatches_smtp_notification_to_configured_email(self) -> None:
         from app.services.email_service import EmailService

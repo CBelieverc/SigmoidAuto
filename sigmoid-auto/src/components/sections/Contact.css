@@ -41,6 +41,11 @@
   justify-content: center;
   flex-shrink: 0;
 }
+.contact__info-icon--whatsapp {
+  background: #ECFDF5;
+  border-color: #A7F3D0;
+  color: #059669;
+}
 .contact__info-label {
   font-family: var(--font-mono);
   font-size: 0.7rem; color: var(--color-text-subtle); font-weight: 600;
@@ -61,7 +66,74 @@
 .contact__promise-item .ui-icon { color: var(--color-accent-green); }
 
 /* Form */
-.contact__form-wrap { padding: 2.25rem; }
+.contact__form-wrap { padding: 2rem 2.25rem; }
+
+.contact__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contact__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.contact__tab:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.contact__tab--active {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: #FFFFFF;
+}
+.contact__tab--active:hover {
+  color: #FFFFFF;
+}
+
+.contact__tab--whatsapp {
+  margin-left: auto;
+  background: #ECFDF5;
+  border-color: #A7F3D0;
+  color: #065F46;
+}
+.contact__tab--whatsapp:hover {
+  background: #D1FAE5;
+  border-color: #059669;
+  color: #065F46;
+}
+
+.contact__cal-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  font-size: 0.85rem;
+  color: var(--color-text);
+}
+
+.contact__cal-link {
+  font-weight: 600;
+  color: var(--color-primary);
+}
 
 .contact__form { display: flex; flex-direction: column; gap: 1.125rem; }
 
@@ -142,4 +214,5 @@
 @media (max-width: 640px) {
   .contact__form-row { grid-template-columns: 1fr; }
   .contact__form-wrap { padding: 1.5rem; }
+  .contact__tab--whatsapp { margin-left: 0; }
 }

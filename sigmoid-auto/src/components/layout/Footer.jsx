@@ -67,6 +67,7 @@ export default function Footer() {
             </p>
             <div className="footer__social" aria-label="Social media links">
               {[
+                { label: 'WhatsApp', icon: 'whatsapp', href: 'https://wa.me/918618268008' },
                 { label: 'LinkedIn', icon: 'linkedin', href: 'https://linkedin.com' },
                 { label: 'Twitter', icon: 'twitter', href: 'https://twitter.com' },
                 { label: 'GitHub', icon: 'github', href: 'https://github.com' },

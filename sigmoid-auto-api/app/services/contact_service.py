@@ -27,14 +27,28 @@ class ContactService:
             "submitted_at": datetime.now(timezone.utc).isoformat(),
         }
         self._repo.save_submission(record)
+        is_call = (submission.inquiry_type or "").lower() == "call"
+        subject = (
+            f"[Sigmoid Auto] 15-Min Call Request from {submission.name}"
+            if is_call
+            else f"[Sigmoid Auto] New Project Query from {submission.name}"
+        )
+        schedule_lines = ""
+        if submission.preferred_date or submission.preferred_time:
+            schedule_lines = (
+                f"Preferred Date: {submission.preferred_date or 'N/A'}\n"
+                f"Preferred Time: {submission.preferred_time or 'N/A'}\n"
+            )
         self._email_service.send_notification(
-            subject=f"[Sigmoid Auto] New Project Query from {submission.name}",
+            subject=subject,
             body_text=(
+                f"Inquiry Type: {submission.inquiry_type or 'project'}\n"
                 f"Name: {submission.name}\n"
                 f"Email: {submission.email}\n"
                 f"Company: {submission.company or 'N/A'}\n"
                 f"Service: {submission.service or 'N/A'}\n"
-                f"Budget: {submission.budget or 'N/A'}\n\n"
+                f"Budget: {submission.budget or 'N/A'}\n"
+                f"{schedule_lines}\n"
                 f"Message:\n{submission.message}\n"
             ),
             reply_to=str(submission.email),

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import { useContact } from '../../api/hooks';
 import { api } from '../../api/client';
@@ -6,9 +6,27 @@ import Icon from '../ui/Icon';
 import './Contact.css';
 
 const SERVICES_LIST = ['Custom Software & Web', 'Mobile App', 'Cloud & DevOps', 'Data & Analytics', 'AI & Process Automation', 'Conversational AI', 'Other'];
-const INITIAL_FORM = { name: '', email: '', company: '', service: '', budget: '', message: '' };
+const CALL_SLOTS = [
+  '10:00 AM – 12:00 PM IST',
+  '12:00 PM – 3:00 PM IST',
+  '3:00 PM – 6:00 PM IST',
+  '6:00 PM – 8:00 PM IST',
+];
+const INITIAL_FORM = {
+  name: '',
+  email: '',
+  company: '',
+  service: '',
+  budget: '',
+  preferred_date: '',
+  preferred_time: CALL_SLOTS[0],
+  message: '',
+};
+
+const WHATSAPP_DEFAULT = '+918618268008';
 
 export default function Contact() {
+  const [mode, setMode]         = useState('project'); // 'project' | 'call'
   const [form, setForm]         = useState(INITIAL_FORM);
   const [status, setStatus]     = useState('idle');
   const [errorMsg, setErrorMsg] = useState('');
@@ -16,15 +34,30 @@ export default function Contact() {
   const ref                     = useScrollAnimation(0.1);
   const { data: contactInfo }   = useContact();
 
-  const infoItems = contactInfo ? [
-    { icon: 'mail',    label: 'Email',    value: contactInfo.email,   href: `mailto:${contactInfo.email}` },
-    { icon: 'phone',   label: 'Phone',    value: contactInfo.phone,   href: `tel:${contactInfo.phone.replace(/\s/g, '')}` },
-    { icon: 'map-pin', label: 'Location', value: contactInfo.address, href: '#' },
-  ] : [
-    { icon: 'mail',    label: 'Email',    value: 'hello@sigmoidauto.com', href: 'mailto:hello@sigmoidauto.com' },
-    { icon: 'phone',   label: 'Phone',    value: '+91 98765 43210',       href: 'tel:+919876543210' },
-    { icon: 'map-pin', label: 'Location', value: 'Bangalore, India',      href: '#' },
+  useEffect(() => {
+    const onOpenCall = () => {
+      setMode('call');
+      setStatus('idle');
+    };
+    window.addEventListener('sigmoid:open-call', onOpenCall);
+    return () => window.removeEventListener('sigmoid:open-call', onOpenCall);
+  }, []);
+
+  const phoneDisplay = contactInfo?.phone || '+91 86182 68008';
+  const whatsappRaw = (contactInfo?.whatsapp || WHATSAPP_DEFAULT).replace(/\D/g, '');
+  const whatsappHref = `https://wa.me/${whatsappRaw}?text=${encodeURIComponent("Hi Sigmoid Auto, I'd like to discuss a project.")}`;
+  const emailDisplay = contactInfo?.email || 'hello@sigmoidauto.com';
+  const addressDisplay = contactInfo?.address || 'Bangalore, Karnataka, India';
+  const externalCalUrl = contactInfo?.cal_url || import.meta.env?.VITE_CAL_URL || '';
+
+  const infoItems = [
+    { icon: 'mail',     label: 'Email',    value: emailDisplay,   href: `mailto:${emailDisplay}` },
+    { icon: 'whatsapp', label: 'WhatsApp', value: phoneDisplay,   href: whatsappHref, external: true },
+    { icon: 'phone',    label: 'Phone',    value: phoneDisplay,   href: `tel:+${whatsappRaw}` },
+    { icon: 'map-pin',  label: 'Location', value: addressDisplay, href: '#contact' },
   ];
+
+  const todayStr = new Date().toISOString().split('T')[0];
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -48,7 +81,14 @@ export default function Contact() {
     if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
       next.email = 'Valid email address is required.';
     }
-    if (!form.message.trim()) next.message = 'Please tell us about your project.';
+    if (mode === 'call' && !form.preferred_date) {
+      next.preferred_date = 'Please pick a preferred date.';
+    }
+    if (!form.message.trim()) {
+      next.message = mode === 'call'
+        ? 'Briefly share what you would like to discuss.'
+        : 'Please tell us about your project.';
+    }
     return next;
   };
 
@@ -68,7 +108,10 @@ export default function Contact() {
         email: form.email.trim(),
         company: form.company.trim() || null,
         service: form.service || null,
-        budget: form.budget || null,
+        budget: mode === 'project' ? (form.budget || null) : null,
+        inquiry_type: mode,
+        preferred_date: mode === 'call' ? (form.preferred_date || null) : null,
+        preferred_time: mode === 'call' ? (form.preferred_time || null) : null,
         message: form.message.trim(),
       });
       setForm(INITIAL_FORM);
@@ -76,29 +119,31 @@ export default function Contact() {
       setStatus('success');
     } catch (err) {
       setStatus('error');
-      setErrorMsg(err?.message || 'Unable to send your message right now. Please try again.');
+      setErrorMsg(err?.message || 'Unable to send your request right now. Please try again.');
     }
   };
 
   return (
     <section id="contact" className="section contact">
-      <div className="glow-orb glow-orb-purple contact__orb-1" aria-hidden="true" />
-      <div className="glow-orb glow-orb-cyan contact__orb-2" aria-hidden="true" />
-
       <div ref={ref} className="container">
         <div className="contact__header">
           <div className="section-label">Get In Touch</div>
           <h2 className="section-title">Let&apos;s Start a&nbsp;<span className="gradient-text">Conversation</span></h2>
-          <p className="section-subtitle">Tell us about your project. We respond within 24 hours.</p>
+          <p className="section-subtitle">Send a project brief, book a 15-minute intro call, or message us directly on WhatsApp.</p>
         </div>
 
         <div className="contact__grid">
           {/* Info Panel */}
           <div className="contact__info fade-up stagger-2">
             <div className="contact__info-items">
-              {infoItems.map(({ icon, label, value, href }) => (
-                <a key={label} href={href} className="contact__info-item glass-card">
-                  <span className="contact__info-icon" aria-hidden="true">
+              {infoItems.map(({ icon, label, value, href, external }) => (
+                <a
+                  key={label}
+                  href={href}
+                  className="contact__info-item glass-card"
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  <span className={`contact__info-icon ${icon === 'whatsapp' ? 'contact__info-icon--whatsapp' : ''}`} aria-hidden="true">
                     <Icon name={icon} size={18} />
                   </span>
                   <div>
@@ -122,19 +167,64 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Form */}
+          {/* Form / Call Scheduler */}
           <div className="contact__form-wrap glass-card fade-up stagger-3">
+            <div className="contact__tabs" role="tablist" aria-label="Contact options">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === 'project'}
+                className={`contact__tab ${mode === 'project' ? 'contact__tab--active' : ''}`}
+                onClick={() => { setMode('project'); setStatus('idle'); setErrors({}); }}
+              >
+                <Icon name="mail" size={15} />
+                <span>Project Inquiry</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === 'call'}
+                className={`contact__tab ${mode === 'call' ? 'contact__tab--active' : ''}`}
+                onClick={() => { setMode('call'); setStatus('idle'); setErrors({}); }}
+              >
+                <Icon name="calendar" size={15} />
+                <span>Book a 15-Min Call</span>
+              </button>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact__tab contact__tab--whatsapp"
+              >
+                <Icon name="whatsapp" size={15} />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+
             {status === 'success' ? (
               <div className="contact__success" role="alert">
                 <div className="contact__success-icon" aria-hidden="true">
                   <Icon name="check-circle" size={32} />
                 </div>
-                <h3>Message Sent</h3>
-                <p>Thank you for reaching out. We&apos;ll get back to you within 24 hours.</p>
+                <h3>{mode === 'call' ? 'Call Request Sent' : 'Message Sent'}</h3>
+                <p>
+                  {mode === 'call'
+                    ? "We've received your preferred slot and will confirm the calendar invite within a few hours."
+                    : "Thank you for reaching out. We'll get back to you within 24 hours."}
+                </p>
                 <button className="btn btn-primary" onClick={() => setStatus('idle')}>Send Another</button>
               </div>
             ) : (
               <form className="contact__form" onSubmit={handleSubmit} noValidate>
+                {mode === 'call' && externalCalUrl && (
+                  <div className="contact__cal-banner">
+                    <span>Prefer instant calendar booking?</span>
+                    <a href={externalCalUrl} target="_blank" rel="noopener noreferrer" className="contact__cal-link">
+                      Open Cal.com →
+                    </a>
+                  </div>
+                )}
+
                 <div className="contact__form-row">
                   <div className="contact__field">
                     <label htmlFor="name" className="contact__label">Full Name *</label>
@@ -147,6 +237,22 @@ export default function Contact() {
                     {errors.email && <span className="contact__error">{errors.email}</span>}
                   </div>
                 </div>
+
+                {mode === 'call' ? (
+                  <div className="contact__form-row">
+                    <div className="contact__field">
+                      <label htmlFor="preferred_date" className="contact__label">Preferred Date *</label>
+                      <input id="preferred_date" name="preferred_date" type="date" min={todayStr} className={`contact__input ${errors.preferred_date ? 'contact__input--error' : ''}`} value={form.preferred_date} onChange={handleChange} required />
+                      {errors.preferred_date && <span className="contact__error">{errors.preferred_date}</span>}
+                    </div>
+                    <div className="contact__field">
+                      <label htmlFor="preferred_time" className="contact__label">Preferred Time (IST)</label>
+                      <select id="preferred_time" name="preferred_time" className="contact__input contact__select" value={form.preferred_time} onChange={handleChange}>
+                        {CALL_SLOTS.map((slot) => <option key={slot} value={slot}>{slot}</option>)}
+                      </select>
+                    </div>
+                  </div>
+                ) : null}
 
                 <div className="contact__form-row">
                   <div className="contact__field">
@@ -162,20 +268,37 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <div className="contact__field">
-                  <label htmlFor="budget" className="contact__label">Estimated Budget</label>
-                  <select id="budget" name="budget" className="contact__input contact__select" value={form.budget} onChange={handleChange}>
-                    <option value="">Select budget range...</option>
-                    <option value="under-5">Under ₹5 Lakh</option>
-                    <option value="5-15">₹5 – 15 Lakh</option>
-                    <option value="15-50">₹15 – 50 Lakh</option>
-                    <option value="50+">₹50 Lakh+</option>
-                  </select>
-                </div>
+                {mode === 'project' && (
+                  <div className="contact__field">
+                    <label htmlFor="budget" className="contact__label">Estimated Budget</label>
+                    <select id="budget" name="budget" className="contact__input contact__select" value={form.budget} onChange={handleChange}>
+                      <option value="">Select budget range...</option>
+                      <option value="under-5">Under ₹5 Lakh</option>
+                      <option value="5-15">₹5 – 15 Lakh</option>
+                      <option value="15-50">₹15 – 50 Lakh</option>
+                      <option value="50+">₹50 Lakh+</option>
+                    </select>
+                  </div>
+                )}
 
                 <div className="contact__field">
-                  <label htmlFor="message" className="contact__label">Tell Us About Your Project *</label>
-                  <textarea id="message" name="message" className={`contact__input contact__textarea ${errors.message ? 'contact__input--error' : ''}`} placeholder="Describe your project goals, current challenges, and what success looks like..." rows={5} value={form.message} onChange={handleChange} required />
+                  <label htmlFor="message" className="contact__label">
+                    {mode === 'call' ? 'What would you like to discuss? *' : 'Tell Us About Your Project *'}
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    className={`contact__input contact__textarea ${errors.message ? 'contact__input--error' : ''}`}
+                    placeholder={
+                      mode === 'call'
+                        ? 'Share a short overview of your idea, workflow bottleneck, or timeline...'
+                        : 'Describe your project goals, current challenges, and what success looks like...'
+                    }
+                    rows={mode === 'call' ? 4 : 5}
+                    value={form.message}
+                    onChange={handleChange}
+                    required
+                  />
                   {errors.message && <span className="contact__error">{errors.message}</span>}
                 </div>
 
@@ -186,7 +309,11 @@ export default function Contact() {
                 )}
 
                 <button type="submit" className={`btn btn-primary contact__submit ${status === 'sending' ? 'contact__submit--sending' : ''}`} disabled={status === 'sending'}>
-                  {status === 'sending' ? (<><span className="contact__spinner" aria-hidden="true" /> Sending...</>) : <>Send Message →</>}
+                  {status === 'sending'
+                    ? (<><span className="contact__spinner" aria-hidden="true" /> Sending...</>)
+                    : mode === 'call'
+                      ? <>Request 15-Min Call →</>
+                      : <>Send Message →</>}
                 </button>
               </form>
             )}

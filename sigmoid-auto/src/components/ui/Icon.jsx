@@ -57,6 +57,20 @@ export default function Icon({ name, size = 18, className = '', strokeWidth = 1.
           <circle cx="16" cy="8" r="1.25" fill="currentColor" stroke="none" />
         </svg>
       );
+    case 'calendar':
+      return (
+        <svg {...common}>
+          <rect x="3" y="4.5" width="18" height="16.5" rx="2" />
+          <path d="M16 2.5v4M8 2.5v4M3 10h18" />
+        </svg>
+      );
+    case 'whatsapp':
+      return (
+        <svg {...common}>
+          <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z" />
+          <path d="M9.5 9c.2-.4.5-.4.8-.4h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.4.5c.4.8 1.1 1.5 1.9 1.9l.5-.4c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.5.3-1.2.4-2 .1-1.9-.7-3.6-2.4-4.3-4.3-.3-.8-.2-1.5.1-2Z" />
+        </svg>
+      );
     case 'code':
       return (
         <svg {...common}>

@@ -12,6 +12,8 @@ class ContactSocial(BaseModel):
 class ContactInfo(BaseModel):
     email: str
     phone: str
+    whatsapp: Optional[str] = None
+    cal_url: Optional[str] = None
     address: str
     social: ContactSocial
     support_email: str
@@ -24,6 +26,9 @@ class ContactFormSubmission(BaseModel):
     company: Optional[str] = None
     service: Optional[str] = None
     budget: Optional[str] = None
+    inquiry_type: Optional[str] = None
+    preferred_date: Optional[str] = None
+    preferred_time: Optional[str] = None
     message: str
 
     @field_validator("name", "message")
