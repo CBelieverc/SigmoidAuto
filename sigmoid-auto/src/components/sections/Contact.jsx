@@ -48,13 +48,14 @@ export default function Contact() {
   const whatsappHref = `https://wa.me/${whatsappRaw}?text=${encodeURIComponent("Hi Sigmoid Auto, I'd like to discuss a project.")}`;
   const emailDisplay = contactInfo?.email || 'hello@sigmoidauto.com';
   const addressDisplay = contactInfo?.address || 'Bangalore, Karnataka, India';
-  const externalCalUrl = contactInfo?.cal_url || import.meta.env?.VITE_CAL_URL || '';
+  const externalCalUrl = contactInfo?.cal_url || import.meta.env?.VITE_CAL_URL || 'https://cal.com/sigmoidauto/15min';
 
   const infoItems = [
-    { icon: 'mail',     label: 'Email',    value: emailDisplay,   href: `mailto:${emailDisplay}` },
-    { icon: 'whatsapp', label: 'WhatsApp', value: phoneDisplay,   href: whatsappHref, external: true },
-    { icon: 'phone',    label: 'Phone',    value: phoneDisplay,   href: `tel:+${whatsappRaw}` },
-    { icon: 'map-pin',  label: 'Location', value: addressDisplay, href: '#contact' },
+    { icon: 'mail',     label: 'Email',          value: emailDisplay,                href: `mailto:${emailDisplay}` },
+    { icon: 'whatsapp', label: 'WhatsApp',       value: phoneDisplay,                href: whatsappHref, external: true },
+    { icon: 'calendar', label: 'Book a Call',    value: 'cal.com/sigmoidauto/15min', href: externalCalUrl, external: true },
+    { icon: 'phone',    label: 'Phone',          value: phoneDisplay,                href: `tel:+${whatsappRaw}` },
+    { icon: 'map-pin',  label: 'Location',       value: addressDisplay,              href: '#contact' },
   ];
 
   const todayStr = new Date().toISOString().split('T')[0];

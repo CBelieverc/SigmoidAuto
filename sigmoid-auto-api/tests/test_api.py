@@ -191,6 +191,7 @@ class TestSigmoidAutoAPI(unittest.TestCase):
         data = contact_res.json()["data"]
         self.assertEqual(data["email"], "hello@sigmoidauto.com")
         self.assertEqual(data["whatsapp"], "+918618268008")
+        self.assertEqual(data["cal_url"], "https://cal.com/sigmoidauto/15min")
         self.assertEqual(settings.notification_email, "chandanm2292@gmail.com")
 
     def test_contact_call_booking_persists_schedule_fields(self) -> None:

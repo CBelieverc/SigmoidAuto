@@ -9,7 +9,7 @@ export default function CTA() {
 
   const whatsappRaw = (contactInfo?.whatsapp || '+918618268008').replace(/\D/g, '');
   const whatsappHref = `https://wa.me/${whatsappRaw}?text=${encodeURIComponent("Hi Sigmoid Auto, I'd like to discuss a project.")}`;
-  const calUrl = contactInfo?.cal_url || import.meta.env?.VITE_CAL_URL || '';
+  const calUrl = contactInfo?.cal_url || import.meta.env?.VITE_CAL_URL || 'https://cal.com/sigmoidauto/15min';
   const email = contactInfo?.email || 'hello@sigmoidauto.com';
 
   const handleBookCall = (e) => {
