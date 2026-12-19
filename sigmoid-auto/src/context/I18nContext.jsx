@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { I18nContext } from './i18nContextObject';
 import {
   LANG_STORAGE_KEY,
+  LANG_TO_ROUTE_SLUG,
   LANGUAGE_MAP,
   SUPPORTED_LANGUAGES,
   detectLanguage,
@@ -135,7 +136,8 @@ export function I18nProvider({ children }) {
         // Ignore storage errors
       }
       if (regionSlug) {
-        const targetPrefix = normalized === 'en' ? '' : `/${normalized}`;
+        const mappedSlug = LANG_TO_ROUTE_SLUG[normalized] || normalized;
+        const targetPrefix = normalized === 'en' ? '' : `/${mappedSlug}`;
         const nextUrl = `${targetPrefix}${restPath === '/' ? '' : restPath}` || '/';
         navigate(nextUrl + location.hash);
       }

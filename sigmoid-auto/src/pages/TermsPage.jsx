@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useI18n } from '../hooks/useI18n';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import SEO from '../components/seo/SEO';
@@ -7,6 +8,7 @@ import './StaticPage.css';
 
 export default function TermsPage() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
+  const { routePrefix } = useI18n();
 
   return (
     <>
@@ -19,7 +21,7 @@ export default function TermsPage() {
       <main className="static-page">
         <div className="static-page__hero static-page__hero--sm">
           <div className="container static-page__hero-inner">
-            <Link to="/" className="static-page__back">← Back to Home</Link>
+            <Link to={routePrefix || '/'} className="static-page__back">← Back to Home</Link>
             <h1 className="static-page__title">Terms of Service</h1>
             <p className="static-page__meta">Last updated: May 2025 &nbsp;·&nbsp; Sigmoid Auto Private Limited</p>
           </div>
