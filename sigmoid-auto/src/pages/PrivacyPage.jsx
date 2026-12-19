@@ -62,7 +62,7 @@ export default function PrivacyPage() {
             <section>
               <h2>8. Cookies &amp; Browser Storage</h2>
               <p>
-                We use essential first-party cookies and browser storage (<code>sigmoid_cookie_consent</code>, language, and regional currency preferences) so the site functions properly in your region. Optional analytics cookies are disabled by default and only activated if you opt in. We do not use advertising or cross-site tracking cookies.
+                We use essential first-party cookies and browser storage (<code>sigmoid_cookie_consent</code>, language, and regional currency preferences) so the site functions properly in your region. When you opt in to Analytics &amp; Attribution, we set pseudonymous first-party cookies (<code>sigmoid_vid</code> and <code>sigmoid_attribution</code>) to understand referral sources, regional page visits, and inquiry attribution without selling data or tracking you across third-party sites.
               </p>
             </section>
             <section>

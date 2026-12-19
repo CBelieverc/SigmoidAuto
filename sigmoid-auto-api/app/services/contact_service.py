@@ -39,6 +39,11 @@ class ContactService:
                 f"Preferred Date: {submission.preferred_date or 'N/A'}\n"
                 f"Preferred Time: {submission.preferred_time or 'N/A'}\n"
             )
+        attribution_lines = ""
+        if submission.region_context:
+            attribution_lines += f"Region / Currency: {submission.region_context}\n"
+        if submission.lead_source:
+            attribution_lines += f"Lead Source: {submission.lead_source}\n"
         self._email_service.send_notification(
             subject=subject,
             body_text=(
@@ -48,7 +53,8 @@ class ContactService:
                 f"Company: {submission.company or 'N/A'}\n"
                 f"Service: {submission.service or 'N/A'}\n"
                 f"Budget: {submission.budget or 'N/A'}\n"
-                f"{schedule_lines}\n"
+                f"{schedule_lines}"
+                f"{attribution_lines}\n"
                 f"Message:\n{submission.message}\n"
             ),
             reply_to=str(submission.email),

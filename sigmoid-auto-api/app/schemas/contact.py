@@ -30,6 +30,8 @@ class ContactFormSubmission(BaseModel):
     preferred_date: Optional[str] = None
     preferred_time: Optional[str] = None
     message: str
+    lead_source: Optional[str] = None
+    region_context: Optional[str] = None
 
     @field_validator("name", "message")
     @classmethod

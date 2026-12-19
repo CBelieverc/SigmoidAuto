@@ -4,6 +4,7 @@ import { useRegionCurrency } from '../../hooks/useRegionCurrency';
 import { useI18n } from '../../hooks/useI18n';
 import { useContact } from '../../api/hooks';
 import { api } from '../../api/client';
+import { buildLeadSourceSummary, trackEvent } from '../../utils/cookies';
 import Icon from '../ui/Icon';
 import './Contact.css';
 
@@ -35,7 +36,7 @@ export default function Contact() {
   const ref = useScrollAnimation(0.1);
   const { data: contactInfo } = useContact();
   const { currency } = useRegionCurrency();
-  const { ui } = useI18n();
+  const { ui, language, routePrefix } = useI18n();
 
   useEffect(() => {
     const onOpenCall = () => {
@@ -131,6 +132,14 @@ export default function Contact() {
         preferred_date: mode === 'call' ? (form.preferred_date || null) : null,
         preferred_time: mode === 'call' ? (form.preferred_time || null) : null,
         message: form.message.trim(),
+        lead_source: buildLeadSourceSummary(),
+        region_context: `${routePrefix || '/'} | lang=${language} | currency=${currency.code}`,
+      });
+      trackEvent('contact_submit', {
+        inquiry_type: mode,
+        service: form.service || 'unspecified',
+        currency: currency.code,
+        language,
       });
       setForm(INITIAL_FORM);
       setErrors({});

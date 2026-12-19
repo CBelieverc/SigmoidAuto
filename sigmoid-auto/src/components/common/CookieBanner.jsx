@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useI18n } from '../../hooks/useI18n';
 import {
+  captureAttribution,
   getCookieConsent,
   initConsentGatedAnalytics,
   saveCookieConsent,
@@ -12,6 +13,7 @@ const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID || '';
 
 export default function CookieBanner() {
   const { routePrefix, ui } = useI18n();
+  const location = useLocation();
   const [visible, setVisible] = useState(() => !getCookieConsent());
   const [showPrefs, setShowPrefs] = useState(false);
   const [analyticsEnabled, setAnalyticsEnabled] = useState(
@@ -19,9 +21,16 @@ export default function CookieBanner() {
   );
 
   useEffect(() => {
-    if (GA_MEASUREMENT_ID) {
-      initConsentGatedAnalytics(GA_MEASUREMENT_ID);
+    const consent = getCookieConsent();
+    if (consent?.analytics) {
+      captureAttribution(location.pathname, location.search);
+      if (GA_MEASUREMENT_ID) {
+        initConsentGatedAnalytics(GA_MEASUREMENT_ID);
+      }
     }
+  }, [location.pathname, location.search]);
+
+  useEffect(() => {
     const handleOpen = () => {
       const current = getCookieConsent();
       setAnalyticsEnabled(Boolean(current?.analytics));
@@ -36,8 +45,11 @@ export default function CookieBanner() {
 
   const handleSave = (analytics) => {
     saveCookieConsent({ necessary: true, analytics });
-    if (analytics && GA_MEASUREMENT_ID) {
-      initConsentGatedAnalytics(GA_MEASUREMENT_ID);
+    if (analytics) {
+      captureAttribution(location.pathname, location.search);
+      if (GA_MEASUREMENT_ID) {
+        initConsentGatedAnalytics(GA_MEASUREMENT_ID);
+      }
     }
     setVisible(false);
     setShowPrefs(false);
@@ -49,7 +61,7 @@ export default function CookieBanner() {
         <h2 className="cookie-banner__title">Cookie Preferences</h2>
       </div>
       <p className="cookie-banner__text">
-        We use essential cookies and browser storage to remember your language, regional currency, and privacy choices. Optional analytics cookies are disabled unless you accept them.{' '}
+        We use essential cookies to remember your language, regional currency, and privacy choices. With your permission, we also use lightweight analytics cookies to understand which pages and campaigns bring visitors to Sigmoid Auto.{' '}
         <Link to={`${routePrefix}/privacy`} className="cookie-banner__link">
           {ui.footer.privacy}
         </Link>
@@ -68,9 +80,9 @@ export default function CookieBanner() {
           </div>
           <label className="cookie-banner__option">
             <div>
-              <span className="cookie-banner__option-title">Analytics</span>
+              <span className="cookie-banner__option-title">Analytics &amp; Attribution</span>
               <span className="cookie-banner__option-desc">
-                Helps us understand aggregated traffic and improve regional pages.
+                Helps us measure referral sources, regional page visits, and inquiry attribution without selling data.
               </span>
             </div>
             <input
