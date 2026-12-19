@@ -69,6 +69,7 @@ class EmailService:
             headers={
                 "Authorization": f"Bearer {settings.resend_api_key}",
                 "Content-Type": "application/json",
+                "User-Agent": "SigmoidAuto-API/1.0",
             },
             method="POST",
         )
@@ -79,6 +80,10 @@ class EmailService:
                     return True
                 logger.error("Resend returned status %s for %s", resp.status, recipient)
                 return False
+        except urllib.error.HTTPError as exc:
+            err_body = exc.read().decode("utf-8", errors="replace")
+            logger.error("Resend HTTP %s for %s: %s", exc.code, recipient, err_body)
+            return False
         except (urllib.error.URLError, OSError):
             logger.exception("Failed to send notification email via Resend to %s", recipient)
             return False
