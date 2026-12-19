@@ -7,6 +7,7 @@ import BlogPostPage from './pages/BlogPostPage';
 import CareersPage from './pages/CareersPage';
 import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
+import CookieBanner from './components/common/CookieBanner';
 
 export default function App() {
   return (
@@ -29,6 +30,7 @@ export default function App() {
             <Route path="/:region/privacy" element={<PrivacyPage />} />
             <Route path="/:region/terms" element={<TermsPage />} />
           </Routes>
+          <CookieBanner />
         </SiteDataProvider>
       </I18nProvider>
     </BrowserRouter>

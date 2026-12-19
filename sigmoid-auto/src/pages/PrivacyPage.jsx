@@ -60,8 +60,10 @@ export default function PrivacyPage() {
               <p>Under applicable Indian law, you have the right to access, correct, or request deletion of your personal data. To exercise these rights, contact us at <a href="mailto:privacy@sigmoidauto.com">privacy@sigmoidauto.com</a>. We will respond within 30 days.</p>
             </section>
             <section>
-              <h2>8. Cookies</h2>
-              <p>Our website uses minimal cookies for analytics (aggregated, anonymised) and session management. We do not use tracking cookies for advertising. You can disable cookies in your browser settings without affecting core site functionality.</p>
+              <h2>8. Cookies &amp; Browser Storage</h2>
+              <p>
+                We use essential first-party cookies and browser storage (<code>sigmoid_cookie_consent</code>, language, and regional currency preferences) so the site functions properly in your region. Optional analytics cookies are disabled by default and only activated if you opt in. We do not use advertising or cross-site tracking cookies.
+              </p>
             </section>
             <section>
               <h2>9. Changes to This Policy</h2>

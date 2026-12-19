@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { FOOTER_LINKS } from '../../data/siteData';
 import { useServices } from '../../api/hooks';
 import { useI18n } from '../../hooks/useI18n';
+import { openCookieSettings } from '../../utils/cookies';
 import { api } from '../../api/client';
 import Icon from '../ui/Icon';
 import './Footer.css';
@@ -169,6 +170,14 @@ export default function Footer() {
           <nav className="footer__bottom-links" aria-label="Footer legal links">
             <Link to={`${routePrefix}/privacy`} className="footer__link">{ui.footer.privacy}</Link>
             <Link to={`${routePrefix}/terms`} className="footer__link">{ui.footer.terms}</Link>
+            <button
+              type="button"
+              className="footer__link"
+              onClick={openCookieSettings}
+              style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', font: 'inherit' }}
+            >
+              Cookie Settings
+            </button>
           </nav>
         </div>
       </div>
