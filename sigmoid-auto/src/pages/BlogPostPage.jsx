@@ -34,7 +34,14 @@ function renderContent(blocks) {
       case 'image':
         return (
           <figure key={i} className="blog-post__figure">
-            <img src={block.src} alt={block.caption} className="blog-post__figure-img" loading="lazy" />
+            <img
+              src={block.src}
+              alt={block.caption}
+              className="blog-post__figure-img"
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/og-image.png'; }}
+            />
             <figcaption className="blog-post__figure-caption">{block.caption}</figcaption>
           </figure>
         );
