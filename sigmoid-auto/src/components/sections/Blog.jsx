@@ -40,7 +40,14 @@ export default function Blog() {
             : featured.map((post, i) => (
                 <article key={post.id} className={`blog-card glass-card fade-up stagger-${i + 1}`}>
                   <div className="blog-card__image-wrap">
-                    <img src={post.cardImage} alt={post.title} className="blog-card__image" loading="lazy" />
+                    <img
+                      src={post.cardImage}
+                      alt={post.title}
+                      className="blog-card__image"
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/og-image.png'; }}
+                    />
                     <span className="blog-card__tag tag">{post.tag}</span>
                   </div>
                   <div className="blog-card__body">

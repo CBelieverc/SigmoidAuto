@@ -74,7 +74,14 @@ export default function BlogListPage() {
               {featured && (
                 <Link to={`${routePrefix}/blog/${featured.slug}`} className="blog-list__featured glass-card">
                   <div className="blog-list__featured-image-wrap">
-                    <img src={featured.coverImage} alt={featured.title} className="blog-list__featured-image" loading="eager" />
+                    <img
+                      src={featured.coverImage}
+                      alt={featured.title}
+                      className="blog-list__featured-image"
+                      loading="eager"
+                      referrerPolicy="no-referrer"
+                      onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/og-image.png'; }}
+                    />
                     <span className="tag blog-list__featured-tag">{featured.tag}</span>
                   </div>
                   <div className="blog-list__featured-body">
@@ -99,7 +106,14 @@ export default function BlogListPage() {
                 {rest.map((post) => (
                   <Link key={post.id} to={`${routePrefix}/blog/${post.slug}`} className="blog-list__card glass-card">
                     <div className="blog-list__card-image-wrap">
-                      <img src={post.cardImage} alt={post.title} className="blog-list__card-image" loading="lazy" />
+                      <img
+                        src={post.cardImage}
+                        alt={post.title}
+                        className="blog-list__card-image"
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/og-image.png'; }}
+                      />
                       <span className="tag blog-list__card-tag">{post.tag}</span>
                     </div>
                     <div className="blog-list__card-body">
