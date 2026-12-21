@@ -99,6 +99,27 @@ test('api.submitContact surfaces friendly timeout error when request aborts', as
   }
 });
 
+test('api.getServices aborts on slow origin so hooks can use fallbackData', async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = (_url, options) =>
+    new Promise((_resolve, reject) => {
+      options.signal.addEventListener('abort', () => {
+        const err = new Error('Aborted');
+        err.name = 'AbortError';
+        reject(err);
+      });
+    });
+
+  try {
+    await assert.rejects(
+      () => api.getServices({ timeoutMs: 10 }),
+      /hello@sigmoidauto\.com/,
+    );
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test('SEO assets (robots.txt, sitemap.xml, index.html) cover all public routes and blog slugs', () => {
   const robots = fs.readFileSync(path.join(frontendRoot, 'public', 'robots.txt'), 'utf-8');
   assert.match(robots, /Sitemap:\s*https:\/\/sigmoidauto\.com\/sitemap\.xml/);

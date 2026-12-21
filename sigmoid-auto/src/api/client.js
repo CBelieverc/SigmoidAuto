@@ -1,4 +1,5 @@
 const BASE_URL = import.meta.env?.VITE_API_URL ?? 'http://localhost:8000/api/v1';
+const READ_TIMEOUT_MS = 5000;
 const REQUEST_TIMEOUT_MS = 20000;
 const TIMEOUT_FALLBACK_MESSAGE =
   'The server took too long to respond. Please try again, or reach us directly at hello@sigmoidauto.com or WhatsApp +91 86182 68008.';
@@ -15,8 +16,8 @@ async function parseErrorMessage(res, path) {
   return `API error ${res.status}: ${path}`;
 }
 
-async function request(path) {
-  const res = await fetch(`${BASE_URL}${path}`);
+async function request(path, timeoutMs = READ_TIMEOUT_MS) {
+  const res = await fetchWithTimeout(`${BASE_URL}${path}`, {}, timeoutMs);
   if (!res.ok) throw new Error(await parseErrorMessage(res, path));
   const json = await res.json();
   return json.data;
@@ -72,7 +73,7 @@ async function post(path, body, timeoutMs = REQUEST_TIMEOUT_MS) {
 }
 
 export const api = {
-  getServices:         () => request('/services'),
+  getServices:         (opts) => request('/services', opts?.timeoutMs),
   getTestimonials:     () => request('/testimonials'),
   getTeam:             () => request('/team'),
   getBlogs:            () => request('/blog'),
