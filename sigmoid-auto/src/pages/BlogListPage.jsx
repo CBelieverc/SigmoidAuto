@@ -75,7 +75,7 @@ export default function BlogListPage() {
                 <Link to={`${routePrefix}/blog/${featured.slug}`} className="blog-list__featured glass-card">
                   <div className="blog-list__featured-image-wrap">
                     <img
-                      src={featured.coverImage}
+                      src={featured.coverImage || featured.cardImage}
                       alt={featured.title}
                       className="blog-list__featured-image"
                       loading="eager"
